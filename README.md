@@ -28,6 +28,11 @@
 - Клик по зданию — адрес из OSM (`addr:street/place` + `addr:housenumber`), тип,
   этажи, высота. Маркеры `amenity`/`shop`, подписи улиц, атрибуция «© Яндекс» и
   «© OpenStreetMap contributors».
+- **Домовые паспорта ГИС ЖКХ**: 22 МКД посёлка (год, этажность, число квартир,
+  площадь, стены, износ, кадастровый номер) — `data/houses_passport.json`,
+  таблица [docs/passports.md](docs/passports.md). Этажность паспорта важнее OSM:
+  дом 5 — три этажа (9 м), см. [docs/verify/house5_passport.png](docs/verify/house5_passport.png).
+  Внутри контура посёлка здания без `addr:place` получают адрес «посёлок Зелёная Роща».
 - Спутниковая подложка: тайлы Яндекса в EPSG:3395, z14–16 на всю область, z17 —
   центр (радиус 700 м); кэш `user://tiles/<sha256>.jpg`, первый запуск копирует
   `res://tile_cache/`. `--offline` отключает сеть полностью.
@@ -79,7 +84,27 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/architecture.md](docs/architecture.md) — автозагрузки, поток данных, чанки, LOD, тайлы.
 - [docs/network.md](docs/network.md) — единственный список сетевых доменов до первого запроса.
 - [docs/step0/notes.md](docs/step0/notes.md) — разведка Overpass/Яндекса.
-- [docs/verify/](docs/verify/) — карта OSM и 3D-скриншоты.
+- [docs/pano.md](docs/pano.md) — панорамы Яндекса: конвейер, 13 точек заказчика, фасад дома 5.
+- [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
+- [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.
+
+### Спутник и панорамы
+
+![Спутниковый мозаик z17 с контуром посёлка](docs/verify/satellite_z17.jpg)
+
+![Карта съёмки: 45 точек панорам в контуре](docs/verify/pano_map.jpg)
+
+Тур по панорамам: `scripts/scan_panoramas.py` нашёл **45 панорам** внутри контура
+(сетка 25 м + дороги, 10 потоков), `scripts/pano_tour.py` скачал полотна уровня 3
+(1792×623) и отрендерил по 4 направления на точку (0/90/180/270°) — 180 видов в
+[docs/verify/tour/](docs/verify/tour/), обзорные листы
+[tour_sheet_1](docs/verify/tour_sheet_1.jpg), [2](docs/verify/tour_sheet_2.jpg),
+[3](docs/verify/tour_sheet_3.jpg). Горизонт определяется автоматически по перепаду
+яркости «небо → земля».
+
+Спутниковый мозаик z17: `scripts/sat_mosaic.py` (30 тайлов Яндекс.Карт в EPSG:3395,
+жёлтый контур `way 15215439`, подпись, север, атрибуция), карта съёмки —
+`scripts/pano_map.py`.
 
 ## Лицензии и данные
 
@@ -121,6 +146,9 @@ releases/                     Windows/Linux-бинарники (локально
 - Демо-видео 63 с записано под Xvfb (`ffmpeg -f x11grab`), сценарий — в фоновом
   скрипте; титры и финал — `docs/verify/demo.mp4`.
 - Панорамы: 13 точек заказчика в кэше, фасад дома 5 — реальная текстура; очередь
-  `scripts/pano_queue.py` продолжает забирать новые ссылки.
+  `scripts/pano_queue.py` продолжает забирать новые ссылки. В контуре найдено
+  45 панорам, собран тур из 180 видов.
+- Домовые паспорта: 22 МКД из ГИС ЖКХ/«Реформы ЖКХ», этажность подставлена в
+  модель (дом 5 — 3 этажа), в карточке адреса — год, квартиры, площадь, кадастр.
 - Публичный репозиторий: https://github.com/gamesmod/zelenaya-roshcha-3d
 - Не проверено в песочнице: реальный FPS на GPU уровня GTX 1060 (нет GPU).
