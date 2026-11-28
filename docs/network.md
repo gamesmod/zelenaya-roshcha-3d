@@ -1,0 +1,24 @@
+# Сетевые адреса проекта
+
+Правило: до первого запроса к новому домену он должен быть записан здесь. Игра в рантайме обращается только к тайловому серверу Яндекса; остальные адреса — этап сборки и Шаг 0.
+
+## Рантайм (игра)
+
+- Тайлы спутника Яндекса: `https://core-sat.maps.yandex.net/tiles?l=sat&v=3.1502.0&x={x}&y={y}&z={z}&lang=ru_RU`
+  - Проверено 2026-11-28: HTTP 200, `image/jpeg`, 256×256; стандартная схема Web Mercator x/y/z.
+  - Резервный хост (не используется): `https://sat01.maps.yandex.net/tiles?...` — 200.
+  - Атрибуция: «© Яндекс». Тайлы не перекрашивать и не раздавать отдельно; кэш — только для офлайн-просмотра этого проекта.
+- Панорамы: `https://pano.maps.yandex.net/` — 403 на корне, рабочий endpoint не подтверждён; в коде не используется, фасады процедурные.
+
+## Шаг 0 и сборка
+
+- Overpass (рабочее зеркало): `https://overpass.openstreetmap.fr/api/interpreter` — 200, срез данных 2026-11-28.
+- Overpass (основной, недоступен из песочницы): `https://overpass-api.de/api/interpreter` — 406.
+- Overpass (не использовать): `https://overpass.osm.ch/api/interpreter` — пустая/устаревшая база.
+- Скачивание тайлов: тот же `core-sat.maps.yandex.net`.
+- Референс-репозиторий и проверка лицензии: `https://github.com/RodZill4/godot-openstreetmap` — код не копируется.
+- Шаблоны экспорта Godot 4.3.3: `https://github.com/godotengine/godot/releases/...`, `https://objects.githubusercontent.com/...` — только этап сборки.
+
+## Не использовать
+
+Nominatim, Google, Bing, Mapbox, OpenTopoMap и любые другие тайловые серверы — только перечисленные выше адреса.
