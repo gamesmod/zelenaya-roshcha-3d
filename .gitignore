@@ -5,6 +5,9 @@
 # Local Godot/MCP tooling
 addons/godot_mcp_toolkit/
 
+# Removed third-party experiment; kept only in tag experiment/road-generator
+addons/road-generator/
+
 # Build and dependency outputs
 dist/
 releases/

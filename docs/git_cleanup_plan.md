@@ -14,6 +14,13 @@
 > отслеживается. Это движущаяся цель: перед выполнением плана перепроверьте
 > `git status`. Принципы плана от этого не меняются.
 
+> **Обновление на 11:23.** По решению заказчика `road-generator` удалён из
+> `main`. Эксперимент сохранён тегом `experiment/road-generator` (вершина
+> `49679da`, включая `fe0cb0b` с демо и зондами). Удалены 124 файла плагина,
+> `tools/road_probe.*`, `tools/road_demo.*` и `docs/verify/road_demo.png`;
+> `tools/perf_chunks.*` оставлен. Плагин убран из `project.godot`, правило
+> `addons/road-generator/` добавлено в `.gitignore`.
+
 ## 1. Что произошло с момента прошлого отчёта
 
 Параллельный агент оформил и запушил серию коммитов:
@@ -54,6 +61,78 @@
   **Опасная версия с удалёнными правилами не попала в историю.**
 - **`.gitattributes`** добавлен: `* text=auto eol=lf`. Это полезно, но при
   `git add` появляются предупреждения о CRLF в панорамных `.md`/`.json`.
+
+### 1.1. `road-generator`: текущий статус и решение
+
+**Статус на 11:18:**
+
+- 124 файла, 6,12 МБ, MIT, версия 0.9.5 (Moo-Ack! Productions), добавлен
+  коммитом `42962c5`.
+- Включён в `project.godot` в `[editor_plugins]` вместе с MCP toolkit.
+- В игровых скриптах и сценах ссылок нет. Плагин используют только
+  инструменты: `tools/road_probe.gd` (3 отслеживаемых файла) и новые
+  `tools/road_demo.gd/.tscn` + `docs/verify/road_demo.png` (пока untracked).
+- Headless-проверка `godot --headless --path . tools/road_probe.tscn` на
+  Godot 4.7.2 прошла: `PROBE: Street points=60 segs=59 meshes=59 verts=3552`,
+  `road_ms=529.2`, `pad_ms=1.8`, `frame_ms=58.4`. Совместимость есть, но
+  генерация 60 точек занимает ~0,53 с — для рантайма игры это заметно.
+- AGENTS.md: «Без сторонних плагинов, кроме служебного
+  `addons/godot_mcp_toolkit`». Текущее использование — нарушение.
+
+**Вывод (выполнен):** в `main` плагин не нужен. Он не участвовал в игре,
+добавлял 6,12 МБ и 124 файла стороннего кода, а также включал editor-plugin.
+**Плагин удалён из main, эксперимент сохранён отдельно:**
+
+1. Сохранить ветку/тег `experiment/road-generator` или патч
+   `docs/experiments/road_generator.patch` со ссылкой на upstream
+   `https://github.com/TheDuckCow/godot-road-generator`, версией 0.9.5 и
+   результатами `road_probe`.
+2. В main: `git rm -r addons/road-generator`, убрать
+   `res://addons/road-generator/plugin.cfg` из `[editor_plugins]` в
+   `project.godot`.
+3. Удалить/архивировать `tools/road_probe.*`, `tools/road_demo.*`,
+   `docs/verify/road_demo.png`. `tools/perf_chunks.*` оставить — он не
+   зависит от плагина и полезен для замеров мира.
+4. Добавить `addons/road-generator/` в `.gitignore`, чтобы плагин случайно
+   не вернулся.
+5. Коммит: `Чистка: убрать экспериментальный road-generator`.
+
+**Выполнено на 11:23:** тег `experiment/road-generator` создан; удалены
+124 файла `addons/road-generator`, `tools/road_probe.*`, `tools/road_demo.*`
+и `docs/verify/road_demo.png`; `project.godot` оставляет только MCP toolkit;
+`addons/road-generator/` добавлен в `.gitignore`; сохранён
+`docs/experiments/road_generator/README.md`; `tools/perf_chunks.*` не тронут.
+Удаление фиксируется коммитом `Чистка: убрать экспериментальный road-generator`.
+
+История всё равно останется с 6,12 МБ плагина; полная очистка истории —
+отдельное решение с force-push, не делать без согласования.
+
+**Критерий «игра реально использует» (а не только инструменты):**
+
+1. В `scenes/main.tscn` или в сцене, которую игра инстанцирует, есть узлы
+   `RoadManager`, `RoadContainer`, `RoadPoint` или `RoadLane`.
+2. Runtime-скрипты игры (`scripts/main.gd`, `scripts/world.gd`,
+   `scripts/game.gd`, `scripts/player.gd`) ссылаются на классы плагина.
+3. Отключение плагина ломает игровую сцену или дороги, а не только
+   `tools/road_probe`/`tools/road_demo`.
+4. Headless-запуск именно игры (без `tools/road_*`) проходит и строит
+   дороги; при удалении плагина появляется ошибка или пропадают дороги.
+5. Плагин не нужен только для разового замера или демонстрации.
+
+Проверка:
+
+```powershell
+git grep -n -E 'RoadManager|RoadContainer|RoadPoint|RoadLane|road-generator' -- ':!addons/road-generator' ':!tools/road_probe.gd' ':!tools/road_demo.gd'
+godot --headless --path . --quit-after 60 -- --offline
+```
+
+**Сейчас критерий не выполнен:** runtime-ссылок ноль, а `road_probe` и
+`road_demo` — инструменты, не игра. Они доказывают работоспособность
+плагина, но не его участие в игре.
+
+**Если заказчик решит оставить:** добавить явное исключение в AGENTS.md,
+атрибуцию MIT/автора/версии в README и оставить плагин только если игра
+реально начнёт его использовать. Иначе это балласт и нарушение правил.
 
 ## 2. Текущие незакоммиченные файлы
 
@@ -238,7 +317,11 @@ git show 0dc5ddc -- docs/sky_volumetric.md
 
 После этого рядовой `--bench` или `--shots` не должен пачкать `git status`.
 
-### Шаг 5. Решить судьбу `road-generator`
+### Шаг 5. Убрать `road-generator` из main, сохранив эксперимент — выполнено
+
+**Выполнено 28.11.2026:** создан тег `experiment/road-generator`; плагин и
+зависимые инструменты удалены из `main`; `perf_chunks` оставлен. Ниже —
+исходный план и фактически выполненные команды.
 
 Плагин MIT v0.9.5, 124 файла, используется только `tools/road_probe.gd`;
 игровые сцены и скрипты — нет. AGENTS.md разрешает только
@@ -250,14 +333,18 @@ git show 0dc5ddc -- docs/sky_volumetric.md
 - **Удалить (рекомендуется, если эксперимент не нужен игре)**:
 
 ```powershell
+# Сначала сохранить эксперимент в ветке/патче, затем:
 git rm -r addons/road-generator
 # убрать res://addons/road-generator/plugin.cfg из project.godot [editor_plugins]
-# удалить или перенести tools/road_probe.* в tools/archive/
+git rm tools/road_probe.gd tools/road_probe.gd.uid tools/road_probe.tscn
+# tools/road_demo.* и docs/verify/road_demo.png — удалить или перенести
+# в ветку experiment/road-generator; tools/perf_chunks.* оставить
+# добавить addons/road-generator/ в .gitignore
 git commit -m "Чистка: убрать экспериментальный road-generator"
 ```
 
-После удаления добавить `addons/road-generator/` в `.gitignore`, чтобы
-случайно не вернуть. Это решение лучше согласовать с заказчиком: оно
+Правило `addons/road-generator/` добавлено в `.gitignore`, чтобы плагин
+случайно не вернулся. Решение согласовано с заказчиком 28.11.2026; оно
 затрагивает правило AGENTS.md и 124 файла истории.
 
 ### Шаг 6. Сделать отчёты детерминированными
@@ -313,7 +400,8 @@ git status --porcelain  # после бенчмарка должно быть п
   которые одновременно попадают под игнор.
 - `docs/verify` содержит только курируемые изображения; оперативные кадры
   идут в `tmp/verify/`.
-- Решение по `road-generator` зафиксировано в AGENTS.md/README; сторонних
+- Решение по `road-generator` зафиксировано: плагин удалён из `main`,
+  эксперимент сохранён тегом `experiment/road-generator`; сторонних
   плагинов без явного разрешения нет.
 - `.gitattributes` нормализация выполнена одним отдельным коммитом; сборка
   headless проходит без ошибок.
@@ -325,6 +413,7 @@ git status --porcelain  # после бенчмарка должно быть п
    они убирают текущий грязный статус.
 2. **Ближайшее**: шаг 4 (вывод скриншотов в `tmp/`) — предотвращает
    повторение проблемы.
-3. **По решению заказчика**: шаг 5 (`road-generator`) — политика AGENTS.md.
+3. **Выполнено 28.11.2026**: шаг 5 (`road-generator`) — плагин удалён из
+   `main`, эксперимент сохранён тегом.
 4. **Технический долг**: шаги 6–7 (детерминированность, EOL) — можно
    сделать отдельными небольшими коммитами.
