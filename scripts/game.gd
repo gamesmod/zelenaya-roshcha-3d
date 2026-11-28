@@ -205,6 +205,7 @@ func player_died() -> void:
     if state != "playing":
         return
     state = "gameover"
+    print("GAME OVER: счёт %d, волна %d" % [score, wave_index + 1])
     _token += 1
     player.set_mouse_captured(false)
     state_changed.emit(state)

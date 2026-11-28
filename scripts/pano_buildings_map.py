@@ -43,7 +43,7 @@ def main():
     lats = [p[0] for p in village_ll]
     lons = [p[1] for p in village_ll]
     x0f, y0f = lonlat_to_tile_f(max(lats), min(lons), z)
-    x1f, y1f = lonlat_to_tile_f(min(lats), max(lats), z)
+    x1f, y1f = lonlat_to_tile_f(min(lats), max(lons), z)
     xs = range(int(x0f) - 1, int(x1f) + 2)
     ys = range(int(y0f) - 1, int(y1f) + 2)
     W, H = len(xs) * 256, len(ys) * 256
@@ -61,12 +61,17 @@ def main():
         tx, ty = lonlat_to_tile_f(p[1], p[0], z)
         return ((tx - xs.start) * 256, (ty - ys.start) * 256)
 
+    d.ellipse([W // 2 - 30, H // 2 - 30, W // 2 + 30, H // 2 + 30],
+              outline=(255, 0, 0, 255), width=6)
+    print("канвас", W, H, "точек тура", len(points))
     d.line([px(p) for p in village_ll] + [px(village_ll[0])],
            fill=(255, 214, 0, 255), width=4)
     for b in buildings:
         if not b["village"]:
             continue
         pts = [px(lonlat(p)) for p in b["poly"]]
+        if b["id"] == "738456826":
+            print("пример", b["id"], pts[:2])
         if b["id"] in observed:
             color = (80, 220, 120, 210)
         elif b["addr"]:
