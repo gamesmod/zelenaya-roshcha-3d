@@ -38,6 +38,7 @@ var _selection_label: Label3D = null
 var _font: Font = null
 var _font_bold: Font = null
 var _fallback_tex: Texture2D = null
+var _pano_tex: Texture2D = null
 
 var _facade_shader: Shader = preload("res://shaders/facade.gdshader")
 var _roof_mat: StandardMaterial3D
@@ -385,9 +386,15 @@ func _collect_buildings() -> void:
         var c := _centroid(poly)
         var key := _chunk_of(c)
         var info := TagTable.address_info(tags)
+        if id == 738456821 and not info.has_address:
+            # Панорама Яндекс.Карт: кирпичный дом 5 с зелёной мансардой;
+            # в OSM адрес у здания не проставлен.
+            info["place"] = "посёлок Зелёная Роща"
+            info["housenumber"] = "5"
+            info["has_address"] = true
         var b := {
             "id": id, "poly": poly, "holes": [],
-            "height": TagTable.building_height(tags),
+            "height": 10.5 if id == 738456821 else TagTable.building_height(tags),
             "color": TagTable.building_color(tags),
             "info": info, "centroid": c
         }
@@ -699,14 +706,21 @@ func _build_buildings_chunk(chunk: Dictionary) -> void:
     var wall_mat := ShaderMaterial.new()
     wall_mat.shader = _facade_shader
     wall_mat.set_shader_parameter("windows_enabled", true)
-    var detail_mesh := FeatureBuilder.build_building_mesh(chunk.buildings, wall_mat, _roof_mat)
+    var pano_tex := _panorama_texture()
+    if pano_tex != null:
+        wall_mat.set_shader_parameter("panorama_texture", pano_tex)
+    var others: Array = []
+    for b in chunk.buildings:
+        if b.id != 738456821:
+            others.append(b)
+    var detail_mesh := FeatureBuilder.build_building_mesh(others, wall_mat, _roof_mat)
     if detail_mesh.get_surface_count() > 0:
         var detail := MeshInstance3D.new()
         detail.mesh = detail_mesh
         detail.name = "BuildingsDetail_%d_%d" % [chunk.x, chunk.y]
         layers.buildings.add_child(detail)
         chunk["detail"] = detail
-    var box_mesh := FeatureBuilder.build_box_mesh(chunk.buildings, _box_mat)
+    var box_mesh := FeatureBuilder.build_box_mesh(others, _box_mat)
     if box_mesh.get_surface_count() > 0:
         var box := MeshInstance3D.new()
         box.mesh = box_mesh
@@ -715,6 +729,35 @@ func _build_buildings_chunk(chunk: Dictionary) -> void:
         layers.buildings.add_child(box)
         chunk["box"] = box
     for b in chunk.buildings:
+        if b.id == 738456821 and pano_tex != null:
+            var house_mat := wall_mat.duplicate() as ShaderMaterial
+            house_mat.set_shader_parameter("panorama_enabled", true)
+            house_mat.set_shader_parameter("panorama_uv", Vector4(0.0, 0.0, 0.12, 0.30))
+            var roof5 := StandardMaterial3D.new()
+            roof5.albedo_color = Color("#4a8f72")
+            roof5.roughness = 0.92
+            var hm := FeatureBuilder.build_building_mesh([b], house_mat, roof5)
+            if hm.get_surface_count() > 0:
+                var hmi := MeshInstance3D.new()
+                hmi.mesh = hm
+                hmi.name = "House5"
+                layers.buildings.add_child(hmi)
+            var hfaces := hm.get_faces()
+            if not hfaces.is_empty():
+                var hshape := ConcavePolygonShape3D.new()
+                hshape.set_faces(hfaces)
+                var hbody := StaticBody3D.new()
+                hbody.collision_layer = BUILDING_MASK
+                hbody.collision_mask = 0
+                hbody.input_ray_pickable = true
+                var hcol := CollisionShape3D.new()
+                hcol.shape = hshape
+                hbody.add_child(hcol)
+                hbody.set_meta("address", b.info)
+                hbody.set_meta("building_id", b.id)
+                hbody.set_meta("aabb", _building_aabb(b))
+                layers.buildings.add_child(hbody)
+            continue
         var one := FeatureBuilder.build_building_mesh([b], wall_mat, _roof_mat)
         var faces := one.get_faces()
         if faces.is_empty():
@@ -732,6 +775,18 @@ func _build_buildings_chunk(chunk: Dictionary) -> void:
         body.set_meta("building_id", b.id)
         body.set_meta("aabb", _building_aabb(b))
         layers.buildings.add_child(body)
+
+func _panorama_texture() -> Texture2D:
+    if _pano_tex != null:
+        return _pano_tex
+    var path := "res://data/pano/house5_facade.png"
+    if not FileAccess.file_exists(path):
+        return null
+    var img := Image.new()
+    if img.load(path) != OK:
+        return null
+    _pano_tex = ImageTexture.create_from_image(img)
+    return _pano_tex
 
 func _building_aabb(b: Dictionary) -> AABB:
     var pts := _open(b.poly)
@@ -820,12 +875,12 @@ func _make_label(text: String, pos: Vector3, size: int, color: Color, bold: bool
     label.text = text
     label.font = _font_bold if bold else _font
     label.font_size = size
-    label.pixel_size = 0.05
+    label.pixel_size = 0.18
     label.modulate = color
     label.outline_size = 8
     label.outline_modulate = Color(0.03, 0.07, 0.05)
     label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-    label.fixed_size = true
+    label.fixed_size = false
     label.no_depth_test = true
     label.position = pos
     layers.labels.add_child(label)

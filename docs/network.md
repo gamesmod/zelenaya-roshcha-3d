@@ -8,7 +8,9 @@
   - Проверено 2026-11-28: HTTP 200, `image/jpeg`, 256×256; стандартная схема Web Mercator x/y/z.
   - Резервный хост (не используется): `https://sat01.maps.yandex.net/tiles?...` — 200.
   - Атрибуция: «© Яндекс». Тайлы не перекрашивать и не раздавать отдельно; кэш — только для офлайн-просмотра этого проекта.
-- Панорамы: `https://pano.maps.yandex.net/` — 403 на корне, рабочий endpoint не подтверждён; в коде не используется, фасады процедурные.
+- Панорамы (метаданные): `https://api-maps.yandex.ru/services/panoramas/1.x/?l=stv&lang=ru_RU&oid=<id>&origin=userAction&provider=streetview` — JSON, 200 без куки.
+- Панорамы (тайлы): `https://pano.maps.yandex.net/<imageId>/<level>.<x>.<y>` — JPEG 256×256, 200 с заголовком `Referer: https://yandex.ru/maps/`; без Referer — 403. Уровень 0 — полотно 17664×6222.
+- Фасад дома 5 (`data/pano/house5_facade.png`) вырезан из панорамы `1302429661_653696860_23_1747309610`; скрипты `scripts/fetch_pano.py` и `scripts/pano_view.py` кэшируют полотно в `/tmp` и не входят в поставку.
 
 ## Шаг 0 и сборка
 

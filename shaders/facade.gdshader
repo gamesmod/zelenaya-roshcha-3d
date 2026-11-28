@@ -8,6 +8,9 @@ uniform vec3 window_color : source_color = vec3(0.13, 0.19, 0.23);
 uniform vec3 window_light : source_color = vec3(0.42, 0.50, 0.55);
 uniform vec3 frame_color : source_color = vec3(0.84, 0.81, 0.74);
 uniform float noise_strength = 0.02;
+uniform sampler2D panorama_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool panorama_enabled = false;
+uniform vec4 panorama_uv = vec4(0.0, 0.0, 1.0, 1.0);
 
 varying vec3 v_world;
 
@@ -29,7 +32,10 @@ void fragment() {
     base = mix(base, base * 0.58, plinth);
 
     vec3 col = base;
-    if (windows_enabled) {
+    if (panorama_enabled) {
+        vec2 puv = panorama_uv.xy + UV * panorama_uv.zw;
+        col = texture(panorama_texture, vec2(puv.x, 1.0 - puv.y)).rgb;
+    } else if (windows_enabled) {
         vec2 cell = fract(UV);
         float wx = step(0.28, cell.x) * step(cell.x, 0.72);
         float wy = step(0.35, cell.y) * step(cell.y, 0.78);

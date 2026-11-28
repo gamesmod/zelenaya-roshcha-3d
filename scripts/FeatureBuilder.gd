@@ -142,9 +142,11 @@ static func _flat_surface(st: SurfaceTool, outer: PackedVector2Array, holes: Arr
             var p0 := poly[indices[i]]
             var p1 := poly[indices[i + 1]]
             var p2 := poly[indices[i + 2]]
+            # Координата z = -y зеркалит полигон: чтобы крыша смотрела вверх,
+            # треугольники обходим в обратном порядке.
             _v(st, Vector3(p0.x, y, -p0.y), Vector3.UP, Vector2(p0.x / 6.0, p0.y / 6.0), color)
-            _v(st, Vector3(p1.x, y, -p1.y), Vector3.UP, Vector2(p1.x / 6.0, p1.y / 6.0), color)
             _v(st, Vector3(p2.x, y, -p2.y), Vector3.UP, Vector2(p2.x / 6.0, p2.y / 6.0), color)
+            _v(st, Vector3(p1.x, y, -p1.y), Vector3.UP, Vector2(p1.x / 6.0, p1.y / 6.0), color)
 
 static func build_building_mesh(buildings: Array, wall_material: Material, roof_material: Material) -> ArrayMesh:
     var mesh := ArrayMesh.new()

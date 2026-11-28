@@ -7,3 +7,4 @@ ground_cache/
 releases/
 *.log
 *.tmp
+data/pano/tiles0/
