@@ -127,6 +127,7 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/pano.md](docs/pano.md) — панорамы Яндекса: конвейер, 13 точек заказчика, фасад дома 5.
 - [docs/yandex_maps_connector.md](docs/yandex_maps_connector.md) — MCP-коннектор Яндекс.Карт: геокодер, статические карты, спутник, панорамы.
 - [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
+- [docs/atmosphere.md](docs/atmosphere.md) — туман, освещение и постобработка в стиле STALKER и Half-Life: пресеты, экранный шейдер, тестовый стенд.
 - [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.
 
 ### Спутник и панорамы

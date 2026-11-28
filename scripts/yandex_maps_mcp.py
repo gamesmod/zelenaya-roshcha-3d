@@ -41,7 +41,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "tmp" / "yandex_maps"
 
-GEOCODER_URL = "https://geocode-maps.yandex.ru/v1"
+GEOCODER_URL = os.environ.get("YANDEX_GEOCODER_URL",
+                              "https://geocode-maps.yandex.ru/v1").rstrip("/")
 STATIC_URL = "https://static-maps.yandex.ru/v1"
 SAT_TILE_URL = ("https://core-sat.maps.yandex.net/tiles?l=sat&v=3.1502.0"
                 "&x={x}&y={y}&z={z}&lang=ru_RU")

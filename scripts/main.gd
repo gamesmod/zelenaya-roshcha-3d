@@ -8,6 +8,7 @@ var player: Node3D
 var game: Node
 var hud: CanvasLayer
 var sfx: Node
+var _sky: RoshchaSky
 var _autostart := false
 var _shots := false
 
@@ -55,14 +56,21 @@ func _setup_environment() -> void:
     var env := Environment.new()
     env.background_mode = Environment.BG_SKY
     var sky := Sky.new()
-    var sky_mat := ProceduralSkyMaterial.new()
-    sky_mat.sky_top_color = Color("#5f92bf")
-    sky_mat.sky_horizon_color = Color("#dbe4d8")
-    sky_mat.ground_bottom_color = Color("#4b5a44")
-    sky_mat.ground_horizon_color = Color("#a9b7a2")
-    sky_mat.sun_angle_max = 8.0
-    sky_mat.sun_curve = 0.08
-    sky.sky_material = sky_mat
+    if RoshchaSky.is_supported():
+        # Официальный шейдер Godot: физическое небо и объёмные облака.
+        _sky = RoshchaSky.new()
+        _sky.apply(_sky_day_params())
+        sky.sky_material = _sky.material
+    else:
+        # Запасной путь для gl_compatibility: процедурное небо без объёма.
+        var sky_mat := ProceduralSkyMaterial.new()
+        sky_mat.sky_top_color = Color("#5f92bf")
+        sky_mat.sky_horizon_color = Color("#dbe4d8")
+        sky_mat.ground_bottom_color = Color("#4b5a44")
+        sky_mat.ground_horizon_color = Color("#a9b7a2")
+        sky_mat.sun_angle_max = 8.0
+        sky_mat.sun_curve = 0.08
+        sky.sky_material = sky_mat
     env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
     env.ambient_light_energy = 0.55
@@ -108,6 +116,32 @@ func _setup_environment() -> void:
     fill.light_energy = 0.3
     fill.shadow_enabled = false
     add_child(fill)
+
+
+func _sky_day_params() -> Dictionary:
+    ## Дневное небо: те же параметры, что у пресета day в atmosphere.gd.
+    return {
+        "vol_cloud_coverage": 0.3,
+        "vol_cloud_density": 0.05,
+        "vol_cloud_steps_range": Vector2(96, 64),
+        "vol_clouds_screen_lod": 0.75,
+        "vol_cloud_time_scale": 5.0,
+        "vol_rayleigh": 2.0,
+        "vol_mie": 0.05,
+        "vol_turbidity": 6.0,
+        "vol_exposure": 0.1,
+        "vol_ground_color": Color(0.30, 0.35, 0.27, 1.0),
+    }
+
+
+func _process(delta: float) -> void:
+    if _sky == null:
+        return
+    _sky.update_time(delta)
+    var cam := get_viewport().get_camera_3d()
+    if cam != null:
+        _sky.set_camera_height(cam.global_position.y)
+
 
 func _on_build_finished(stats: Dictionary) -> void:
     print("Main: мир собран | " + str(stats))
