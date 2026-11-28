@@ -1,0 +1,59 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T01:06:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 148930277,
+  "lat": 57.5566903,
+  "lon": 38.3360887,
+  "tags": {
+    "addr:country": "RU",
+    "addr:district": "Угличский муниципальный округ",
+    "addr:region": "Ярославская область",
+    "name": "Зелёная Роща",
+    "official_status": "ru:посёлок",
+    "place": "village"
+  }
+},
+{
+  "type": "way",
+  "id": 15215439,
+  "bounds": {
+    "minlat": 57.5543053,
+    "minlon": 38.3313153,
+    "maxlat": 57.5574271,
+    "maxlon": 38.3412551
+  },
+  "nodes": [
+    150431306,
+    150431311,
+    150431315,
+    150431319,
+    150431323,
+    150431327,
+    150431331,
+    150431335,
+    150431340,
+    150431342,
+    150431346,
+    150431350,
+    150431306
+  ],
+  "tags": {
+    "addr:country": "RU",
+    "addr:district": "Угличский муниципальный округ",
+    "addr:region": "Ярославская область",
+    "name": "Зелёная Роща",
+    "official_status": "ru:посёлок",
+    "place": "village"
+  }
+}
+
+  ]
+}
