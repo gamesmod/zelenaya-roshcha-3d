@@ -1199,7 +1199,13 @@ func _build_grass() -> void:
     var tries := 0
     while placed < count and tries < count * 4:
         tries += 1
-        var p := Vector2(_rng.randf_range(-315, 315), _rng.randf_range(-215, 215))
+        var p: Vector2
+        if _rng.randf() < 0.38:
+            p = Vector2(32, -60) + Vector2(_rng.randf_range(-65, 65), _rng.randf_range(-55, 55))
+        else:
+            p = Vector2(_rng.randf_range(-300, 300), _rng.randf_range(-200, 200))
+        if not _in_bounds(p):
+            continue
         if _near_road(p, 2.0) or _inside_building(p, 0.8) or _inside_water(p):
             continue
         var s := _rng.randf_range(0.7, 1.6)

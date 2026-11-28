@@ -542,10 +542,12 @@ def panorama_image(oid: str = "", lat: float | None = None, lon: float | None = 
     else:
         if lat is None or lon is None:
             raise ToolError("Укажите oid панорамы или lat/lon точки.")
-        candidates = find_panoramas(lat, lon, radius_m=60.0, limit=1)
-        if not candidates:
-            raise ToolError(f"Панорамы рядом с {lat:.5f},{lon:.5f} не найдены.")
-        meta = pano_meta_by_oid(candidates[0]["panorama_id"])
+        meta = pano_meta_by_ll(lon, lat)
+        if not meta:
+            candidates = find_panoramas(lat, lon, radius_m=60.0, limit=1)
+            if not candidates:
+                raise ToolError(f"Панорамы рядом с {lat:.5f},{lon:.5f} не найдены.")
+            meta = pano_meta_by_oid(candidates[0]["panorama_id"])
     levels = {z["level"]: z for z in meta["Images"]["Zooms"]}
     if level not in levels:
         raise ToolError(f"Уровня {level} нет; доступны: {sorted(levels)}")

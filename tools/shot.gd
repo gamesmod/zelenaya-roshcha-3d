@@ -23,8 +23,8 @@ func _setup_environment() -> void:
     sky_mat.sky_horizon_color = Color("#d7dfd9")
     sky_mat.ground_bottom_color = Color("#4f5c47")
     sky_mat.ground_horizon_color = Color("#aab6a3")
-    sky_mat.sun_angle_max = 30.0
-    sky_mat.sun_curve = 0.15
+    sky_mat.sun_angle_max = 8.0
+    sky_mat.sun_curve = 0.08
     sky.sky_material = sky_mat
     env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -77,7 +77,7 @@ func _on_built(_stats: Dictionary) -> void:
         {"name": "spot_d", "pos": Vector3(0, 1.7, -20), "look": Vector3(0, 1.6, -120)},
         {"name": "spot_e", "pos": Vector3(-60, 1.7, -40), "look": Vector3(60, 1.6, -60)},
         {"name": "map_center", "pos": Vector3(30, 1.8, -60), "look": Vector3(-80, 3.0, -75)},
-        {"name": "map_house5", "pos": Vector3(-5, 2.0, -30), "look": Vector3(23, 5, -88)},
+        {"name": "map_house5", "pos": Vector3(8, 2.0, -72), "look": Vector3(23, 4.5, -88)},
         {"name": "map_street_east", "pos": Vector3(-60, 1.8, -80), "look": Vector3(250, 3, -40)},
     ]
     for s in shots:

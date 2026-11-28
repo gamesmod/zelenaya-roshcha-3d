@@ -60,8 +60,8 @@ func _setup_environment() -> void:
     sky_mat.sky_horizon_color = Color("#dbe4d8")
     sky_mat.ground_bottom_color = Color("#4b5a44")
     sky_mat.ground_horizon_color = Color("#a9b7a2")
-    sky_mat.sun_angle_max = 24.0
-    sky_mat.sun_curve = 0.12
+    sky_mat.sun_angle_max = 8.0
+    sky_mat.sun_curve = 0.08
     sky.sky_material = sky_mat
     env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY

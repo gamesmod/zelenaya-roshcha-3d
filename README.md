@@ -125,6 +125,7 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/network.md](docs/network.md) — единственный список сетевых доменов до первого запроса.
 - [docs/step0/notes.md](docs/step0/notes.md) — разведка Overpass/Яндекса.
 - [docs/pano.md](docs/pano.md) — панорамы Яндекса: конвейер, 13 точек заказчика, фасад дома 5.
+- [docs/yandex_maps_connector.md](docs/yandex_maps_connector.md) — MCP-коннектор Яндекс.Карт: геокодер, статические карты, спутник, панорамы.
 - [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
 - [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.
 
