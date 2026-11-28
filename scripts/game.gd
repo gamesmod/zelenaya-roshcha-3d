@@ -100,6 +100,7 @@ func _spawn_wave() -> void:
         alive += 1
     wave_started.emit(wave_index + 1, WAVES.size(), alive)
     thrower_count_changed.emit(alive, total_in_wave)
+    print("WAVE: %d/%d | метателей %d | счёт %d | здоровье %.0f" % [wave_index + 1, WAVES.size(), alive, score, player.health])
     var titles := ["Пасхальный обстрел", "Яйца летят!", "Улица в яйцах", "Пасхальный ливень", "Решающий бой"]
     var title: String = titles[mini(wave_index, titles.size() - 1)]
     message.emit("Волна %d из %d — %s" % [wave_index + 1, WAVES.size(), title], Color("#ffd54a"))
@@ -171,6 +172,7 @@ func _wave_cleared() -> void:
     if not _damaged_this_wave:
         text += " (без единого попадания!)"
     message.emit(text, Color("#7fe0a8"))
+    print("WAVE CLEARED: %d | бонус %d | счёт %d" % [wave_index + 1, bonus, score])
     player.heal(30.0)
     if sfx:
         sfx.play("wave", -2.0, 1.1)

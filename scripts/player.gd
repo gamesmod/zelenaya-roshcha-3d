@@ -155,12 +155,14 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.y -= GRAVITY * delta
     move_and_slide()
-    # Границы посёлка.
+    # Границы посёлка: те же ±315/±215 м в «координатах посёлка»,
+    # переведённые в локальные координаты рамки.
+    var o := WorldConfig.village_point(Vector2.ZERO)
     var hx := 315.0
     var hz := 215.0
     var pos := global_position
-    pos.x = clampf(pos.x, -hx, hx)
-    pos.z = clampf(pos.z, -hz, hz)
+    pos.x = clampf(pos.x, o.x - hx, o.x + hx)
+    pos.z = clampf(pos.z, o.z - hz, o.z + hz)
     if pos != global_position:
         global_position = pos
     # Шаги.

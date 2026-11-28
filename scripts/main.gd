@@ -13,6 +13,7 @@ var _autostart := false
 var _shots := false
 var _sky_shot := false
 var _bench := false
+var _autoplay := false
 var _bench_steps := Vector2(128, 72)
 var _bench_coverage := -1.0
 var _bench_lod := -1.0
@@ -37,6 +38,7 @@ func _ready() -> void:
     _autostart = "--autostart" in args or "--shots" in args
     _shots = "--shots" in args
     _sky_shot = "--sky-shot" in args
+    _autoplay = "--autoplay" in args
     _setup_environment()
     sfx = preload("res://scripts/sfx.gd").new()
     sfx.name = "Sfx"
@@ -210,8 +212,21 @@ func _on_build_finished(stats: Dictionary) -> void:
         hud.start_game_debug()
         if _shots:
             _debug_shots()
+        if _autoplay:
+            _debug_autoplay()
     if _bench:
         _run_bench()
+
+func _debug_autoplay() -> void:
+    ## Автопрогон: машем ракеткой, пока игра идёт. Для headless-проверки волн.
+    while true:
+        await get_tree().create_timer(0.5).timeout
+        if game == null or game.state == "gameover" or game.state == "victory":
+            print("AUTOPLAY: конец | состояние=%s счёт=%d здоровье=%.0f" % [game.state, game.score, player.health])
+            get_tree().quit(0)
+            return
+        if game.state == "playing":
+            player._start_swing()
 
 func _debug_shots() -> void:
     await get_tree().create_timer(1.6).timeout

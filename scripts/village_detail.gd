@@ -89,7 +89,9 @@ func _make_materials() -> void:
 
 func _gather() -> void:
     _village = world._village_poly
-    _origin = _poly_center(_village)
+    # Начало «координат посёлка» — центр старой рамки: в них заданы зашитые
+    # точки деталей (стол, колодец, клумбы) и точки спавна игры.
+    _origin = WorldConfig.project(WorldConfig.VILLAGE_ORIGIN_LAT, WorldConfig.VILLAGE_ORIGIN_LON)
     for key in world.chunks:
         var chunk: Dictionary = world.chunks[key]
         for b in chunk.buildings:

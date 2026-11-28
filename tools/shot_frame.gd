@@ -9,6 +9,8 @@ func _ready() -> void:
     _setup_environment()
     world = load("res://scripts/world.gd").new()
     world.name = "World"
+    # Как в игре (main.gd): процедурная трава вместо спутниковой подложки.
+    world.use_ground_cache = false
     add_child(world)
     world.build_finished.connect(_on_built)
     world.build_failed.connect(func(r): print("FAIL: " + r); get_tree().quit(1))
@@ -76,6 +78,8 @@ func _on_built(_stats: Dictionary) -> void:
         {"name": "yandex_frame_street", "pos": Vector3(350, 1.8, -470), "look": Vector3(-140, 2.0, -490)},
         # Южная граница рамки: за ней мир заканчивается.
         {"name": "yandex_frame_south_edge", "pos": Vector3(0, 200, 700), "look": Vector3(0, 0, -200)},
+        # Северная граница от спавна: насколько виден край мира.
+        {"name": "yandex_frame_north_edge", "pos": Vector3(90, 1.7, -473), "look": Vector3(90, 1.6, -640)},
     ]
     for s in shots:
         await _take(s.name, s.pos, s.look)
