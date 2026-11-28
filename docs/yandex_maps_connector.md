@@ -46,7 +46,8 @@ manus-config connector ensure "Yandex Maps"
 
 ## Технические детали
 
-- **Geocoder API v1**: `https://geocode-maps.yandex.ru/v1?apikey=…&geocode=…&format=json`.
+- **Geocoder API v1**: `https://geocode-maps.yandex.ru/v1?apikey=…&geocode=…&format=json`;
+  адрес можно подменить переменной `YANDEX_GEOCODER_URL` (используется в тестах).
 - **Static API v1**: `https://static-maps.yandex.ru/v1?apikey=…&ll=…&z=…&size=…&maptype=…`;
   метки — `pt=lon,lat,pm2rdm~…`.
 - **Спутниковые тайлы**: `https://core-sat.maps.yandex.net/tiles?l=sat&v=3.1502.0&x={x}&y={y}&z={z}`,
@@ -67,6 +68,31 @@ manus-config connector ensure "Yandex Maps"
 - Спутниковый снимок — не более 160 тайлов на вызов; панорамное полотно — не более
   600 тайлов (уровни 2–4). Для уровня 0 скачивание слишком велико.
 - Максимальный размер статической карты — 650×450 px (ограничение бесплатного Static API).
+
+## Тестирование без ключа
+
+Для проверки геокодинга без настоящего ключа есть локальная заглушка
+`scripts/geocoder_stub.py`: она отвечает на `/v1` в формате Geocoder API и
+возвращает дом 5 посёлка (57.556659, 38.336664). MCP-сервер понимает переменную
+`YANDEX_GEOCODER_URL`, которой заглушка подменяет официальный эндпоинт.
+
+Запуск заглушки вручную:
+
+```bash
+python scripts/geocoder_stub.py --port 8765
+```
+
+Автотест сам поднимает заглушку на свободном порту, запускает MCP-сервер с
+тестовым ключом, проверяет прямой и обратный геокодинг и сообщение об отсутствии
+ключа:
+
+```bash
+python scripts/test_geocoder_stub.py
+```
+
+Ожидаемый итог — `ИТОГ: все проверки пройдены`. Заглушка не заменяет реальный
+Яндекс.Геокодер: она проверяет сетевой путь и разбор ответа, а не качество
+геокодинга.
 
 ## Ручной запуск
 

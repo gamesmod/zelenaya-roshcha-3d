@@ -22,6 +22,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -116,19 +117,27 @@ def pano_date(pano):
     return dt.datetime.fromtimestamp(ts).strftime("%d.%m.%Y")
 
 
+def pano_horizon(pano):
+    """Доля высоты полотна, где горизонт, из Origin[1] и размера уровня 1."""
+    zoom = next(z for z in pano["zooms"] if z["level"] == 1)
+    pitch = float((pano.get("origin") or [0, 0])[1])
+    return 0.5 + pitch * zoom["width"] / (360.0 * zoom["height"])
+
+
 def render_point(num, pano):
     src = stitch(pano)
     org = origin_heading(pano)
+    hz = pano_horizon(pano)
     vdir = OUT / "views"
     vdir.mkdir(parents=True, exist_ok=True)
     files = {}
     for h in HEADINGS:
         dst = vdir / f"{num:02d}_{h:03d}.jpg"
         if not dst.exists():
-            im = render(src, h, PITCH, FOV, org, HORIZON, VW, VH)
+            im = render(src, h, PITCH, FOV, org, hz, VW, VH)
             im.save(dst, quality=82)
         files[f"{h:03d}"] = str(dst.relative_to(OUT)).replace("\\", "/")
-    return src, org, files
+    return src, org, hz, files
 
 
 def make_strip(num, pano, src, org):
@@ -139,6 +148,9 @@ def make_strip(num, pano, src, org):
     w = 2048
     h = round(im.height * w / im.width)
     im = im.resize((w, h), Image.LANCZOS)
+    # Поворот полотна: x=0 — север (0°), а не левый край съёмки.
+    shift = int(round(((180.0 - org) % 360.0) / 360.0 * w))
+    im = Image.fromarray(np.roll(np.asarray(im), -shift, axis=1))
     header = 46
     canvas = Image.new("RGB", (w, h + header), (12, 20, 16))
     canvas.paste(im, (0, header))
@@ -150,7 +162,7 @@ def make_strip(num, pano, src, org):
     d.text((w - 430, 12), f"{pano['lon']:.6f}, {pano['lat']:.6f} · "
            f"{pano_date(pano)}", font=fs, fill=(170, 190, 178))
     for hdg in HEADINGS:
-        x = ((hdg - org + 180.0) % 360.0) / 360.0 * w
+        x = hdg / 360.0 * w
         d.line([(x, header), (x, header + 18)], fill=(255, 214, 0), width=2)
         d.text((x + 3, header + 2), f"{hdg}", font=fs, fill=(255, 240, 180),
                stroke_width=2, stroke_fill=(20, 20, 20))
@@ -301,7 +313,7 @@ def main():
     for k, pano in items:
         num = pano["num"]
         print(f"[{num:02d}/{len(panos)}] {pano['oid']} …", flush=True)
-        src, org, files = render_point(num, pano)
+        src, org, hz, files = render_point(num, pano)
         make_strip(num, pano, src, org)
         make_point_sheet(num, pano, org, files)
         records.append({
@@ -317,6 +329,7 @@ def main():
             "date": pano_date(pano),
             "origin": pano.get("origin"),
             "origin_heading": round(org, 2),
+            "horizon": round(hz, 4),
             "views": files,
         })
         print(f"    готово, {time.time() - t0:.0f} с", flush=True)

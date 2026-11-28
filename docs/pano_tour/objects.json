@@ -1,0 +1,200 @@
+{
+ "summary": {
+  "points": 2,
+  "buildings": 350,
+  "buildings_village": 25,
+  "barriers": 43,
+  "roads": 138,
+  "amenities": 29,
+  "trees": 0,
+  "water": 17
+ },
+ "points": [
+  {
+   "num": 1,
+   "oid": "1302440585_653733571_23_1747309372",
+   "lon": 38.33861762819999,
+   "lat": 57.5531327415,
+   "x_m": 186.19,
+   "y_m": -319.18,
+   "date": "15.05.2025",
+   "sectors": {
+    "0": [],
+    "30": [
+     {
+      "kind": "road",
+      "dist": 47.7,
+      "bearing": 25.9,
+      "id": "10671718",
+      "label": "дорога service",
+      "height": null,
+      "color": null,
+      "texture": null
+     },
+     {
+      "kind": "road",
+      "dist": 47.7,
+      "bearing": 25.9,
+      "id": "131541276",
+      "label": "дорога primary",
+      "height": null,
+      "color": null,
+      "texture": null
+     }
+    ],
+    "60": [],
+    "90": [
+     {
+      "kind": "building",
+      "dist": 58.2,
+      "bearing": 96.8,
+      "id": "284219606",
+      "label": "дом 36К, 1 эт.",
+      "height": 3.0,
+      "color": "",
+      "texture": "процедурный фасад: цвет #C0C0C0, окна шейдера, цоколь; крыша по типу"
+     }
+    ],
+    "120": [],
+    "150": [
+     {
+      "kind": "barrier",
+      "dist": 32.0,
+      "bearing": 155.3,
+      "id": "738456814",
+      "label": "забор fence",
+      "height": null,
+      "color": null,
+      "texture": null
+     }
+    ],
+    "180": [
+     {
+      "kind": "building",
+      "dist": 102.5,
+      "bearing": 178.4,
+      "id": "1380232207",
+      "label": "дом 36И, 2 эт.",
+      "height": 6.0,
+      "color": "",
+      "texture": "процедурный фасад: цвет #C0C0C0, окна шейдера, цоколь; крыша по типу"
+     }
+    ],
+    "210": [],
+    "240": [],
+    "270": [],
+    "300": [
+     {
+      "kind": "road",
+      "dist": 0.4,
+      "bearing": 296.4,
+      "id": "72611275",
+      "label": "дорога Рыбинское шоссе",
+      "height": null,
+      "color": null,
+      "texture": null
+     }
+    ],
+    "330": []
+   }
+  },
+  {
+   "num": 2,
+   "oid": "1302453851_653731669_23_1747310205",
+   "lon": 38.34084155709999,
+   "lat": 57.553304137,
+   "x_m": 319.0,
+   "y_m": -300.1,
+   "date": "15.05.2025",
+   "sectors": {
+    "0": [],
+    "30": [],
+    "60": [
+     {
+      "kind": "building",
+      "dist": 30.5,
+      "bearing": 57.8,
+      "id": "738524061",
+      "label": "здание 738524061",
+      "height": 6.0,
+      "color": "",
+      "texture": "процедурный фасад: цвет #C0C0C0, окна шейдера, цоколь; крыша по типу"
+     }
+    ],
+    "90": [],
+    "120": [],
+    "150": [
+     {
+      "kind": "building",
+      "dist": 21.7,
+      "bearing": 158.8,
+      "id": "283645667",
+      "label": "здание 283645667",
+      "height": 6.0,
+      "color": "",
+      "texture": "процедурный фасад: цвет #C0C0C0, окна шейдера, цоколь; крыша по типу"
+     }
+    ],
+    "180": [
+     {
+      "kind": "road",
+      "dist": 2.7,
+      "bearing": 193.2,
+      "id": "10671718",
+      "label": "дорога service",
+      "height": null,
+      "color": null,
+      "texture": null
+     },
+     {
+      "kind": "barrier",
+      "dist": 6.5,
+      "bearing": 166.9,
+      "id": "283645691",
+      "label": "забор wall",
+      "height": null,
+      "color": null,
+      "texture": null
+     }
+    ],
+    "210": [],
+    "240": [],
+    "270": [
+     {
+      "kind": "building",
+      "dist": 65.0,
+      "bearing": 262.6,
+      "id": "284219606",
+      "label": "дом 36К, 1 эт.",
+      "height": 3.0,
+      "color": "",
+      "texture": "процедурный фасад: цвет #C0C0C0, окна шейдера, цоколь; крыша по типу"
+     }
+    ],
+    "300": [],
+    "330": [
+     {
+      "kind": "barrier",
+      "dist": 12.8,
+      "bearing": 325.0,
+      "id": "738456813",
+      "label": "забор fence",
+      "height": null,
+      "color": null,
+      "texture": null
+     },
+     {
+      "kind": "water",
+      "dist": 88.9,
+      "bearing": 341.3,
+      "id": "738456812",
+      "label": "вода",
+      "height": null,
+      "color": null,
+      "texture": null
+     }
+    ]
+   }
+  }
+ ]
+}
