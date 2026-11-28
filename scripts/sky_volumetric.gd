@@ -22,6 +22,7 @@ var sky: Sky
 var time_speed := DEFAULT_TIME_SPEED
 
 var _time := 0.0
+var _last := {}
 
 
 func _init() -> void:
@@ -49,7 +50,9 @@ static func is_supported() -> bool:
 func apply(p: Dictionary) -> void:
     for key in p:
         if key.begins_with("vol_"):
-            material.set_shader_parameter(key.substr(4), p[key])
+            var param: String = key.substr(4)
+            material.set_shader_parameter(param, p[key])
+            _last[param] = p[key]
 
 
 ## Только параметры неба из пресета — для твина между двумя пресетами.
@@ -63,10 +66,7 @@ func params(p: Dictionary) -> Dictionary:
 
 ## Текущие параметры шейдера: точка отсчёта для плавного перехода.
 func current() -> Dictionary:
-    var out := {}
-    for key in material.get_shader_parameter_list():
-        out[key] = material.get_shader_parameter(key)
-    return out
+    return _last.duplicate()
 
 
 ## Интерполяция для Tween: blend(t, from, to).
@@ -80,6 +80,7 @@ func blend(t: float, from: Dictionary, to: Dictionary) -> void:
             material.set_shader_parameter(key, (a as Vector2).lerp(b, t))
         elif (a is float or a is int) and (b is float or b is int):
             material.set_shader_parameter(key, lerpf(float(a), float(b), t))
+        _last[key] = material.get_shader_parameter(key)
 
 
 ## Движение облаков во времени.
