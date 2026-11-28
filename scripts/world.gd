@@ -830,12 +830,9 @@ func _panorama_texture() -> Texture2D:
     if _pano_tex != null:
         return _pano_tex
     var path := "res://data/pano/house5_facade.png"
-    if not FileAccess.file_exists(path):
+    if not ResourceLoader.exists(path):
         return null
-    var img := Image.new()
-    if img.load(path) != OK:
-        return null
-    _pano_tex = ImageTexture.create_from_image(img)
+    _pano_tex = load(path) as Texture2D
     return _pano_tex
 
 func _building_aabb(b: Dictionary) -> AABB:
