@@ -1,0 +1,50 @@
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+// Фасад без панорам: цвет здания из OSM (вершинный COLOR), цоколь, окна,
+// шум ±2 %. Панорамный путь отключён: рабочий endpoint Яндекса не подтверждён.
+uniform bool windows_enabled = true;
+uniform vec3 window_color : source_color = vec3(0.13, 0.19, 0.23);
+uniform vec3 window_light : source_color = vec3(0.42, 0.50, 0.55);
+uniform vec3 frame_color : source_color = vec3(0.84, 0.81, 0.74);
+uniform float noise_strength = 0.02;
+
+varying vec3 v_world;
+
+float hash21(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+void vertex() {
+    v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+    vec3 base = COLOR.rgb;
+    float n = hash21(floor(v_world.xz * 2.0));
+    base *= 1.0 + (n - 0.5) * noise_strength * 2.0;
+
+    // Цоколь: первые 0.6 м при UV.y = высота / 3 м.
+    float plinth = 1.0 - step(0.2, UV.y);
+    base = mix(base, base * 0.58, plinth);
+
+    vec3 col = base;
+    if (windows_enabled) {
+        vec2 cell = fract(UV);
+        float wx = step(0.28, cell.x) * step(cell.x, 0.72);
+        float wy = step(0.35, cell.y) * step(cell.y, 0.78);
+        float win = wx * wy * (1.0 - plinth);
+        float fx = step(0.24, cell.x) * step(cell.x, 0.76);
+        float fy = step(0.31, cell.y) * step(cell.y, 0.82);
+        float frame = fx * fy * (1.0 - plinth);
+        col = mix(col, frame_color, frame * 0.55);
+        float tint = hash21(floor(UV * 7.0) + floor(v_world.xz * 3.0));
+        vec3 glass = mix(window_color, window_light, tint * 0.55);
+        col = mix(col, glass, win);
+    }
+
+    ALBEDO = col;
+    ROUGHNESS = 0.82;
+    METALLIC = 0.0;
+    SPECULAR = 0.35;
+}
