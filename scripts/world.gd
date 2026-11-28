@@ -752,28 +752,32 @@ func _load_ground_texture(x: int, y: int) -> Texture2D:
     return _fallback_tex
 
 func _grass_texture() -> Texture2D:
-    # Бесшовная процедурная трава: несколько синусоид с целыми частотами
-    # плюс мелкий шум. Текстура растягивается на чанк с повтором ~40 раз.
+    # Бесшовная процедурная трава: фрактальный шум + мелкие травинки.
     var size := 256
     var img := Image.create(size, size, false, Image.FORMAT_RGB8)
+    var noise := FastNoiseLite.new()
+    noise.seed = 424242
+    noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+    noise.frequency = 0.035
+    noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+    noise.fractal_octaves = 4
+    noise.fractal_gain = 0.55
+    var nimg := noise.get_seamless_image(size, size)
     var rng := RandomNumberGenerator.new()
     rng.seed = 424242
-    var dark := Color("#425d2c")
-    var light := Color("#7f9d50")
+    var dark := Color("#3f5a2a")
+    var light := Color("#86a356")
     for y in range(size):
         for x in range(size):
-            var fx := float(x) / float(size)
-            var fy := float(y) / float(size)
-            var n := 0.5
-            n += 0.20 * sin(TAU * 3.0 * fx) * sin(TAU * 2.0 * fy)
-            n += 0.12 * sin(TAU * 7.0 * fx + 1.3) * cos(TAU * 5.0 * fy + 0.7)
-            n += 0.07 * sin(TAU * 13.0 * fx + 2.1) * sin(TAU * 11.0 * fy + 0.4)
-            n += (rng.randf() - 0.5) * 0.16
-            var c := dark.lerp(light, clampf(n, 0.0, 1.0))
-            if rng.randf() < 0.045:
-                c = c.darkened(0.26)
-            elif rng.randf() < 0.02:
-                c = c.lightened(0.14)
+            var n := nimg.get_pixel(x, y).r
+            var c := dark.lerp(light, clampf(n * 1.35, 0.0, 1.0))
+            var r := rng.randf()
+            if r < 0.09:
+                c = c.darkened(0.24)
+            elif r < 0.14:
+                c = c.lightened(0.12)
+            if rng.randf() < 0.025:
+                c = c.darkened(0.3)
             img.set_pixel(x, y, c)
     img.generate_mipmaps()
     return ImageTexture.create_from_image(img)

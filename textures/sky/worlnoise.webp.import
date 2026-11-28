@@ -2,6 +2,17 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://bkwgfp11ccp03"
+path.s3tc="res://.godot/imported/worlnoise.webp-cc7becdcb099cd96e062bd4176a7bba4.s3tc.ctex3d"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://textures/sky/worlnoise.webp"
+dest_files=["res://.godot/imported/worlnoise.webp-cc7becdcb099cd96e062bd4176a7bba4.s3tc.ctex3d"]
 
 [params]
 

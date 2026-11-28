@@ -2,6 +2,16 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://bje5qqpgxigxw"
+path="res://.godot/imported/perlworlnoise.png-b4a54f481abf973609320afee47c366d.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://textures/sky/perlworlnoise.png"
+dest_files=["res://.godot/imported/perlworlnoise.png-b4a54f481abf973609320afee47c366d.ctex3d"]
 
 [params]
 
