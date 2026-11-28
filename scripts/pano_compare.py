@@ -192,6 +192,10 @@ def build_inventory():
                 height = float(psp["floors_above"]) * 3.0
             if height is None:
                 height = 6.0
+            if w["id"] == "738456821":
+                # Дом 5 собран в world.gd отдельным узлом: 3 этажа, 9 м.
+                levels = 3.0
+                height = 9.0
             buildings.append({
                 "id": w["id"],
                 "poly": poly,

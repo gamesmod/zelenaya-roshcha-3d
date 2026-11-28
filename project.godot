@@ -100,11 +100,14 @@ environment/defaults/default_clear_color=Color(0.18, 0.22, 0.25, 1)
 
 [world]
 
-bbox/min_lat=57.543505
-bbox/min_lon=38.311275
-bbox/max_lat=57.568227
-bbox/max_lon=38.361295
-bbox/center_lat=57.555866   ; = (min+max)/2, пересчитывать при правке рамки, не руками
-bbox/center_lon=38.336285
-bbox/padding_m=1200.0     ; запас от границы посёлка до рамки, метры (проверено Шагом 0)
+; Рамка мира — прямоугольник Геокодера Яндекса для «посёлок Зелёная Роща»
+; (boundedBy, объект id 53052826, запрос 2026-11-28; см. data/bounds_yandex.json
+; и docs/bbox.md). Рамку дальше не расширять (ТЗ).
+bbox/min_lat=57.546781
+bbox/min_lon=38.328535
+bbox/max_lat=57.557589
+bbox/max_lon=38.342019
+bbox/center_lat=57.552185   ; = (min+max)/2, пересчитывать при правке рамки, не руками
+bbox/center_lon=38.335277
+bbox/padding_m=0.0        ; рамка совпадает с границей Яндекса, запаса нет
 origin/mode="web_mercator"  ; локальные координаты сцены: метры от (center_lat, center_lon)
