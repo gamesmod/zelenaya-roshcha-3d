@@ -9,3 +9,4 @@ releases/
 *.tmp
 data/pano/tiles0/
 docs/status.md
+__pycache__/
