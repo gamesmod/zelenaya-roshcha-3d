@@ -5,6 +5,47 @@
   "lat": 57.5531327415,
   "imageId": "YEzvX9QewK1P",
   "timestamp": 1747310400,
+  "origin": [
+   205.35,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 186.19,
   "y_m": -319.18,
   "dist_m": 135.9,
@@ -16,6 +57,47 @@
   "lat": 57.553304137,
   "imageId": "RqhVSXz8wQg9",
   "timestamp": 1747310400,
+  "origin": [
+   280.88,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 319.0,
   "y_m": -300.1,
   "dist_m": 146.3,
@@ -27,6 +109,47 @@
   "lat": 57.553363214399994,
   "imageId": "CuO9qpB0Yb4Z",
   "timestamp": 1747310400,
+  "origin": [
+   282.6,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 289.59,
   "y_m": -293.53,
   "dist_m": 123.6,
@@ -38,6 +161,47 @@
   "lat": 57.55337654750001,
   "imageId": "wILsoFPXBJUm",
   "timestamp": 1747310400,
+  "origin": [
+   205.17,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 199.09,
   "y_m": -292.04,
   "dist_m": 106.4,
@@ -49,6 +213,47 @@
   "lat": 57.55339791949998,
   "imageId": "iVytU4HAfLSY",
   "timestamp": 1747310400,
+  "origin": [
+   282.71,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 272.46,
   "y_m": -289.66,
   "dist_m": 112.0,
@@ -60,6 +265,47 @@
   "lat": 57.5534536654,
   "imageId": "RcmdSpD1iCYV",
   "timestamp": 1747310400,
+  "origin": [
+   283.02,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 245.62,
   "y_m": -283.46,
   "dist_m": 97.2,
@@ -71,6 +317,47 @@
   "lat": 57.55356287479999,
   "imageId": "LhuxcgHXer61",
   "timestamp": 1747310400,
+  "origin": [
+   205.23,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 208.98,
   "y_m": -271.3,
   "dist_m": 84.0,
@@ -82,6 +369,47 @@
   "lat": 57.553792716500006,
   "imageId": "OIVJuxHEjltK",
   "timestamp": 1747310400,
+  "origin": [
+   205.38,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 220.88,
   "y_m": -245.71,
   "dist_m": 57.2,
@@ -93,32 +421,51 @@
   "lat": 57.55398368819999,
   "imageId": "huBgv6traKTn",
   "timestamp": 1747310400,
+  "origin": [
+   206.38,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 231.23,
   "y_m": -224.46,
   "dist_m": 36.5,
   "num": 9
- },
- "1302445764_653722752_23_1747309382": {
-  "oid": "1302445764_653722752_23_1747309382",
-  "lon": 38.33948578719999,
-  "lat": 57.554107747900005,
-  "imageId": "gc6wAzXYsUvV",
-  "timestamp": 1747310400,
-  "x_m": 238.03,
-  "y_m": -210.65,
-  "dist_m": 26.0,
-  "num": 10
- },
- "1302447123_653719976_23_1747309384": {
-  "oid": "1302447123_653719976_23_1747309384",
-  "lon": 38.3397135552,
-  "lat": 57.554357845500014,
-  "imageId": "g53J8OZ7XIfM",
-  "timestamp": 1747310400,
-  "x_m": 251.64,
-  "y_m": -182.8,
-  "dist_m": 21.7,
-  "num": 11
  },
  "1302448454_653717220_23_1747309386": {
   "oid": "1302448454_653717220_23_1747309386",
@@ -126,10 +473,51 @@
   "lat": 57.5546062287,
   "imageId": "UdnX3FJqxoyV",
   "timestamp": 1747310400,
+  "origin": [
+   205.61,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 264.97,
   "y_m": -155.15,
   "dist_m": 20.9,
-  "num": 12
+  "num": 10
  },
  "1302449778_653714538_23_1747309388": {
   "oid": "1302449778_653714538_23_1747309388",
@@ -137,10 +525,103 @@
   "lat": 57.5548479119,
   "imageId": "I9c2o6VUAQCT",
   "timestamp": 1747310400,
+  "origin": [
+   205.92,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 278.22,
   "y_m": -128.25,
   "dist_m": 20.4,
-  "num": 13
+  "num": 11
+ },
+ "1302450150_653713783_23_1747309388": {
+  "oid": "1302450150_653713783_23_1747309388",
+  "lon": 38.340221089,
+  "lat": 57.554915896400004,
+  "imageId": "BGQTnMR9VLmu",
+  "timestamp": 1747310400,
+  "origin": [
+   206.44,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
+  "x_m": 281.95,
+  "y_m": -120.68,
+  "dist_m": 20.2,
+  "num": 12
  },
  "1302451522_653711064_23_1747309391": {
   "oid": "1302451522_653711064_23_1747309391",
@@ -148,10 +629,51 @@
   "lat": 57.5551609756,
   "imageId": "UfrwBb9lXJxZ",
   "timestamp": 1747310400,
+  "origin": [
+   206.94,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 295.68,
   "y_m": -93.4,
   "dist_m": 19.9,
-  "num": 14
+  "num": 13
  },
  "1302452311_653709554_23_1747309392": {
   "oid": "1302452311_653709554_23_1747309392",
@@ -159,10 +681,51 @@
   "lat": 57.555297035900004,
   "imageId": "9PWX4mgSqdD0",
   "timestamp": 1747310400,
+  "origin": [
+   208.47,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 303.58,
   "y_m": -78.25,
   "dist_m": 20.0,
-  "num": 15
+  "num": 14
  },
  "1302427527_653707620_23_1747309875": {
   "oid": "1302427527_653707620_23_1747309875",
@@ -170,10 +733,51 @@
   "lat": 57.55547129659998,
   "imageId": "vZXgdfz5bMqR",
   "timestamp": 1747310400,
+  "origin": [
+   8.33000000000001,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 55.45,
   "y_m": -58.86,
   "dist_m": 0.0,
-  "num": 16
+  "num": 15
  },
  "1302424242_653706931_23_1747309891": {
   "oid": "1302424242_653706931_23_1747309891",
@@ -181,10 +785,51 @@
   "lat": 57.55553335039997,
   "imageId": "LEV6Kkgb3etX",
   "timestamp": 1747310400,
+  "origin": [
+   99.96,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 22.57,
   "y_m": -51.95,
   "dist_m": 0.0,
-  "num": 17
+  "num": 16
  },
  "1302421662_653706479_23_1747309897": {
   "oid": "1302421662_653706479_23_1747309897",
@@ -192,10 +837,51 @@
   "lat": 57.55557411969998,
   "imageId": "XwieYHsPcnNz",
   "timestamp": 1747310400,
+  "origin": [
+   97.29,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -3.27,
   "y_m": -47.41,
   "dist_m": 0.0,
-  "num": 18
+  "num": 17
  },
  "1302454113_653706305_23_1747309395": {
   "oid": "1302454113_653706305_23_1747309395",
@@ -203,10 +889,51 @@
   "lat": 57.5555897269,
   "imageId": "3vQoGcuiW65E",
   "timestamp": 1747310400,
+  "origin": [
+   209.39,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 321.62,
   "y_m": -45.67,
   "dist_m": 21.1,
-  "num": 19
+  "num": 18
  },
  "1302421815_653705286_23_1747309921": {
   "oid": "1302421815_653705286_23_1747309921",
@@ -214,10 +941,155 @@
   "lat": 57.55568156119998,
   "imageId": "UOX4o1vYcCup",
   "timestamp": 1747310400,
+  "origin": [
+   191.41,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -1.73,
   "y_m": -35.45,
   "dist_m": 0.0,
+  "num": 19
+ },
+ "1302427927_653704867_23_1747309707": {
+  "oid": "1302427927_653704867_23_1747309707",
+  "lon": 38.3364956739,
+  "lat": 57.55571930760002,
+  "imageId": "agFNsAdmw38e",
+  "timestamp": 1747310400,
+  "origin": [
+   274.45,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
+  "x_m": 59.46,
+  "y_m": -31.25,
+  "dist_m": 0.0,
   "num": 20
+ },
+ "1302429334_653704739_23_1747309993": {
+  "oid": "1302429334_653704739_23_1747309993",
+  "lon": 38.33673147259999,
+  "lat": 57.555730901599986,
+  "imageId": "FURkYGXeWLZA",
+  "timestamp": 1747310400,
+  "origin": [
+   56,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
+  "x_m": 73.54,
+  "y_m": -29.96,
+  "dist_m": 0.0,
+  "num": 21
  },
  "1302430287_653704437_23_1747309982": {
   "oid": "1302430287_653704437_23_1747309982",
@@ -225,10 +1097,51 @@
   "lat": 57.55575809900001,
   "imageId": "6BSVbLoI8Zri",
   "timestamp": 1747310400,
+  "origin": [
+   359.02,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 83.08,
   "y_m": -26.93,
   "dist_m": 0.0,
-  "num": 21
+  "num": 22
  },
  "1302455466_653703915_23_1747309398": {
   "oid": "1302455466_653703915_23_1747309398",
@@ -236,10 +1149,51 @@
   "lat": 57.555805153299985,
   "imageId": "6dX0kOJjsnEF",
   "timestamp": 1747310400,
+  "origin": [
+   210.38,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 335.16,
   "y_m": -21.69,
   "dist_m": 22.2,
-  "num": 22
+  "num": 23
  },
  "1302422245_653703898_23_1747309688": {
   "oid": "1302422245_653703898_23_1747309688",
@@ -247,10 +1201,51 @@
   "lat": 57.555806680099984,
   "imageId": "8HeuQCMja9mG",
   "timestamp": 1747310400,
+  "origin": [
+   283.56,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 2.57,
   "y_m": -21.52,
   "dist_m": 0.0,
-  "num": 23
+  "num": 24
  },
  "1302420393_653703386_23_1747309681": {
   "oid": "1302420393_653703386_23_1747309681",
@@ -258,10 +1253,51 @@
   "lat": 57.55585279980001,
   "imageId": "dZNECReQjni6",
   "timestamp": 1747310400,
+  "origin": [
+   286.01,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -15.97,
   "y_m": -16.39,
   "dist_m": 0.0,
-  "num": 24
+  "num": 25
  },
  "1302418916_653703012_23_1747309674": {
   "oid": "1302418916_653703012_23_1747309674",
@@ -269,10 +1305,51 @@
   "lat": 57.55588651019999,
   "imageId": "w4Q2X0Ru3BkZ",
   "timestamp": 1747310400,
+  "origin": [
+   279.3,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -30.75,
   "y_m": -12.63,
   "dist_m": 0.0,
-  "num": 25
+  "num": 26
  },
  "1302417272_653702953_23_1747309666": {
   "oid": "1302417272_653702953_23_1747309666",
@@ -280,10 +1357,51 @@
   "lat": 57.5558918009,
   "imageId": "ROsUycmNH3GF",
   "timestamp": 1747310400,
+  "origin": [
+   274.07,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -47.21,
   "y_m": -12.04,
   "dist_m": 0.0,
-  "num": 26
+  "num": 27
  },
  "1302415944_653702765_23_1747309654": {
   "oid": "1302415944_653702765_23_1747309654",
@@ -291,10 +1409,51 @@
   "lat": 57.555908750699984,
   "imageId": "JW8dw0uQz27G",
   "timestamp": 1747310400,
+  "origin": [
+   19.09,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -60.51,
   "y_m": -10.16,
   "dist_m": 0.0,
-  "num": 27
+  "num": 28
  },
  "1302456667_653701798_23_1747309402": {
   "oid": "1302456667_653701798_23_1747309402",
@@ -302,20 +1461,50 @@
   "lat": 57.5559958747,
   "imageId": "LrGhUAqsF3EZ",
   "timestamp": 1747310400,
+  "origin": [
+   211.68,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 347.19,
   "y_m": -0.46,
   "dist_m": 23.1,
-  "num": 28
- },
- "1302430535_653701427_23_1747309974": {
-  "oid": "1302430535_653701427_23_1747309974",
-  "lon": 38.3369328979,
-  "lat": 57.55602932789999,
-  "imageId": "8e4XkbRHiJ7s",
-  "timestamp": 1747310400,
-  "x_m": 85.57,
-  "y_m": 3.26,
-  "dist_m": 0.0,
   "num": 29
  },
  "1302416360_653701317_23_1747309651": {
@@ -324,6 +1513,47 @@
   "lat": 57.556039230500005,
   "imageId": "9ImD1WGQlf8S",
   "timestamp": 1747310400,
+  "origin": [
+   11.75,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -56.34,
   "y_m": 4.37,
   "dist_m": 0.0,
@@ -335,6 +1565,47 @@
   "lat": 57.5560874591,
   "imageId": "mHs3e28kpEy1",
   "timestamp": 1747310400,
+  "origin": [
+   192.81,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 10.33,
   "y_m": 9.74,
   "dist_m": 0.0,
@@ -346,6 +1617,47 @@
   "lat": 57.55609308350002,
   "imageId": "S5A9NlzcVYoC",
   "timestamp": 1747310400,
+  "origin": [
+   358.44,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 85.26,
   "y_m": 10.36,
   "dist_m": 0.0,
@@ -357,6 +1669,47 @@
   "lat": 57.556097507099985,
   "imageId": "Q78KzP94MsNB",
   "timestamp": 1747310400,
+  "origin": [
+   210.25,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 353.82,
   "y_m": 10.85,
   "dist_m": 23.8,
@@ -368,10 +1721,103 @@
   "lat": 57.5561532363,
   "imageId": "aXsmxMcjVpit",
   "timestamp": 1747310400,
+  "origin": [
+   210.76,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 357.48,
   "y_m": 17.06,
   "dist_m": 24.3,
   "num": 34
+ },
+ "1302456729_653699463_23_1747309574": {
+  "oid": "1302456729_653699463_23_1747309574",
+  "lon": 38.3413239777,
+  "lat": 57.55620624519998,
+  "imageId": "6omzx3nXvMSc",
+  "timestamp": 1747310400,
+  "origin": [
+   125.96,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
+  "x_m": 347.81,
+  "y_m": 22.96,
+  "dist_m": 13.0,
+  "num": 35
  },
  "1302458272_653699078_23_1747309407": {
   "oid": "1302458272_653699078_23_1747309407",
@@ -379,10 +1825,51 @@
   "lat": 57.55624093689999,
   "imageId": "0HwLGBJy6lS7",
   "timestamp": 1747310400,
+  "origin": [
+   209.25,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 363.26,
   "y_m": 26.82,
   "dist_m": 24.9,
-  "num": 35
+  "num": 36
  },
  "1302453459_653698502_23_1747309580": {
   "oid": "1302453459_653698502_23_1747309580",
@@ -390,19 +1877,49 @@
   "lat": 57.55629288279999,
   "imageId": "tBRNrOCDwnVx",
   "timestamp": 1747310400,
+  "origin": [
+   101.73,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 315.07,
   "y_m": 32.6,
-  "dist_m": 0.0,
-  "num": 36
- },
- "1302452217_653698219_23_1747309582": {
-  "oid": "1302452217_653698219_23_1747309582",
-  "lon": 38.3405675342,
-  "lat": 57.55631834849999,
-  "imageId": "JqGTm3iQEvPB",
-  "timestamp": 1747310400,
-  "x_m": 302.64,
-  "y_m": 35.44,
   "dist_m": 0.0,
   "num": 37
  },
@@ -412,6 +1929,47 @@
   "lat": 57.556318840199985,
   "imageId": "Fe73fsROijcZ",
   "timestamp": 1747310400,
+  "origin": [
+   6.66,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -52.13,
   "y_m": 35.49,
   "dist_m": 0.0,
@@ -423,6 +1981,47 @@
   "lat": 57.55635039950001,
   "imageId": "gGlZ8KB1329f",
   "timestamp": 1747310400,
+  "origin": [
+   210.09,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 370.33,
   "y_m": 39.01,
   "dist_m": 27.0,
@@ -434,6 +2033,47 @@
   "lat": 57.55635558270001,
   "imageId": "GI3lp7ZoeiSx",
   "timestamp": 1747310400,
+  "origin": [
+   192.68,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 17.12,
   "y_m": 39.58,
   "dist_m": 0.0,
@@ -445,6 +2085,47 @@
   "lat": 57.556387343700024,
   "imageId": "wEz70M1nDlAX",
   "timestamp": 1602763200,
+  "origin": [
+   9.47999999999999,
+   26.5965
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6222
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2524
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1262
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 631
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 180
+   }
+  ],
   "x_m": 85.23,
   "y_m": 43.12,
   "dist_m": 0.0,
@@ -456,6 +2137,47 @@
   "lat": 57.55639050289999,
   "imageId": "QoJD6C9VNurT",
   "timestamp": 1747310400,
+  "origin": [
+   105.23,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 272.02,
   "y_m": 43.47,
   "dist_m": 0.0,
@@ -467,6 +2189,47 @@
   "lat": 57.5564408783,
   "imageId": "KdZftqHwigp8",
   "timestamp": 1747310400,
+  "origin": [
+   99.93,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 76.82,
   "y_m": 49.08,
   "dist_m": 0.0,
@@ -478,6 +2241,47 @@
   "lat": 57.556459560499995,
   "imageId": "2owsbxNAQXzn",
   "timestamp": 1747310400,
+  "origin": [
+   103.7,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 241.58,
   "y_m": 51.16,
   "dist_m": 0.0,
@@ -489,6 +2293,47 @@
   "lat": 57.556474875999996,
   "imageId": "la19ZOf3ybVv",
   "timestamp": 1747310400,
+  "origin": [
+   98.9,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 54.16,
   "y_m": 52.86,
   "dist_m": 0.0,
@@ -500,6 +2345,47 @@
   "lat": 57.5564887975,
   "imageId": "6noIhX9jMaNS",
   "timestamp": 1747310400,
+  "origin": [
+   55.29,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 92.31,
   "y_m": 54.41,
   "dist_m": 0.0,
@@ -511,6 +2397,47 @@
   "lat": 57.55650624279999,
   "imageId": "aNEg9wVLPFeG",
   "timestamp": 1747310400,
+  "origin": [
+   95.82,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 19.91,
   "y_m": 56.35,
   "dist_m": 0.0,
@@ -522,6 +2449,47 @@
   "lat": 57.556517064799976,
   "imageId": "bBjweZrSs4dW",
   "timestamp": 1747310400,
+  "origin": [
+   96.07,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 1.25,
   "y_m": 57.56,
   "dist_m": 0.0,
@@ -533,6 +2501,47 @@
   "lat": 57.5565314311,
   "imageId": "pP1YTXcwjHAO",
   "timestamp": 1747310400,
+  "origin": [
+   104.8,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 210.9,
   "y_m": 59.16,
   "dist_m": 0.0,
@@ -544,6 +2553,47 @@
   "lat": 57.55653891830001,
   "imageId": "o5vq6uUAcJPI",
   "timestamp": 1747310400,
+  "origin": [
+   97.21,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -19.77,
   "y_m": 59.99,
   "dist_m": 0.0,
@@ -555,6 +2605,47 @@
   "lat": 57.556557739599995,
   "imageId": "U4JdKikaDS0h",
   "timestamp": 1747310400,
+  "origin": [
+   97.4,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -36.58,
   "y_m": 62.09,
   "dist_m": 0.0,
@@ -566,6 +2657,47 @@
   "lat": 57.5565651396,
   "imageId": "mLOw8aDHNcqu",
   "timestamp": 1747310400,
+  "origin": [
+   92.53,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": -47.5,
   "y_m": 62.91,
   "dist_m": 0.0,
@@ -577,6 +2709,47 @@
   "lat": 57.5565972691,
   "imageId": "fPuKl16IUML3",
   "timestamp": 1747310400,
+  "origin": [
+   104.33,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 181.52,
   "y_m": 66.49,
   "dist_m": 0.0,
@@ -588,6 +2761,47 @@
   "lat": 57.556607839200005,
   "imageId": "cL5VZNSC9vH3",
   "timestamp": 1747310400,
+  "origin": [
+   210.61,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 387.18,
   "y_m": 67.66,
   "dist_m": 49.9,
@@ -599,6 +2813,47 @@
   "lat": 57.556655709199994,
   "imageId": "ywxZqtsMfL4K",
   "timestamp": 1747310400,
+  "origin": [
+   55.11,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 115.54,
   "y_m": 72.99,
   "dist_m": 0.0,
@@ -610,6 +2865,47 @@
   "lat": 57.556660221099996,
   "imageId": "k4npq9x3eJHi",
   "timestamp": 1747310400,
+  "origin": [
+   103.6,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 153.23,
   "y_m": 73.5,
   "dist_m": 0.0,
@@ -621,6 +2917,47 @@
   "lat": 57.55670258839998,
   "imageId": "NdHk62sSXVAG",
   "timestamp": 1747310400,
+  "origin": [
+   96.87,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 132.75,
   "y_m": 78.21,
   "dist_m": 0.0,
@@ -632,6 +2969,47 @@
   "lat": 57.55684069020001,
   "imageId": "LDnrj6SyqK85",
   "timestamp": 1747310400,
+  "origin": [
+   212.3,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 402.69,
   "y_m": 93.59,
   "dist_m": 77.5,
@@ -643,6 +3021,47 @@
   "lat": 57.556894677100004,
   "imageId": "yXoBVqRWQ1Zu",
   "timestamp": 1747310400,
+  "origin": [
+   214.37,
+   27.3811
+  ],
+  "view": {
+   "Direction": [
+    0,
+    0
+   ],
+   "Span": [
+    130,
+    80
+   ]
+  },
+  "zooms": [
+   {
+    "level": 0,
+    "width": 17664,
+    "height": 6145
+   },
+   {
+    "level": 1,
+    "width": 7168,
+    "height": 2493
+   },
+   {
+    "level": 2,
+    "width": 3584,
+    "height": 1246
+   },
+   {
+    "level": 3,
+    "width": 1792,
+    "height": 623
+   },
+   {
+    "level": 4,
+    "width": 512,
+    "height": 178
+   }
+  ],
   "x_m": 406.63,
   "y_m": 99.6,
   "dist_m": 84.5,
