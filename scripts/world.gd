@@ -413,6 +413,11 @@ func _collect_buildings() -> void:
         if not passport.is_empty():
             # Домовой паспорт ГИС ЖКХ точнее OSM: этажность и высота по факту.
             var floors := float(passport.get("floors", 0.0))
+            # У домов 12, 15 и 19 ГИС ЖКХ включает цокольный этаж в общее
+            # число этажей; высота считается по надземным (floors_above).
+            var above := float(passport.get("floors_above", 0.0))
+            if above >= 1.0:
+                floors = above
             if floors >= 1.0:
                 b["height"] = clampf(floors * TagTable.FLOOR_HEIGHT, 2.5, 40.0)
                 info["levels"] = floors

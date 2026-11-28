@@ -173,6 +173,7 @@ def fetch(slug):
     year, year_alt = g("Год ввода в эксплуатацию")
     yb, yb_alt = g("Год постройки")
     fl, fl_alt = g("Наибольшее количество этажей", "Этажность")
+    und, und_alt = g("Количество подземных этажей")
     rooms, rooms_alt = g("Общее количество помещений")
     ent, ent_alt = g("Количество подъездов")
     lift, lift_alt = g("Количество лифтов")
@@ -186,14 +187,27 @@ def fetch(slug):
     res, res_alt = g("Количество проживающих")
     addr, addr_alt = g("Адрес дома", "Адрес")
 
+    floors = num(fl)
+    floors_alt = num(fl_alt)
+    underground = num(und)
+    above = floors
+    if floors is not None and floors_alt is not None and floors_alt == floors - 1.0:
+        # ГИС ЖКХ посчитала цокольный (подземный) этаж в «наибольшем
+        # количестве этажей», «Реформа ЖКХ» даёт число надземных этажей.
+        # Для домов 1, 9, 10, 11, 13, 18 такого расхождения нет: там ГИС
+        # и ЕГРН показывают надземные этажи, а подвал указан отдельно.
+        above = floors_alt
+
     return {
         "house": addr_from_slug(slug),
         "url": url,
         "address": addr or addr_alt,
         "year_built": yb or year,
         "year_built_alt": (yb_alt or year_alt) or None,
-        "floors": num(fl),
-        "floors_alt": num(fl_alt),
+        "floors": floors,
+        "floors_alt": floors_alt,
+        "floors_underground": underground,
+        "floors_above": above,
         "rooms": num(rooms),
         "rooms_alt": num(rooms_alt),
         "entrances": num(ent),
@@ -235,8 +249,8 @@ with open("docs/passports.md", "w", encoding="utf-8") as f:
             "выгрузка 28.11.2026. В посёлке 22 МКД, общая площадь 27 402 м², "
             "жилая 17 710 м². При расхождении источников приоритет у ГИС ЖКХ; "
             "второе значение — в скобках.\n\n")
-    f.write("| Дом | Год | Этажей | Помещ. | Подъездов | Общая, м² | Жилая, м² | Стены | Износ, % |\n")
-    f.write("|---|---|---|---|---|---|---|---|---|\n")
+    f.write("| Дом | Год | Этажей | Подз. | Помещ. | Подъездов | Общая, м² | Жилая, м² | Стены | Износ, % |\n")
+    f.write("|---|---|---|---|---|---|---|---|---|---|\n")
     for r in rows:
         fl = f2(r["floors"])
         if r["floors_alt"]:
@@ -244,10 +258,19 @@ with open("docs/passports.md", "w", encoding="utf-8") as f:
         at = f2(r["area_total"])
         if r["area_total_alt"]:
             at += " (%s)" % f2(r["area_total_alt"])
-        f.write("| %s | %s | %s | %s | %s | %s | %s | %s | %s |\n" % (
-            r["house"], r["year_built"] or "—", fl, f2(r["rooms"]),
-            f2(r["entrances"]), at, f2(r["area_living"]),
+        f.write("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n" % (
+            r["house"], r["year_built"] or "—", fl, f2(r["floors_underground"]),
+            f2(r["rooms"]), f2(r["entrances"]), at, f2(r["area_living"]),
             r["walls"] or "—", f2(r["wear"])))
+    f.write("\nОбозначения: `5 (4)` — «наибольшее количество этажей» по ГИС "
+            "ЖКХ (5) и по «Реформе ЖКХ» (4); столбец «Подз.» — число "
+            "подземных этажей. У домов 12, 15 и 19 ГИС включает цокольный "
+            "этаж в общее число (5 = 4 надземных + 1 подземный), у остальных "
+            "домов подземный этаж указан отдельно и в этажность не входит. "
+            "`1725.8 (2352.5)` — площадь по ГИС ЖКХ (жилые помещения) и по "
+            "«Реформе ЖКХ» (жилые + нежилые). Высота здания в 3D-модели "
+            "считается по надземным этажам (`floors_above`), по 3 м на этаж. "
+            "Подробный разбор — в `docs/discrepancies.md`.\n")
     f.write("\nПолные карточки (кадастровые номера, серии, отопление, число "
             "проживающих и ссылки на источники) — в `data/houses_passport.json`.\n")
 print("OK", len(rows), "houses")
