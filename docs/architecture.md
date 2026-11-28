@@ -8,7 +8,7 @@ Godot 4.3 (Forward+ на desktop, gl_compatibility на web), только GDScr
 1. **WorldConfig** — единственный источник bbox. Читает `[world]/bbox/*` из
    `project.godot`, проверяет `origin/mode="web_mercator"`, считает `extent_m` и
    `project_scale = cos(center_lat)`. Печатает строку самопроверки:
-   `WorldConfig: bbox ... | 2987 x 2752 м | origin web_mercator`.
+   `WorldConfig: bbox ... | 805 x 1203 м | origin web_mercator`.
    При отсутствии ключей `valid=false`, `project()` возвращает `Vector2.ZERO`,
    HUD показывает «bbox не сконфигурирован».
 2. **TileService** — тайлы Яндекса, кэш `user://tiles/<sha256("sat:z:x:y")>.jpg`,
@@ -26,7 +26,7 @@ data/area.osm
    └─ FeatureBuilder.gd  SurfaceTool → ArrayMesh:
         здания (стены + крыши + holes), дороги-ленты + осевая/пунктир,
         вода (−0,3 м) + берега, лес/зоны (RDP), маркеры, боксы LOD
-   └─ World.gd       чанки 256 м, 12×11 = 132; слои; LOD; клик; подписи
+   └─ World.gd       чанки 256 м, 4×5 = 20 (рамка — границы Яндекса, 805×1203 м); слои; LOD; клик; подписи
    └─ CameraRig.gd   SpringArm3D + Camera3D: WASD, колесо, ПКМ, F11
    └─ HUD.gd         загрузка, слои, карточка адреса, атрибуция, счётчик тайлов
 ```

@@ -13,8 +13,9 @@ var _autostart := false
 var _shots := false
 var _sky_shot := false
 var _bench := false
-var _bench_steps := Vector2(64, 40)
+var _bench_steps := Vector2(96, 64)
 var _bench_coverage := -1.0
+var _bench_lod := -1.0
 
 func _ready() -> void:
     DisplayServer.window_set_title("Зелёная Роща: Пасхальный отпор")
@@ -28,6 +29,8 @@ func _ready() -> void:
                 _bench_steps = Vector2(float(parts[0]), float(parts[1]))
         elif a.begins_with("--sky-coverage="):
             _bench_coverage = float(a.get_slice("=", 1))
+        elif a.begins_with("--sky-lod="):
+            _bench_lod = float(a.get_slice("=", 1))
     _autostart = "--autostart" in args or "--shots" in args
     _shots = "--shots" in args
     _sky_shot = "--sky-shot" in args
@@ -140,7 +143,7 @@ func _sky_day_params() -> Dictionary:
         "vol_cloud_coverage": 0.3,
         "vol_cloud_density": 0.05,
         "vol_cloud_steps_range": _bench_steps,
-        "vol_clouds_screen_lod": 0.75,
+        "vol_clouds_screen_lod": 1.0,
         "vol_cloud_time_scale": 5.0,
         "vol_rayleigh": 2.0,
         "vol_mie": 0.05,
@@ -151,6 +154,8 @@ func _sky_day_params() -> Dictionary:
     }
     if _bench_coverage >= 0.0:
         p["vol_cloud_coverage"] = _bench_coverage
+    if _bench_lod >= 0.0:
+        p["vol_clouds_screen_lod"] = _bench_lod
     return p
 
 

@@ -435,8 +435,8 @@ func _base_preset() -> Dictionary:
         # Небо: официальный шейдер Godot, ключи vol_* идут в uniform без префикса.
         "vol_cloud_coverage": 0.35,
         "vol_cloud_density": 0.05,
-        "vol_cloud_steps_range": Vector2(64, 40),
-        "vol_clouds_screen_lod": 0.75,
+        "vol_cloud_steps_range": Vector2(96, 64),
+        "vol_clouds_screen_lod": 1.0,
         "vol_cloud_time_scale": 5.0,
         "vol_cloud_direction": Vector2(0.9, 1.0),
         "vol_cloud_modulate": Color(1.0, 1.0, 1.0, 1.0),
