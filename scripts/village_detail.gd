@@ -169,6 +169,16 @@ func _inside_building(p: Vector2, margin: float) -> bool:
             return true
     return false
 
+func _inside_other_building(p: Vector2, margin: float, self_center: Vector2) -> bool:
+    for b in _buildings:
+        var bc: Vector2 = b.center
+        if bc.distance_to(self_center) < 1.0:
+            continue
+        var r: Rect2 = b.rect
+        if r.grow(margin).has_point(p):
+            return true
+    return false
+
 func _inside_water(p: Vector2) -> bool:
     for key in world.chunks:
         var chunk: Dictionary = world.chunks[key]
@@ -620,7 +630,7 @@ func _build_entrances() -> void:
         for t in positions:
             var p := best_a.lerp(best_b, t)
             var probe := p + best_n * 2.5
-            if _inside_building(probe, 0.3) or _inside_water(probe):
+            if _inside_other_building(probe, 0.3, b.center) or _inside_water(probe):
                 continue
             if not _in_bounds(p):
                 continue

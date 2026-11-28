@@ -1,0 +1,12 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+mipmaps/generate=true
+mipmaps/limit=-1

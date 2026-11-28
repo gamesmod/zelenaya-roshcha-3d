@@ -730,6 +730,10 @@ func _collect_markers() -> void:
         })
 
 func _load_ground_texture(x: int, y: int) -> Texture2D:
+    if not use_ground_cache:
+        if _fallback_tex == null:
+            _fallback_tex = _grass_texture()
+        return _fallback_tex
     var path := "%s/chunk_%d_%d.png" % [GROUND_DIR, x, y]
     # Импортированный PNG грузим как ресурс: Image.load даёт варнинг
     # «this will not work on export» и ломается в собранной игре.
@@ -871,7 +875,7 @@ func _build_buildings_chunk(chunk: Dictionary) -> void:
         if b.id == 738456821 and pano_tex != null:
             var house_mat := wall_mat.duplicate() as ShaderMaterial
             house_mat.set_shader_parameter("panorama_enabled", true)
-            house_mat.set_shader_parameter("panorama_uv", Vector4(0.0, 0.0, 0.12, 0.30))
+            house_mat.set_shader_parameter("panorama_uv", Vector4(0.02, 0.24, 0.20, 0.44))
             var roof5 := StandardMaterial3D.new()
             roof5.albedo_color = Color("#4a8f72")
             roof5.roughness = 0.92

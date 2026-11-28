@@ -18,7 +18,9 @@ const PRESET_NAMES := ["day", "overcast", "zone_sunset", "night", "hl2", "indoor
 
 var _root: Node3D
 var _env: Environment
-var _sky: ProceduralSkyMaterial
+var _sky_res: Sky
+var _sky_proc: ProceduralSkyMaterial
+var _sky_vol: RoshchaSky
 var _sun: DirectionalLight3D
 var _fill: DirectionalLight3D
 var _post: CanvasLayer
@@ -85,9 +87,16 @@ func _create_nodes() -> void:
     we.name = "WorldEnvironment"
     _env = Environment.new()
     _env.background_mode = Environment.BG_SKY
-    _env.sky = Sky.new()
-    _sky = ProceduralSkyMaterial.new()
-    _env.sky.sky_material = _sky
+    _sky_res = Sky.new()
+    _env.sky = _sky_res
+    if RoshchaSky.is_supported():
+        # Официальный шейдер Godot: физическое небо и объёмные облака.
+        _sky_vol = RoshchaSky.new()
+        _sky_res.sky_material = _sky_vol.material
+    else:
+        # Запасной путь для gl_compatibility: процедурное небо без объёма.
+        _sky_proc = ProceduralSkyMaterial.new()
+        _sky_res.sky_material = _sky_proc
     we.environment = _env
     _root.add_child(we)
 
@@ -178,16 +187,19 @@ func _apply_environment(p: Dictionary) -> void:
 
 
 func _apply_sky(p: Dictionary) -> void:
-    _sky.sky_top_color = p["sky_top"]
-    _sky.sky_horizon_color = p["sky_horizon"]
-    _sky.sky_energy_multiplier = p["sky_energy"]
-    _sky.ground_bottom_color = p["ground_bottom"]
-    _sky.ground_horizon_color = p["ground_horizon"]
-    _sky.sky_curve = p["sky_curve"]
-    _sky.ground_curve = p["ground_curve"]
-    _sky.sun_angle_max = p["sky_sun_angle_max"]
-    _sky.sun_curve = p["sky_sun_curve"]
-    _sky.use_debanding = true
+    if _sky_vol != null:
+        _sky_vol.apply(p)
+        return
+    _sky_proc.sky_top_color = p["sky_top"]
+    _sky_proc.sky_horizon_color = p["sky_horizon"]
+    _sky_proc.sky_energy_multiplier = p["sky_energy"]
+    _sky_proc.ground_bottom_color = p["ground_bottom"]
+    _sky_proc.ground_horizon_color = p["ground_horizon"]
+    _sky_proc.sky_curve = p["sky_curve"]
+    _sky_proc.ground_curve = p["ground_curve"]
+    _sky_proc.sun_angle_max = p["sky_sun_angle_max"]
+    _sky_proc.sun_curve = p["sky_sun_curve"]
+    _sky_proc.use_debanding = true
 
 
 func _apply_lights(p: Dictionary) -> void:
@@ -237,15 +249,20 @@ func _tween_environment(p: Dictionary, d: float) -> void:
 
 
 func _tween_sky(p: Dictionary, d: float) -> void:
-    _tween.tween_property(_sky, "sky_top_color", p["sky_top"], d)
-    _tween.tween_property(_sky, "sky_horizon_color", p["sky_horizon"], d)
-    _tween.tween_property(_sky, "sky_energy_multiplier", p["sky_energy"], d)
-    _tween.tween_property(_sky, "ground_bottom_color", p["ground_bottom"], d)
-    _tween.tween_property(_sky, "ground_horizon_color", p["ground_horizon"], d)
-    _tween.tween_property(_sky, "sky_curve", p["sky_curve"], d)
-    _tween.tween_property(_sky, "ground_curve", p["ground_curve"], d)
-    _tween.tween_property(_sky, "sun_angle_max", p["sky_sun_angle_max"], d)
-    _tween.tween_property(_sky, "sun_curve", p["sky_sun_curve"], d)
+    if _sky_vol != null:
+        var from := _sky_vol.current()
+        var to := _sky_vol.params(p)
+        _tween.tween_method(_sky_vol.blend.bind(from, to), 0.0, 1.0, d)
+        return
+    _tween.tween_property(_sky_proc, "sky_top_color", p["sky_top"], d)
+    _tween.tween_property(_sky_proc, "sky_horizon_color", p["sky_horizon"], d)
+    _tween.tween_property(_sky_proc, "sky_energy_multiplier", p["sky_energy"], d)
+    _tween.tween_property(_sky_proc, "ground_bottom_color", p["ground_bottom"], d)
+    _tween.tween_property(_sky_proc, "ground_horizon_color", p["ground_horizon"], d)
+    _tween.tween_property(_sky_proc, "sky_curve", p["sky_curve"], d)
+    _tween.tween_property(_sky_proc, "ground_curve", p["ground_curve"], d)
+    _tween.tween_property(_sky_proc, "sun_angle_max", p["sky_sun_angle_max"], d)
+    _tween.tween_property(_sky_proc, "sun_curve", p["sky_sun_curve"], d)
 
 
 func _tween_lights(p: Dictionary, d: float) -> void:
@@ -415,6 +432,27 @@ func _base_preset() -> Dictionary:
         "adjustment_saturation": 0.76,
         "post_enabled": true,
         "post_style": "stalker_overcast",
+        # Небо: официальный шейдер Godot, ключи vol_* идут в uniform без префикса.
+        "vol_cloud_coverage": 0.35,
+        "vol_cloud_density": 0.05,
+        "vol_cloud_steps_range": Vector2(96, 64),
+        "vol_clouds_screen_lod": 0.75,
+        "vol_cloud_time_scale": 5.0,
+        "vol_cloud_direction": Vector2(0.9, 1.0),
+        "vol_cloud_modulate": Color(1.0, 1.0, 1.0, 1.0),
+        "vol_rayleigh": 1.6,
+        "vol_rayleigh_color": Color(0.26, 0.41, 0.58, 1.0),
+        "vol_mie": 0.06,
+        "vol_mie_eccentricity": 0.7,
+        "vol_mie_color": Color(0.92, 0.55, 0.57, 1.0),
+        "vol_turbidity": 3.0,
+        "vol_sun_disk_scale": 1.0,
+        "vol_ground_color": Color(0.40, 0.44, 0.38, 1.0),
+        "vol_exposure": 0.1,
+        "vol_space_emit_color": Color(0.66, 0.85, 1.0, 1.0),
+        "vol_space_emit_angle": 0.0,
+        "vol_space_emit_strength": 0.0,
+        "vol_cloud_camera_position_mult": Vector2(0.1, 0.2),
     }
 
 
@@ -458,6 +496,13 @@ func _preset_day() -> Dictionary:
     p["adjustment_saturation"] = 1.12
     p["post_enabled"] = false
     p["post_style"] = "clean"
+    p["vol_cloud_coverage"] = 0.3
+    p["vol_cloud_density"] = 0.05
+    p["vol_turbidity"] = 6.0
+    p["vol_rayleigh"] = 2.0
+    p["vol_mie"] = 0.05
+    p["vol_exposure"] = 0.1
+    p["vol_ground_color"] = Color(0.30, 0.35, 0.27, 1.0)
     return p
 
 
@@ -501,6 +546,13 @@ func _preset_overcast() -> Dictionary:
     p["adjustment_saturation"] = 0.76
     p["post_enabled"] = true
     p["post_style"] = "stalker_overcast"
+    p["vol_cloud_coverage"] = 0.85
+    p["vol_cloud_density"] = 0.16
+    p["vol_turbidity"] = 18.0
+    p["vol_rayleigh"] = 3.0
+    p["vol_mie"] = 0.12
+    p["vol_exposure"] = 0.12
+    p["vol_ground_color"] = Color(0.42, 0.43, 0.41, 1.0)
     return p
 
 
@@ -544,6 +596,13 @@ func _preset_zone_sunset() -> Dictionary:
     p["ssil_enabled"] = true
     p["ssr_enabled"] = true
     p["post_style"] = "stalker_sunset"
+    p["vol_cloud_coverage"] = 0.5
+    p["vol_cloud_density"] = 0.08
+    p["vol_turbidity"] = 30.0
+    p["vol_rayleigh"] = 2.4
+    p["vol_mie"] = 0.1
+    p["vol_exposure"] = 0.1
+    p["vol_ground_color"] = Color(0.30, 0.26, 0.21, 1.0)
     return p
 
 
@@ -588,6 +647,13 @@ func _preset_night() -> Dictionary:
     p["ssil_enabled"] = true
     p["ssr_enabled"] = true
     p["post_style"] = "stalker_night"
+    p["vol_cloud_coverage"] = 0.25
+    p["vol_cloud_density"] = 0.04
+    p["vol_turbidity"] = 3.0
+    p["vol_rayleigh"] = 1.2
+    p["vol_mie"] = 0.03
+    p["vol_exposure"] = 0.03
+    p["vol_space_emit_strength"] = 0.6
     return p
 
 
@@ -638,6 +704,12 @@ func _preset_hl2() -> Dictionary:
     p["adjustment_saturation"] = 0.9
     p["post_enabled"] = true
     p["post_style"] = "hl2"
+    p["vol_cloud_coverage"] = 0.3
+    p["vol_cloud_density"] = 0.04
+    p["vol_turbidity"] = 5.0
+    p["vol_rayleigh"] = 1.8
+    p["vol_mie"] = 0.03
+    p["vol_exposure"] = 0.1
     return p
 
 
@@ -677,3 +749,12 @@ func _preset_indoor() -> Dictionary:
     p["shadow_distance"] = 30.0
     p["post_style"] = "black_mesa"
     return p
+
+
+func _process(delta: float) -> void:
+    if _sky_vol == null:
+        return
+    _sky_vol.update_time(delta)
+    var cam := get_viewport().get_camera_3d()
+    if cam != null:
+        _sky_vol.set_camera_height(cam.global_position.y)
