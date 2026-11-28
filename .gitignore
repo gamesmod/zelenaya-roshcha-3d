@@ -10,3 +10,4 @@ releases/
 data/pano/tiles0/
 docs/status.md
 __pycache__/
+addons/godot_mcp_toolkit/
