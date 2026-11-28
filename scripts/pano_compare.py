@@ -413,15 +413,23 @@ def make_report(points, buildings, barriers, roads, amenities, trees, water,
     lines.append("## Главные находки\n")
     lines.append("Панорамы сняты весной (15.05.2025), состояние дворов и зелени — "
                  "весеннее: газоны зелёные, деревья в листве, луж и снега нет.\n")
-    lines.append("- **Дом 18 (way 738456827, точка 15).** На панораме это крупный "
-                 "5-этажный дом: розово-кирпичные стены, белые окна, зелёная крыша, "
-                 "арочный вход, пандусы у подъездов, машины во дворе. В OSM и паспорте "
-                 "записано 3 этажа, поэтому в 3D дом высотой 9 м и серый (цвет OSM "
-                 "пуст). Нужно поднять до 5 этажей (~15 м), задать кирпичный цвет и "
-                 "фасад с окнами/лоджиями.\n")
+    lines.append("- **Дома 17 и 18 (way 738456830 и 738456827, точки 15–16).** "
+                 "На панораме это розово-кирпичные дома с 4 жилыми этажами и "
+                 "цоколем (5 рядов окон), зелёными крышами, белыми окнами, "
+                 "арочными входами и пандусами. Паспорт дома 17 (4 этажа) "
+                 "совпадает, а у дома 18 записано 3 этажа — поэтому в 3D он "
+                 "высотой 9 м и серый (цвет OSM пуст). Нужно поднять дом 18 до "
+                 "12–13 м и задать кирпичный фасад с окнами.\n")
     lines.append("- **Въезд с Рыбинского шоссе (точка 13).** Двухэтажное здание с "
                  "кремовым фасадом, красным цоколем и зелёной крышей, билборды, "
                  "берёзы; в 3D — обобщённый серый фасад без вывесок.\n")
+    lines.append("- **Магазин «Пятёрочка» (точка 29).** Зелёно-красный павильон, "
+                 "белый бетонный забор, знак пешеходного перехода, жёлтый автобус, "
+                 "высокие сосны; в 3D магазин — обобщённый бокс без вывески и "
+                 "ограждения.\n")
+    lines.append("- **Дворовая площадка у домов 5А/9 (точка 32).** Большой двор с "
+                 "лужами и заплатами, старые гаражи-ракушки, зелёный сарай, "
+                 "сетчатый забор, прицеп; в 3D — ровная земля без луж и гаражей.\n")
     lines.append("- **Южный подъезд (точка 10).** Поля, лесополоса, длинное светлое "
                  "здание вдали; дорога с обочинами и неровностями. В 3D поля и лес "
                  "есть, дорога ровная, здания нет.\n")
@@ -455,8 +463,10 @@ def make_report(points, buildings, barriers, roads, amenities, trees, water,
 
     lines.append("## Ключевые дома: панорама против текущей текстуры\n")
     pano_notes = {
-        "18": "5 эт., розовый кирпич, белые окна, зелёная крыша, арка, пандусы; "
-              "в модели 3 эт./9 м и серый фасад",
+        "18": "4 жилых этажа + цоколь, розовый кирпич, белые окна, зелёная крыша, "
+              "арка, пандусы; в модели 3 эт./9 м и серый фасад",
+        "17": "4 жилых этажа + цоколь, розово-кирпичный, зелёная крыша, арочный "
+              "вход, пандус; паспорт 4 этажа совпадает",
         "5": "3-эт. кирпичный дом; панорамная текстура уже подключена",
     }
     lines.append("| Way | Адрес | Этажи / высота | OSM цвет / материал | Текущая текстура | "
@@ -472,6 +482,9 @@ def make_report(points, buildings, barriers, roads, amenities, trees, water,
     key = sorted([b for b in buildings if b["addr"] and
                   (b["village"] or b["id"] in near_ids)],
                  key=lambda b: (len(b["addr"]), b["addr"]))
+    h5 = next((b for b in buildings if b["id"] == "738456821"), None)
+    if h5 is not None:
+        key.insert(0, h5)
     for b in key:
         # ближайшая точка тура
         best = None
@@ -484,12 +497,14 @@ def make_report(points, buildings, barriers, roads, amenities, trees, water,
         hdg = sector(bearing((rec["x_m"], rec["y_m"]), q))
         lv = f"{b['levels']:.0f}" if b["levels"] else (
             f"{b['passport']['floors_above']:.0f}" if b["passport"] else "—")
-        lines.append(f"| {b['id']} | {b['addr']} | {lv} / {b['height']:.0f} м | "
+        addr = b["addr"] or ("5 (по панораме)" if b["id"] == "738456821" else "—")
+        note_key = "5" if b["id"] == "738456821" else norm_house(b["addr"])
+        lines.append(f"| {b['id']} | {addr} | {lv} / {b['height']:.0f} м | "
                      f"{b['color'] or '—'} / {b['material'] or '—'} | "
                      f"{current_texture(b)} | {rec['num']:02d} ({d:.0f} м) | "
                      f"{rec['num']:02d}_{hdg:03d}.jpg"
-                     + (f" — {pano_notes[norm_house(b['addr'])]}"
-                        if norm_house(b["addr"]) in pano_notes else "") + " |")
+                     + (f" — {pano_notes[note_key]}"
+                        if note_key in pano_notes else "") + " |")
     lines.append("")
 
     lines.append("## Текстуры: где панорама расходится с моделью\n")
@@ -509,11 +524,11 @@ def make_report(points, buildings, barriers, roads, amenities, trees, water,
 
     lines.append("## Что делать дальше\n")
     lines.append("**Приоритет 1 — дом 18 и фасады ключевых домов.** Поднять дом 18 "
-                 "до 5 этажей (~15 м), задать розово-кирпичный цвет, окна и лоджии; "
-                 "вырезанные фасады домов 1, 5, 9, 12, 13, 15, 17, 18, 18А, 19, 27 "
-                 "подключить через `facade.gdshader` (`panorama_enabled`), как уже "
-                 "сделано для дома 5. Кропы — в `facades/`, сравнение — "
-                 "`compare_textures.jpg`.\n")
+                 "до 12–13 м (4 жилых этажа + цоколь), задать розово-кирпичный "
+                 "цвет, окна и лоджии; вырезанные фасады домов 5, 9, 17, 18, 18А, "
+                 "19, 27, 32 подключить через `facade.gdshader` "
+                 "(`panorama_enabled`), как уже сделано для дома 5. Кропы — в "
+                 "`facades/`, сравнение — `compare_textures.jpg`.\n")
     lines.append("**Приоритет 2 — заборы.** Разобрать `barrier=fence/wall/hedge/gate`, "
                  "`fence_type`, `height`, цвет; заменить процедурные деревянные "
                  "заборы на рабицу/профлист/крашеный металл высотой 1,5–2 м, "
@@ -538,42 +553,40 @@ def make_facade_sheet(points, buildings, index):
     fdir = TOUR / "facades"
     fdir.mkdir(parents=True, exist_ok=True)
     by_num = {r["num"]: r for r in index["points"]}
-    keys = ["1", "5", "9", "12", "13", "15", "17", "18", "18A", "19", "27"]
-    known = {"5": "738456821", "18": "738456827"}
+    keys = [("5", "738456821"), ("9", "738456823"), ("17", "738456830"),
+            ("18", "738456827"), ("18A", "738456828"), ("19", "738456829"),
+            ("27", "1380232724"), ("32", "1380232727")]
     chosen = []
-    for key in keys:
-        b = None
-        if key in known:
-            b = next((x for x in buildings if x["id"] == known[key]), None)
+    for key, wid in keys:
+        b = next((x for x in buildings if x["id"] == wid), None)
         if b is None:
-            cand = []
-            for x in buildings:
-                if norm_house(x["addr"]) != norm_house(key):
-                    continue
-                dmin = min(nearest_poly((r["x_m"], r["y_m"]), x["poly"])[0]
-                           for r in points)
-                cand.append((dmin, x))
-            if not cand:
-                continue
-            cand.sort(key=lambda t: t[0])
-            b = cand[0][1]
-        best = None
+            print("нет здания", key, wid, flush=True)
+            continue
+        cands = []
         for rec in points:
             p = (rec["x_m"], rec["y_m"])
             d, q = nearest_poly(p, b["poly"])
-            if best is None or d < best[0]:
-                best = (d, rec, q)
-        d, rec, q = best
+            cands.append((d, rec, q))
+        far = [c for c in cands if c[0] >= 8.0] or cands
+        d, rec, q = min(far, key=lambda c: abs(c[0] - 25.0))
         ir = by_num.get(rec["num"])
         if not ir:
             continue
         hdg = bearing((rec["x_m"], rec["y_m"]), q)
         hdg_view = round(hdg / 5.0) * 5.0
-        src = ROOT / ".manus-logs" / "pano_l1" / rec["oid"] / "equirect.jpg"
+        # Кадрирование: по высоте дома и дистанции, чтобы фасад занял кадр.
+        vfov = math.degrees(2 * math.atan(0.7 * b["height"] / max(d, 5.0)))
+        fov = math.degrees(2 * math.atan(
+            math.tan(math.radians(vfov) / 2) * 4.0 / 3.0))
+        fov = max(25.0, min(70.0, fov))
+        pitch = math.degrees(math.atan(
+            (0.45 * b["height"] - 2.0) / max(d, 5.0)))
+        src = (ROOT / ".manus-logs" / "pano_l1" / ir["imageId"]
+               / "equirect.jpg")
         if not src.exists():
             print("нет полотна для", rec["num"], src, flush=True)
             continue
-        im = render(src, hdg_view, 0.0, 45.0, ir["origin_heading"],
+        im = render(src, hdg_view, pitch, fov, ir["origin_heading"],
                     ir["horizon"], 1024, 768)
         out = fdir / f"house_{norm_house(key)}.jpg"
         im.save(out, quality=90)

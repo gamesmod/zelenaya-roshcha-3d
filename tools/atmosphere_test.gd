@@ -11,6 +11,8 @@ var _spot: SpotLight3D
 
 
 func _ready() -> void:
+    DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+    DisplayServer.window_set_size(Vector2i(1280, 720))
     _build_scene()
     _atm = preload("res://scripts/atmosphere.gd").new()
     _atm.name = "Atmosphere"

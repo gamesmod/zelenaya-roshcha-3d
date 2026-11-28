@@ -8,6 +8,7 @@ uniform vec3 window_color : source_color = vec3(0.13, 0.19, 0.23);
 uniform vec3 window_light : source_color = vec3(0.42, 0.50, 0.55);
 uniform vec3 frame_color : source_color = vec3(0.84, 0.81, 0.74);
 uniform float noise_strength = 0.02;
+uniform bool brick_enabled = false;
 uniform sampler2D panorama_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform bool panorama_enabled = false;
 uniform vec4 panorama_uv = vec4(0.0, 0.0, 1.0, 1.0);
@@ -30,6 +31,16 @@ void fragment() {
     // Цоколь: первые 0.6 м при UV.y = высота / 3 м.
     float plinth = 1.0 - step(0.2, UV.y);
     base = mix(base, base * 0.58, plinth);
+
+    if (brick_enabled) {
+        vec2 b = vec2(UV.x * 6.0, UV.y * 24.0);
+        b.x += step(1.0, mod(floor(b.y), 2.0)) * 0.5;
+        vec2 f = fract(b);
+        float mortar = max(step(f.x, 0.06), step(f.y, 0.10));
+        float shade = 0.80 + 0.32 * hash21(floor(b));
+        vec3 brick = vec3(0.58, 0.40, 0.29) * shade;
+        base = mix(brick, vec3(0.74, 0.71, 0.64), mortar);
+    }
 
     vec3 col = base;
     if (panorama_enabled) {

@@ -16,6 +16,10 @@ const WAVES := [
     {"count": 7, "interval": 2.0, "aim": 0.6},
 ]
 const SPAWNS := [
+    Vector2(15, 64), Vector2(5, 64), Vector2(-5, 66), Vector2(-15, 68),
+    Vector2(10, 66), Vector2(-10, 68), Vector2(-20, 72), Vector2(0, 40),
+    Vector2(20, 40), Vector2(40, 20), Vector2(60, 30), Vector2(-5, 20),
+    Vector2(70, 60), Vector2(30, 30),
     Vector2(-202, 84), Vector2(-97, 78), Vector2(-29, 73), Vector2(35, 63),
     Vector2(84, 96), Vector2(275, 47), Vector2(307, 30),
     Vector2(-165, -105), Vector2(-116, -20), Vector2(-49, -32), Vector2(7, -44),
@@ -90,7 +94,7 @@ func _spawn_wave() -> void:
     for p in points:
         var t := preload("res://scripts/thrower.gd").new()
         throwers_root.add_child(t)
-        t.global_position = Vector3(p.x, 0.06, p.y)
+        t.global_position = Vector3(p.x, 0.06, p.z)
         t.setup(self, player, float(cfg["interval"]), float(cfg["aim"]))
         t.defeated.connect(_on_thrower_defeated)
         alive += 1
@@ -110,7 +114,19 @@ func _pick_spawns(count: int) -> Array:
         var d := pos.distance_to(origin)
         if d >= 10.0 and d <= 60.0:
             candidates.append(pos)
-    candidates.shuffle()
+    var forward := -player.global_transform.basis.z
+    var front: Array = []
+    var back: Array = []
+    for pos in candidates:
+        var dir: Vector3 = pos - origin
+        dir.y = 0.0
+        if dir.length() > 0.1 and dir.normalized().dot(forward) > 0.15:
+            front.append(pos)
+        else:
+            back.append(pos)
+    front.shuffle()
+    back.shuffle()
+    candidates = front + back
     var result: Array = []
     for pos in candidates:
         if result.size() >= count:

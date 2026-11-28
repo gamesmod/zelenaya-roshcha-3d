@@ -515,7 +515,8 @@ func _draw_overlay() -> void:
         var screen: Vector2 = cam.unproject_position(wp)
         var behind := local.z > 0.0
         var margin := 58.0
-        var rect := Rect2(Vector2(margin, margin), vp - Vector2(margin * 2.0, margin * 2.0))
+        var inner := Vector2(maxf(vp.x - margin * 2.0, 1.0), maxf(vp.y - margin * 2.0, 1.0))
+        var rect := Rect2(Vector2(margin, margin), inner)
         var on_screen := not behind and rect.has_point(screen)
         if on_screen:
             # Маленький ромбик над метателем.

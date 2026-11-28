@@ -36,6 +36,7 @@ func build(world_node: Node3D) -> void:
     _build_fences()
     _build_entrances()
     _build_lamps()
+    _build_mailboxes()
     _build_benches()
     _build_well()
     _build_playground()
@@ -253,19 +254,19 @@ func _build_trees() -> void:
             var a := poly[i]
             var b := poly[i + 1]
             var seg := a.distance_to(b)
-            var steps := maxi(1, int(seg / 18.0))
+            var steps := maxi(1, int(seg / 10.0))
             for s in range(steps):
-                if _rng.randf() < 0.38:
+                if _rng.randf() < 0.18:
                     continue
                 var t := (float(s) + 0.5) / float(steps)
                 var p := a.lerp(b, t)
                 var dir := (b - a).normalized()
                 var n := Vector2(-dir.y, dir.x)
                 for side_v in [-1.0, 1.0]:
-                    if _rng.randf() < 0.35:
+                    if _rng.randf() < 0.18:
                         continue
                     var side := float(side_v)
-                    var tp: Vector2 = p + n * side * _rng.randf_range(5.0, 9.5)
+                    var tp: Vector2 = p + n * side * _rng.randf_range(4.5, 8.0)
                     if _can_place_tree(tp):
                         _add_tree(tp)
     # Свободные места в посёлке и по краю.
@@ -534,8 +535,8 @@ func _build_bushes() -> void:
         var p := a.lerp(b, t)
         var dir := (b - a).normalized()
         var n := Vector2(-dir.y, dir.x) * (1.0 if _rng.randf() < 0.5 else -1.0)
-        p += n * _rng.randf_range(5.5, 8.5)
-        if not _in_bounds(p) or _inside_building(p, 1.2) or _inside_water(p) or _near_road(p, 4.0):
+        p += n * _rng.randf_range(7.0, 10.0)
+        if not _in_bounds(p) or _inside_building(p, 1.2) or _inside_water(p) or _near_road(p, 5.0):
             continue
         var s := _rng.randf_range(0.7, 1.35)
         var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(s, s * _rng.randf_range(0.7, 1.1), s))
@@ -853,24 +854,121 @@ func _add_lamp(p: Vector2, angle: float) -> void:
 func _build_benches() -> void:
     if _main_street.size() < 2:
         return
+    var total := 0.0
+    var next := 10.0
+    var side := 1.0
     var placed := 0
-    for i in range(1, _main_street.size() - 1):
-        if placed >= 6:
-            break
-        if i % 2 == 0:
+    for i in range(_main_street.size() - 1):
+        var a := _main_street[i]
+        var b := _main_street[i + 1]
+        var seg := a.distance_to(b)
+        if seg < 0.01:
             continue
-        var a := _main_street[i - 1]
-        var b := _main_street[i]
-        var p := (a + b) * 0.5
         var dir := (b - a).normalized()
-        var n := Vector2(-dir.y, dir.x)
-        var bp := p + n * 3.6
-        if _inside_building(bp, 2.0) or _near_road(bp, 2.2):
-            bp = p - n * 3.6
-        if _inside_building(bp, 2.0):
+        while next <= total + seg and placed < 9:
+            var t := next - total
+            var p := a + dir * t
+            var n := Vector2(-dir.y, dir.x) * side
+            var bp := p + n * 3.6
+            if _inside_building(bp, 2.0):
+                bp = p - n * 3.6
+            if not _inside_building(bp, 2.0):
+                _add_bench(bp, atan2(-dir.y, dir.x))
+                _add_trash_bin(bp + dir * 1.35)
+                placed += 1
+            side = -side
+            next += 22.0
+        total += seg
+
+func _add_trash_bin(p: Vector2) -> void:
+    var body := MeshInstance3D.new()
+    var cm := CylinderMesh.new()
+    cm.top_radius = 0.24
+    cm.bottom_radius = 0.2
+    cm.height = 0.72
+    cm.radial_segments = 10
+    body.mesh = cm
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color("#3d5a43")
+    mat.roughness = 0.85
+    body.material_override = mat
+    body.position = _v3(p, 0.36)
+    add_child(body)
+    var lid := MeshInstance3D.new()
+    var lm := CylinderMesh.new()
+    lm.top_radius = 0.26
+    lm.bottom_radius = 0.26
+    lm.height = 0.06
+    lm.radial_segments = 10
+    lid.mesh = lm
+    lid.material_override = mat
+    lid.position = _v3(p, 0.75)
+    add_child(lid)
+
+func _build_mailboxes() -> void:
+    if _main_street.size() < 2:
+        return
+    var total := 0.0
+    var next := 18.0
+    var side := -1.0
+    var placed := 0
+    for i in range(_main_street.size() - 1):
+        var a := _main_street[i]
+        var b := _main_street[i + 1]
+        var seg := a.distance_to(b)
+        if seg < 0.01:
             continue
-        _add_bench(bp, atan2(-dir.y, dir.x))
-        placed += 1
+        var dir := (b - a).normalized()
+        while next <= total + seg and placed < 10:
+            var t := next - total
+            var p := a + dir * t
+            var n := Vector2(-dir.y, dir.x) * side
+            var mp := p + n * 2.9
+            if not _inside_building(mp, 1.2):
+                _add_mailbox(mp, atan2(-dir.y, dir.x))
+                placed += 1
+            side = -side
+            next += 34.0
+        total += seg
+
+func _add_mailbox(p: Vector2, angle: float) -> void:
+    var node := Node3D.new()
+    node.position = _v3(p)
+    node.rotation.y = angle
+    add_child(node)
+    var metal := StandardMaterial3D.new()
+    metal.albedo_color = Color("#3a4046")
+    metal.metallic = 0.5
+    metal.roughness = 0.5
+    var post := MeshInstance3D.new()
+    var pm := CylinderMesh.new()
+    pm.top_radius = 0.035
+    pm.bottom_radius = 0.045
+    pm.height = 1.1
+    pm.radial_segments = 6
+    post.mesh = pm
+    post.material_override = metal
+    post.position.y = 0.55
+    node.add_child(post)
+    var box := MeshInstance3D.new()
+    var bm := BoxMesh.new()
+    bm.size = Vector3(0.36, 0.42, 0.28)
+    box.mesh = bm
+    var blue := StandardMaterial3D.new()
+    blue.albedo_color = Color("#2f5f9a")
+    blue.roughness = 0.55
+    box.material_override = blue
+    box.position.y = 1.3
+    node.add_child(box)
+    var slot := MeshInstance3D.new()
+    var sm := BoxMesh.new()
+    sm.size = Vector3(0.24, 0.05, 0.02)
+    slot.mesh = sm
+    var white := StandardMaterial3D.new()
+    white.albedo_color = Color("#e8e4d8")
+    slot.material_override = white
+    slot.position = Vector3(0, 1.36, 0.15)
+    node.add_child(slot)
 
 func _add_bench(p: Vector2, angle: float) -> void:
     var node := Node3D.new()
@@ -1136,6 +1234,25 @@ func _build_flowerbeds() -> void:
         Vector2(18, 76), Vector2(-12, 66), Vector2(48, 50),
         Vector2(-52, 42), Vector2(-2, 28), Vector2(62, -2),
     ]
+    if _main_street.size() >= 2:
+        var total := 0.0
+        var next := 14.0
+        var side := 1.0
+        for i in range(_main_street.size() - 1):
+            var a := _main_street[i]
+            var b := _main_street[i + 1]
+            var seg := a.distance_to(b)
+            if seg < 0.01:
+                continue
+            var dir := (b - a).normalized()
+            var n := Vector2(-dir.y, dir.x) * side
+            while next <= total + seg and beds.size() < 11:
+                var bp := a + dir * (next - total) + n * 3.1
+                if not _inside_building(bp, 1.0):
+                    beds.append(bp)
+                side = -side
+                next += 36.0
+            total += seg
     var soil := StandardMaterial3D.new()
     soil.albedo_color = Color("#4a3626")
     soil.roughness = 1.0

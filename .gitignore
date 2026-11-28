@@ -1,18 +1,40 @@
+# Godot 4+ specific ignores
 .godot/
+/android/
+
+# Local Godot/MCP tooling
+addons/godot_mcp_toolkit/
+
+# Build and dependency outputs
 dist/
+releases/
 node_modules/
+
+# Manus runtime files
+.manus/
 .manus-logs/
+
+# Generated caches and temporary data
 tile_cache/
 ground_cache/
 tmp/
-releases/
+data/pano/tiles0/
+tools/village_dump.txt
+__pycache__/
+*.pyc
+
+# Logs and temporary files
 *.log
 *.tmp
 godot_log.txt
 *_log.txt
+headless_*.txt
+
+# Godot imports for the published site
 site/**/*.import
-tools/village_dump.txt
-data/pano/tiles0/
+
+# Generated diagnostics and partial panorama indexes
 docs/status.md
-__pycache__/
-addons/godot_mcp_toolkit/
+docs/verify/debug_sky.png
+docs/verify/sky_steps_*.png
+docs/pano_tour/index_part.json

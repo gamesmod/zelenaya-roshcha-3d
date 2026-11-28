@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## модель собирается процедурно; у части персонажей — заячьи ушки.
 
 signal defeated(thrower: Node3D)
+signal thrown(egg: Node)
 
 const COAT_COLORS := [
     Color("#c94f3d"), Color("#3d6bb0"), Color("#4f9a5d"), Color("#e0b23c"),
@@ -24,6 +25,7 @@ var player: Node3D = null
 var defeated_flag := false
 var throw_interval := 3.0
 var aim_time := 0.8
+var force_bunny := false
 
 var _state := "idle"
 var _timer := 1.5
@@ -49,7 +51,7 @@ func _ready() -> void:
     _coat = COAT_COLORS[randi() % COAT_COLORS.size()]
     _pants = PANTS_COLORS[randi() % PANTS_COLORS.size()]
     _hat = HAT_COLORS[randi() % HAT_COLORS.size()]
-    _bunny = randf() < 0.55
+    _bunny = force_bunny or randf() < 0.55
     _strafe_dir = Vector3.RIGHT.rotated(Vector3.UP, randf_range(-0.6, 0.6))
     _strafe_amp = randf_range(0.8, 2.0)
     _build_collision()
@@ -66,6 +68,7 @@ func setup(game_node: Node, player_node: Node3D, interval: float, aim: float) ->
     throw_interval = interval
     aim_time = aim
     _sfx = game_node.sfx
+    _anchor = global_position
     _timer = randf_range(0.8, 2.0)
 
 func _build_collision() -> void:
@@ -157,14 +160,14 @@ func _build_alert() -> void:
     _alert = Label3D.new()
     _alert.text = "!"
     _alert.font = load("res://fonts/DejaVuSans-Bold.ttf")
-    _alert.font_size = 96
-    _alert.pixel_size = 0.006
-    _alert.outline_size = 18
+    _alert.font_size = 64
+    _alert.pixel_size = 0.0042
+    _alert.outline_size = 12
     _alert.modulate = Color("#ffd54a")
     _alert.outline_modulate = Color("#3a2200")
     _alert.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     _alert.no_depth_test = true
-    _alert.position = Vector3(0, 2.05, 0)
+    _alert.position = Vector3(0, 1.98, 0)
     _alert.visible = false
     add_child(_alert)
 
@@ -283,6 +286,7 @@ func _throw() -> void:
     if _hand == null:
         return
     var spawn := _hand.global_position
+    print("THROW: яйцо от %s на %.1f м" % [str(global_position), global_position.distance_to(player.global_position)])
     var target := player.global_position + Vector3(0, 1.15, 0)
     target += Vector3(randf_range(-0.55, 0.55), randf_range(-0.25, 0.35), randf_range(-0.55, 0.55))
     var d := target - spawn
@@ -294,6 +298,7 @@ func _throw() -> void:
     get_tree().current_scene.add_child(egg)
     egg.global_position = spawn
     egg.setup(v, EGG_COLORS[randi() % EGG_COLORS.size()], self, game)
+    thrown.emit(egg)
     if _sfx:
         _sfx.play_at("throw", spawn, player.global_position, -10.0, randf_range(0.9, 1.1))
     if _arm_tween:

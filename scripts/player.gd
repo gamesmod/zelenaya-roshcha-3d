@@ -14,7 +14,7 @@ const JUMP_SPEED := 5.0
 const GRAVITY := 16.0
 const MOUSE_SENS := 0.0022
 const SWING_COOLDOWN := 0.42
-const HIT_RADIUS := 1.35
+const HIT_RADIUS := 2.1
 
 var game: Node = null
 var sfx: Node = null
@@ -193,8 +193,7 @@ func _process(delta: float) -> void:
     # Окно удара ракеткой.
     if racket.is_swinging():
         var p: float = racket.swing_progress()
-        if not _swing_checked and p >= 0.30 and p <= 0.62:
-            _swing_checked = true
+        if p >= 0.25 and p <= 0.72:
             _check_hit()
 
 func _check_hit() -> void:

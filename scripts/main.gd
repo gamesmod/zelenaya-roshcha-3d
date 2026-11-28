@@ -11,12 +11,26 @@ var sfx: Node
 var _sky: RoshchaSky
 var _autostart := false
 var _shots := false
+var _sky_shot := false
+var _bench := false
+var _bench_steps := Vector2(64, 40)
+var _bench_coverage := -1.0
 
 func _ready() -> void:
     DisplayServer.window_set_title("Зелёная Роща: Пасхальный отпор")
     var args := OS.get_cmdline_user_args()
+    for a in args:
+        if a == "--bench":
+            _bench = true
+        elif a.begins_with("--sky-steps="):
+            var parts: PackedStringArray = a.get_slice("=", 1).split("x")
+            if parts.size() == 2:
+                _bench_steps = Vector2(float(parts[0]), float(parts[1]))
+        elif a.begins_with("--sky-coverage="):
+            _bench_coverage = float(a.get_slice("=", 1))
     _autostart = "--autostart" in args or "--shots" in args
     _shots = "--shots" in args
+    _sky_shot = "--sky-shot" in args
     _setup_environment()
     sfx = preload("res://scripts/sfx.gd").new()
     sfx.name = "Sfx"
@@ -31,7 +45,7 @@ func _ready() -> void:
     player.name = "Player"
     add_child(player)
     # Старт — на главной улице перед домом 5, лицом к дому.
-    player.set_spawn(Vector3(32, 0.05, -60), 90.0)
+    player.set_spawn(Vector3(30, 0.05, -63), 90.0)
     player.sfx = sfx
 
     game = preload("res://scripts/game.gd").new()
@@ -40,6 +54,8 @@ func _ready() -> void:
     game.player = player
     game.sfx = sfx
     player.game = game
+    if not player.reflect_success.is_connected(game.on_reflect):
+        player.reflect_success.connect(game.on_reflect)
 
     world = preload("res://scripts/world.gd").new()
     world.name = "World"
@@ -120,10 +136,10 @@ func _setup_environment() -> void:
 
 func _sky_day_params() -> Dictionary:
     ## Дневное небо: те же параметры, что у пресета day в atmosphere.gd.
-    return {
+    var p := {
         "vol_cloud_coverage": 0.3,
         "vol_cloud_density": 0.05,
-        "vol_cloud_steps_range": Vector2(96, 64),
+        "vol_cloud_steps_range": _bench_steps,
         "vol_clouds_screen_lod": 0.75,
         "vol_cloud_time_scale": 5.0,
         "vol_rayleigh": 2.0,
@@ -131,7 +147,11 @@ func _sky_day_params() -> Dictionary:
         "vol_turbidity": 6.0,
         "vol_exposure": 0.1,
         "vol_ground_color": Color(0.30, 0.35, 0.27, 1.0),
+        "vol_space_emit_strength": 0.0,
     }
+    if _bench_coverage >= 0.0:
+        p["vol_cloud_coverage"] = _bench_coverage
+    return p
 
 
 func _process(delta: float) -> void:
@@ -141,6 +161,23 @@ func _process(delta: float) -> void:
     var cam := get_viewport().get_camera_3d()
     if cam != null:
         _sky.set_camera_height(cam.global_position.y)
+
+
+func _run_bench() -> void:
+    ## Отладочный замер: ждём, пока мир и детализация устоятся, затем считаем FPS.
+    await get_tree().create_timer(5.0).timeout
+    var frames := 0
+    var start := Time.get_ticks_usec()
+    while Time.get_ticks_usec() - start < 4_000_000:
+        await get_tree().process_frame
+        frames += 1
+    var fps := float(frames) / 4.0
+    print("BENCH_GAME fps=%.1f ms=%.1f steps=%s coverage=%s size=%s" % [
+        fps, 1000.0 / maxf(fps, 0.01), str(_bench_steps), str(_bench_coverage),
+        str(get_viewport().get_visible_rect().size),
+    ])
+    _save_shot("bench")
+    get_tree().quit(0)
 
 
 func _on_build_finished(stats: Dictionary) -> void:
@@ -158,24 +195,76 @@ func _on_build_finished(stats: Dictionary) -> void:
         hud.start_game_debug()
         if _shots:
             _debug_shots()
+    if _bench:
+        _run_bench()
 
 func _debug_shots() -> void:
     await get_tree().create_timer(1.6).timeout
-    _save_shot("game_start")
-    await get_tree().create_timer(1.2).timeout
+    if _sky_shot:
+        # Скриншот неба: поднимаем взгляд камеры вверх на ~35°.
+        player.set("_pitch", 0.6)
+        player.camera.rotation.x = 0.6
+        await get_tree().create_timer(0.3).timeout
+        _save_shot("game_sky")
+        get_tree().quit(0)
+        return
+    await _save_shot("game_start")
+    # Тестовое яйцо в метре от камеры: проверяем, что ракетка его отбивает.
+    var test_egg: Node3D = preload("res://scripts/egg.gd").new()
+    get_tree().current_scene.add_child(test_egg)
+    var cam: Camera3D = player.camera
+    var fwd := -cam.global_transform.basis.z
+    test_egg.global_position = cam.global_position + fwd * 1.8 + Vector3.DOWN * 0.1
+    test_egg.setup(Vector3.ZERO, Color("#d8452f"), null, game)
+    await get_tree().create_timer(0.05).timeout
     player._start_swing()
-    await get_tree().create_timer(0.12).timeout
-    _save_shot("game_swing")
+    await get_tree().create_timer(0.18).timeout
+    print("DEBUG: счёт после отбития = %d" % game.score)
+    await _save_shot("game_swing")
+    # Ближний метатель крупным планом: проверяем модель и анимацию замаха.
+    var demo: Node3D = preload("res://scripts/thrower.gd").new()
+    demo.force_bunny = true
+    get_tree().current_scene.add_child(demo)
+    demo.global_position = cam.global_position + fwd * 6.0
+    demo.setup(game, player, 2.0, 0.7)
+    # Ловим момент броска и снимаем яйцо в полёте.
+    var thrown_egg: Node = null
+    demo.thrown.connect(func(e: Node) -> void: thrown_egg = e)
+    var wait_start := Time.get_ticks_msec()
+    while thrown_egg == null and Time.get_ticks_msec() - wait_start < 4000:
+        await get_tree().process_frame
+    if thrown_egg != null:
+        await get_tree().create_timer(0.22).timeout
+        await _save_shot("game_egg_flight")
+    await get_tree().create_timer(0.9).timeout
+    await _save_shot("game_npc")
+    # Полный цикл: отбитое яйцо летит в метателя и обезвреживает его.
+    var reflect_egg: Node3D = preload("res://scripts/egg.gd").new()
+    get_tree().current_scene.add_child(reflect_egg)
+    reflect_egg.global_position = cam.global_position + fwd * 1.5 + Vector3.DOWN * 0.1
+    reflect_egg.setup(Vector3.ZERO, Color("#e0b53a"), null, game)
+    await get_tree().create_timer(0.05).timeout
+    player._start_swing()
+    await get_tree().create_timer(0.6).timeout
+    print("DEBUG: метатель поражён = %s, счёт = %d" % [str(demo.defeated_flag), game.score])
     await get_tree().create_timer(1.0).timeout
-    _save_shot("game_wave")
+    await _save_shot("game_wave")
     await get_tree().create_timer(2.0).timeout
-    _save_shot("game_wave2")
+    await _save_shot("game_wave2")
     get_tree().quit(0)
 
-func _save_shot(name: String) -> void:
+func _save_shot(shot_name: String) -> void:
     var img := get_viewport().get_texture().get_image()
-    var path := "res://docs/verify/%s.png" % name
-    img.save_png(path)
+    var path := "res://docs/verify/%s.png" % shot_name
+    var err := img.save_png(path)
+    if err != OK:
+        # Файл мог быть занят другим процессом — пробуем ещё раз.
+        await get_tree().process_frame
+        img = get_viewport().get_texture().get_image()
+        err = img.save_png(path)
+    if err != OK:
+        push_warning("SHOT: не удалось сохранить %s (код %d)" % [path, err])
+        return
     print("SHOT: " + path)
 
 func _on_build_failed(reason: String) -> void:

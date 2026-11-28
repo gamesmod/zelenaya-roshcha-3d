@@ -878,8 +878,8 @@ func _build_buildings_chunk(chunk: Dictionary) -> void:
     for b in chunk.buildings:
         if b.id == 738456821 and pano_tex != null:
             var house_mat := wall_mat.duplicate() as ShaderMaterial
-            house_mat.set_shader_parameter("panorama_enabled", true)
-            house_mat.set_shader_parameter("panorama_uv", Vector4(0.02, 0.24, 0.20, 0.44))
+            house_mat.set_shader_parameter("panorama_enabled", false)
+            house_mat.set_shader_parameter("brick_enabled", true)
             var roof5 := StandardMaterial3D.new()
             roof5.albedo_color = Color("#4a8f72")
             roof5.roughness = 0.92

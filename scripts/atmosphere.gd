@@ -435,7 +435,7 @@ func _base_preset() -> Dictionary:
         # Небо: официальный шейдер Godot, ключи vol_* идут в uniform без префикса.
         "vol_cloud_coverage": 0.35,
         "vol_cloud_density": 0.05,
-        "vol_cloud_steps_range": Vector2(96, 64),
+        "vol_cloud_steps_range": Vector2(64, 40),
         "vol_clouds_screen_lod": 0.75,
         "vol_cloud_time_scale": 5.0,
         "vol_cloud_direction": Vector2(0.9, 1.0),
@@ -547,12 +547,12 @@ func _preset_overcast() -> Dictionary:
     p["post_enabled"] = true
     p["post_style"] = "stalker_overcast"
     p["vol_cloud_coverage"] = 0.85
-    p["vol_cloud_density"] = 0.16
-    p["vol_turbidity"] = 18.0
-    p["vol_rayleigh"] = 3.0
-    p["vol_mie"] = 0.12
-    p["vol_exposure"] = 0.12
-    p["vol_ground_color"] = Color(0.42, 0.43, 0.41, 1.0)
+    p["vol_cloud_density"] = 0.1
+    p["vol_turbidity"] = 6.0
+    p["vol_rayleigh"] = 2.2
+    p["vol_mie"] = 0.05
+    p["vol_exposure"] = 0.14
+    p["vol_ground_color"] = Color(0.45, 0.46, 0.44, 1.0)
     return p
 
 

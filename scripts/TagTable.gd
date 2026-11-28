@@ -67,7 +67,7 @@ static func road_style(tags: Dictionary) -> String:
     return str(ROAD_STYLES.get(kind, "residential"))
 
 static func road_has_centerline(tags: Dictionary) -> bool:
-    return road_style(tags) in ["major", "residential"]
+    return road_style(tags) == "major"
 
 static func road_color(style: String) -> Color:
     match style:

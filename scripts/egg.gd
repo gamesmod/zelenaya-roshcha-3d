@@ -37,6 +37,7 @@ func _ready() -> void:
 func _build_visual() -> void:
     _visual = Node3D.new()
     _visual.name = "Visual"
+    _visual.scale = Vector3(1.7, 1.7, 1.7)
     add_child(_visual)
 
     _egg_mat = StandardMaterial3D.new()
@@ -159,7 +160,8 @@ func _on_hit(hit: Dictionary) -> void:
     if col != null and col.is_in_group("player") and not reflected:
         if col.has_method("take_egg_hit"):
             col.take_egg_hit(self)
-        _splat(point, normal, true)
+        # На игрока 3D-пятно не лепим: оно закрывает весь экран.
+        # Попадание показывает HUD (вспышка и красная рамка).
         queue_free()
         return
     if col != null and col.is_in_group("throwers") and reflected:
@@ -168,10 +170,10 @@ func _on_hit(hit: Dictionary) -> void:
         _confetti(point)
         queue_free()
         return
-    _splat(point, normal, false)
+    _splat(point, normal)
     queue_free()
 
-func _splat(pos: Vector3, normal: Vector3, on_player: bool) -> void:
+func _splat(pos: Vector3, normal: Vector3) -> void:
     var splat := MeshInstance3D.new()
     var quad := QuadMesh.new()
     quad.size = Vector2(0.42, 0.42)

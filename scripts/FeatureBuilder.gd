@@ -365,8 +365,23 @@ static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Arr
             var px1 := 1.0 + float(ix + 1) * 256.0 / float(cells)
             var v_south := (1.0 + float(cells - iy - 1) * 256.0 / float(cells)) / 258.0
             var v_north := (1.0 + float(cells - iy) * 256.0 / float(cells)) / 258.0
-            var uv0 := Vector2(px0 / 258.0, v_south) * uv_tiles
-            var uv1 := Vector2(px1 / 258.0, v_north) * uv_tiles
+            var uv00: Vector2
+            var uv10: Vector2
+            var uv11: Vector2
+            var uv01: Vector2
+            if uv_tiles > 1.5:
+                # Процедурная трава: UV от мировых координат, чтобы швы
+                # между чанками не были видны (256 / 56 — целое число плиток).
+                var s := uv_tiles / rect.size.x
+                uv00 = Vector2(x0, -y0) * s
+                uv10 = Vector2(x1, -y0) * s
+                uv11 = Vector2(x1, -y1) * s
+                uv01 = Vector2(x0, -y1) * s
+            else:
+                uv00 = Vector2(px0 / 258.0, v_south) * uv_tiles
+                uv11 = Vector2(px1 / 258.0, v_north) * uv_tiles
+                uv10 = Vector2(uv11.x, uv00.y)
+                uv01 = Vector2(uv00.x, uv11.y)
             var v00 := Vector3(x0, 0.0, -y0)
             var v10 := Vector3(x1, 0.0, -y0)
             var v11 := Vector3(x1, 0.0, -y1)
@@ -374,12 +389,12 @@ static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Arr
             # z = -y зеркалит сетку: Godot считает лицевыми грани по часовой
             # стрелке, поэтому обходим вершины в обратном порядке (как в
             # _flat_surface), иначе подложка отсекается при взгляде сверху.
-            _v(st, v00, Vector3.UP, uv0, Color.WHITE)
-            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
-            _v(st, v10, Vector3.UP, Vector2(uv1.x, uv0.y), Color.WHITE)
-            _v(st, v00, Vector3.UP, uv0, Color.WHITE)
-            _v(st, v01, Vector3.UP, Vector2(uv0.x, uv1.y), Color.WHITE)
-            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
+            _v(st, v00, Vector3.UP, uv00, Color.WHITE)
+            _v(st, v11, Vector3.UP, uv11, Color.WHITE)
+            _v(st, v10, Vector3.UP, uv10, Color.WHITE)
+            _v(st, v00, Vector3.UP, uv00, Color.WHITE)
+            _v(st, v01, Vector3.UP, uv01, Color.WHITE)
+            _v(st, v11, Vector3.UP, uv11, Color.WHITE)
     _commit(mesh, st, material)
     return mesh
 
