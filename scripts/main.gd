@@ -221,24 +221,28 @@ func _debug_shots() -> void:
     await get_tree().create_timer(0.18).timeout
     print("DEBUG: счёт после отбития = %d" % game.score)
     await _save_shot("game_swing")
-    # Ближний метатель крупным планом: проверяем модель и анимацию замаха.
+    # Ближний метатель крупным планом: проверяем модель и заячьи ушки.
+    var right := cam.global_transform.basis.x
     var demo: Node3D = preload("res://scripts/thrower.gd").new()
     demo.force_bunny = true
     get_tree().current_scene.add_child(demo)
-    demo.global_position = cam.global_position + fwd * 6.0
+    demo.global_position = cam.global_position + fwd * 4.2 - right * 1.2
     demo.setup(game, player, 2.0, 0.7)
+    await get_tree().create_timer(0.45).timeout
+    await _save_shot("game_npc")
     # Ловим момент броска и снимаем яйцо в полёте.
-    var thrown_egg: Node = null
-    demo.thrown.connect(func(e: Node) -> void: thrown_egg = e)
     var wait_start := Time.get_ticks_msec()
-    while thrown_egg == null and Time.get_ticks_msec() - wait_start < 4000:
+    while demo.throws == 0 and Time.get_ticks_msec() - wait_start < 4000:
         await get_tree().process_frame
-    if thrown_egg != null:
+    if demo.throws > 0:
         await get_tree().create_timer(0.22).timeout
         await _save_shot("game_egg_flight")
-    await get_tree().create_timer(0.9).timeout
-    await _save_shot("game_npc")
     # Полный цикл: отбитое яйцо летит в метателя и обезвреживает его.
+    var target: Node3D = preload("res://scripts/thrower.gd").new()
+    get_tree().current_scene.add_child(target)
+    target.global_position = cam.global_position + fwd * 10.0
+    target.setup(game, player, 4.0, 1.0)
+    await get_tree().create_timer(0.3).timeout
     var reflect_egg: Node3D = preload("res://scripts/egg.gd").new()
     get_tree().current_scene.add_child(reflect_egg)
     reflect_egg.global_position = cam.global_position + fwd * 1.5 + Vector3.DOWN * 0.1
@@ -246,7 +250,8 @@ func _debug_shots() -> void:
     await get_tree().create_timer(0.05).timeout
     player._start_swing()
     await get_tree().create_timer(0.6).timeout
-    print("DEBUG: метатель поражён = %s, счёт = %d" % [str(demo.defeated_flag), game.score])
+    print("DEBUG: цель поражена = %s, счёт = %d" % [str(target.defeated_flag), game.score])
+    await _save_shot("game_defeat")
     await get_tree().create_timer(1.0).timeout
     await _save_shot("game_wave")
     await get_tree().create_timer(2.0).timeout

@@ -1,0 +1,24 @@
+{
+  "source": "Yandex Geocoder API (geocode-maps.yandex.ru/1.x), запрос \"посёлок Зелёная Роща\", lang=ru_RU, 2026-11-28",
+  "attribution": "Данные © Яндекс",
+  "name": "посёлок Зелёная Роща",
+  "kind": "locality",
+  "description": "Угличский муниципальный округ, Ярославская область, Россия",
+  "yandex_id": "53052826",
+  "uri": "ymapsbm1://geo?data=Cgg1MzA1MjgyNhKVAdCg0L7RgdGB0LjRjywg0K_RgNC-0YHQu9Cw0LLRgdC60LDRjyDQvtCx0LvQsNGB0YLRjCwg0KPQs9C70LjRh9GB0LrQuNC5INC80YPQvdC40YbQuNC_0LDQu9GM0L3Ri9C5INC-0LrRgNGD0LMsINC_0L7RgdGR0LvQvtC6INCX0LXQu9GR0L3QsNGPINCg0L7RidCwIgoNfFcZQhU0OWZC",
+  "point": {
+    "lon": 38.335434,
+    "lat": 57.55586
+  },
+  "bounded_by": {
+    "lower_corner": {
+      "lon": 38.328535,
+      "lat": 57.546781
+    },
+    "upper_corner": {
+      "lon": 38.342019,
+      "lat": 57.557589
+    }
+  },
+  "note": "Рамка мира в project.godot [world] = bounded_by: min_lon/min_lat = lower_corner, max_lon/max_lat = upper_corner. Южнее 57.546781 Яндекс относит кварталы к Угличу."
+}

@@ -23,6 +23,7 @@ const EGG_COLORS := [
 var game: Node = null
 var player: Node3D = null
 var defeated_flag := false
+var throws := 0
 var throw_interval := 3.0
 var aim_time := 0.8
 var force_bunny := false
@@ -298,6 +299,7 @@ func _throw() -> void:
     get_tree().current_scene.add_child(egg)
     egg.global_position = spawn
     egg.setup(v, EGG_COLORS[randi() % EGG_COLORS.size()], self, game)
+    throws += 1
     thrown.emit(egg)
     if _sfx:
         _sfx.play_at("throw", spawn, player.global_position, -10.0, randf_range(0.9, 1.1))

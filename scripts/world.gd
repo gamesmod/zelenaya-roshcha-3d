@@ -249,6 +249,12 @@ func _chunk_of(p: Vector2) -> Vector2i:
     var y := clampi(int(floor((p.y - origin.y) / CHUNK)), 0, ny - 1)
     return Vector2i(x, y)
 
+## Рамка мира — прямоугольник [world] project.godot (границы Яндекса, см.
+## docs/bbox.md). Объекты за рамкой не строим: подложка и чанки кончаются на
+## границе, и здания Углича/соседних деревень висели бы в пустоте.
+func _in_frame(p: Vector2) -> bool:
+    return absf(p.x) <= WorldConfig.extent_m.x * 0.5 and absf(p.y) <= WorldConfig.extent_m.y * 0.5
+
 func _chunks_for_rect(rect: Rect2) -> Array:
     var out: Array = []
     var x0 := clampi(int(floor((rect.position.x - origin.x) / CHUNK)), 0, nx - 1)
@@ -420,6 +426,8 @@ func _collect_buildings() -> void:
             continue
         var poly := _closed(pts)
         var c := _centroid(poly)
+        if not _in_frame(c):
+            continue
         var key := _chunk_of(c)
         var info := TagTable.address_info(tags)
         # Здания внутри контура place=village без addr:place получают адрес
@@ -708,7 +716,7 @@ func _collect_markers() -> void:
             continue
         var ll := reader.node_latlon(id)
         var p := WorldConfig.project(ll.x, ll.y)
-        if p.x < origin.x or p.y < origin.y or p.x > -origin.x or p.y > -origin.y:
+        if not _in_frame(p):
             continue
         _markers.append({
             "pos": p, "color": TagTable.marker_color(tags),
