@@ -122,6 +122,10 @@ static func building_type(tags: Dictionary) -> String:
 static func address_info(tags: Dictionary) -> Dictionary:
     var street := str(tags.get("addr:street", ""))
     var place := str(tags.get("addr:place", ""))
+    # В OSM место записано по-разному («Зелёная Роща», «посёлок Зелёная Роща»),
+    # приводим к официальному виду, чтобы адреса читались одинаково.
+    if place.begins_with("Зелёная Роща") or place.begins_with("посёлок"):
+        place = "посёлок Зелёная Роща"
     var number := str(tags.get("addr:housenumber", ""))
     var name := str(tags.get("name", ""))
     var levels := building_levels(tags)

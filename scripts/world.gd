@@ -39,6 +39,8 @@ var _font: Font = null
 var _font_bold: Font = null
 var _fallback_tex: Texture2D = null
 var _pano_tex: Texture2D = null
+var _village_poly := PackedVector2Array()
+var _passports := {}
 
 var _facade_shader: Shader = preload("res://shaders/facade.gdshader")
 var _roof_mat: StandardMaterial3D
@@ -168,6 +170,8 @@ func build() -> void:
     origin = Vector2(-nx * CHUNK, -ny * CHUNK) * 0.5
     _create_chunks()
     _set_progress("Здания…", 0, 1)
+    _village_poly = _load_village_polygon()
+    _load_passports()
     _collect_buildings()
     print("World: здания %d за %.2f s" % [int(stats.get("buildings", 0)), (Time.get_ticks_msec() - t0) / 1000.0])
     await get_tree().process_frame
@@ -387,21 +391,66 @@ func _collect_buildings() -> void:
         var c := _centroid(poly)
         var key := _chunk_of(c)
         var info := TagTable.address_info(tags)
+        # Здания внутри контура place=village без addr:place получают адрес
+        # посёлка: «посёлок Зелёная Роща, 18А» вместо «Нет адреса в OSM».
+        if _village_poly.size() >= 4 and Geometry2D.is_point_in_polygon(c, _village_poly):
+            if str(info["place"]) == "" and str(info["street"]) == "" and str(info["housenumber"]) != "":
+                info["place"] = "посёлок Зелёная Роща"
+                info["has_address"] = true
         if id == 738456821 and not info.has_address:
             # Панорама Яндекс.Карт: кирпичный дом 5 с зелёной мансардой;
             # в OSM адрес у здания не проставлен.
             info["place"] = "посёлок Зелёная Роща"
             info["housenumber"] = "5"
             info["has_address"] = true
+        var passport: Dictionary = _passports.get(_passport_key(str(info["housenumber"])), {})
         var b := {
             "id": id, "poly": poly, "holes": [],
-            "height": 10.5 if id == 738456821 else TagTable.building_height(tags),
+            "height": TagTable.building_height(tags),
             "color": TagTable.building_color(tags),
             "info": info, "centroid": c
         }
+        if not passport.is_empty():
+            # Домовой паспорт ГИС ЖКХ точнее OSM: этажность и высота по факту.
+            var floors := float(passport.get("floors", 0.0))
+            if floors >= 1.0:
+                b["height"] = clampf(floors * TagTable.FLOOR_HEIGHT, 2.5, 40.0)
+                info["levels"] = floors
+                info["height"] = b["height"]
+            info["passport"] = passport
         chunks[key]["buildings"].append(b)
         count += 1
     stats["buildings"] = count
+
+func _passport_key(number: String) -> String:
+    var s := number.to_upper()
+    s = s.replace("ЛИТ.", "").replace("ЛИТЕР", "").replace(" ", "")
+    return s
+
+func _load_passports() -> void:
+    _passports.clear()
+    var path := "res://data/houses_passport.json"
+    if not FileAccess.file_exists(path):
+        return
+    var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if typeof(data) != TYPE_ARRAY:
+        return
+    for row in data:
+        if typeof(row) != TYPE_DICTIONARY:
+            continue
+        var key := _passport_key(str(row.get("house", "")))
+        if key != "":
+            _passports[key] = row
+    stats["passports"] = _passports.size()
+
+func _load_village_polygon() -> PackedVector2Array:
+    for id in reader.ways:
+        var tags := reader.way_tags(id)
+        if str(tags.get("place", "")) == "village":
+            var pts := reader.way_local(id)
+            if pts.size() >= 4:
+                return _closed(pts)
+    return PackedVector2Array()
 
 func _collect_roads() -> void:
     var count := 0

@@ -146,9 +146,9 @@ func _build_ui() -> void:
     # Карточка адреса, нижний центр.
     _address_panel = PanelContainer.new()
     _address_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    _address_panel.offset_left = -270
-    _address_panel.offset_top = -170
-    _address_panel.offset_right = 270
+    _address_panel.offset_left = -330
+    _address_panel.offset_top = -250
+    _address_panel.offset_right = 330
     _address_panel.offset_bottom = -18
     _address_panel.add_theme_stylebox_override("panel", _panel_style(0.94))
     _address_panel.visible = false
@@ -288,6 +288,29 @@ func _on_address_selected(info: Dictionary) -> void:
         lines.append("Тип: " + _type_ru(bt))
     lines.append("Этажей: %d" % int(info.get("levels", 0)))
     lines.append("Высота: %.1f м" % float(info.get("height", 0.0)))
+    var pp: Dictionary = info.get("passport", {})
+    if not pp.is_empty():
+        var bits: Array[String] = []
+        var year := str(pp.get("year_built", ""))
+        if year != "":
+            bits.append(year + " г.")
+        var floors := int(pp.get("floors", 0.0))
+        if floors > 0:
+            bits.append("%d эт." % floors)
+        var rooms := int(pp.get("rooms", 0.0))
+        if rooms > 0:
+            bits.append("%d кв." % rooms)
+        var area := float(pp.get("area_total", 0.0))
+        if area > 0.0:
+            bits.append("%.0f м²" % area)
+        var walls := str(pp.get("walls", ""))
+        if walls != "":
+            bits.append(walls.to_lower())
+        if not bits.is_empty():
+            lines.append("Паспорт: " + ", ".join(bits))
+        var cad := str(pp.get("cadastre", ""))
+        if cad != "":
+            lines.append("Кадастр: " + cad)
     if not bool(info.get("has_address", false)):
         lines.append("В OSM нет addr:* — показано только название/тип")
     _address_details.text = "\n".join(lines)
