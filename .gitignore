@@ -8,3 +8,4 @@ releases/
 *.log
 *.tmp
 data/pano/tiles0/
+docs/status.md

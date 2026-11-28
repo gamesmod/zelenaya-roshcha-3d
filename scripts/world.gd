@@ -132,11 +132,12 @@ func _create_selection() -> void:
     _selection_label = Label3D.new()
     _selection_label.font = _font
     _selection_label.font_size = 30
+    _selection_label.pixel_size = 0.05
     _selection_label.outline_size = 9
     _selection_label.modulate = Color(1.0, 0.95, 0.72)
     _selection_label.outline_modulate = Color(0.04, 0.08, 0.06)
     _selection_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-    _selection_label.fixed_size = true
+    _selection_label.fixed_size = false
     _selection_label.no_depth_test = true
     _selection_label.visible = false
     add_child(_selection_label)
