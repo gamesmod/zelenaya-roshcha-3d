@@ -690,6 +690,12 @@ func _collect_markers() -> void:
 
 func _load_ground_texture(x: int, y: int) -> Texture2D:
     var path := "%s/chunk_%d_%d.png" % [GROUND_DIR, x, y]
+    # Импортированный PNG грузим как ресурс: Image.load даёт варнинг
+    # «this will not work on export» и ломается в собранной игре.
+    if ResourceLoader.exists(path):
+        var tex := load(path) as Texture2D
+        if tex != null:
+            return tex
     if FileAccess.file_exists(path):
         var img := Image.new()
         if img.load(path) == OK:

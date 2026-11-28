@@ -1,7 +1,7 @@
 # Зелёная Роща 3D
 
 Офлайн 3D-визуализация посёлка **Зелёная Роща** (Угличский муниципальный округ,
-Ярославская область) на Godot 4.3: OSM-геометрия, спутниковая подложка Яндекса,
+Ярославская область) на Godot 4.7: OSM-геометрия, спутниковая подложка Яндекса,
 слои, адреса по клику. Без плагинов, только GDScript; после первого запуска игра
 открывается без сети.
 
@@ -44,8 +44,7 @@
 
 ## Запуск
 
-Нужен **Godot 4.3** (Forward+). Проект объявляет `config/features=4.3`; на 4.3-stable
-собирается без ошибок.
+Нужен **Godot 4.7.2** (Forward+). Проект объявляет `config/features=4.7`.
 
 ```bash
 godot --path .                 # обычный запуск
@@ -54,6 +53,47 @@ godot --path . -- --offline    # без сети (кэш тайлов уже в 
 
 Управление: WASD — движение, Shift — быстрее, колесо — масштаб, ПКМ — поворот,
 ЛКМ — адрес здания, **L** — слои, **F11** — полный экран.
+
+### MCP Toolkit (для агента/автоматизации, необязательно)
+
+Папка `addons/godot_mcp_toolkit/` в репозиторий **не входит** (`.gitignore`): это
+сторонний аддон [NPGameDev/godot-mcp-toolkit](https://github.com/NPGameDev/godot-mcp-toolkit).
+`project.godot` уже содержит его автозагрузку `MCPRuntimeServer` и включает плагин,
+поэтому в свежем клоне без аддона Godot пишет ошибку загрузки автозагрузки — игра
+запускается, но агент не сможет управлять рантаймом. Установка:
+
+1. Скачать релиз **v1.1.2** (`godot-mcp-toolkit.zip`) со страницы
+   [Releases](https://github.com/NPGameDev/godot-mcp-toolkit/releases) и распаковать
+   так, чтобы получился `addons/godot_mcp_toolkit/plugin.cfg` (в архиве папка
+   `addons/` уже на верхнем уровне).
+2. Открыть проект в Godot 4.7.2: плагин включён в `project.godot`; если нет —
+   **Project → Project Settings → Plugins → Godot MCP Toolkit → Enable**.
+3. Поставить stdio-мост: `npm install -g @npgamedev/godot-mcp-server@1.1.2`.
+4. Подключить сервер в MCP-клиенте (Manus-коннектор или `.mcp.json`):
+
+   ```json
+   {
+     "mcpServers": {
+       "godot-mcp-toolkit": {
+         "command": "node",
+         "args": ["C:/Users/<user>/AppData/Roaming/npm/node_modules/@npgamedev/godot-mcp-server/dist/index.js"],
+         "env": {
+           "GODOT_MCP_PROJECT_PATH": "W:/DEV/git/GitHub/gamesmod/zelenaya-roshcha-3d",
+           "GODOT_PATH": "R:/app/godot472/Godot_v4.7.2-stable_win64_console.exe"
+         }
+       }
+     }
+   }
+   ```
+
+   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта), путь без
+   пробелов на Windows надёжнее.
+5. Запустить редактор с проектом: плагин слушает порты 6550–6560, игра — 6570–6585.
+   Проверка: `scene_get_tree` и `project_get_settings` в MCP-клиенте.
+
+Без аддона проект работает как обычное приложение: удалите строку `MCPRuntimeServer`
+из `[autoload]` и `res://addons/godot_mcp_toolkit/plugin.cfg` из `[editor_plugins]`
+в `project.godot`.
 
 ### Кэш тайлов и подложка
 
@@ -139,9 +179,9 @@ releases/                     Windows/Linux-бинарники (локально
 - Шаг 0 пройден: Overpass отвечает, object_bbox сверен, `verified=2026-11-28`;
   рамка +1200 м, extent 2987,21 × 2752,04 м, отклонение 0,01 × 0,04 м.
 - Этапы 1–7 реализованы: каркас, OSM-геометрия, подложка, слои, LOD, адреса, HUD.
-- Headless-сборка на Godot 4.3: 350 зданий, 315 дорог, 48 воды, 155 леса, 137 зон,
+- Headless-сборка релиза v0.0.1 на Godot 4.3: 350 зданий, 315 дорог, 48 воды, 155 леса, 137 зон,
   29 маркеров, 132 чанка — без ошибок; ~2 с.
-- Экспорт Windows/Linux собран на 4.3-stable; проверка «машина без Godot и без сети» —
+- Экспорт Windows/Linux из релиза v0.0.1 собран на 4.3-stable; проверка «машина без Godot и без сети» —
   запуск бинарника с `--offline`.
 - Демо-видео 63 с записано под Xvfb (`ffmpeg -f x11grab`), сценарий — в фоновом
   скрипте; титры и финал — `docs/verify/demo.mp4`.

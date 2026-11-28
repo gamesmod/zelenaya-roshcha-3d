@@ -371,12 +371,15 @@ static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Arr
             var v10 := Vector3(x1, 0.0, -y0)
             var v11 := Vector3(x1, 0.0, -y1)
             var v01 := Vector3(x0, 0.0, -y1)
+            # z = -y зеркалит сетку: Godot считает лицевыми грани по часовой
+            # стрелке, поэтому обходим вершины в обратном порядке (как в
+            # _flat_surface), иначе подложка отсекается при взгляде сверху.
             _v(st, v00, Vector3.UP, uv0, Color.WHITE)
+            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
             _v(st, v10, Vector3.UP, Vector2(uv1.x, uv0.y), Color.WHITE)
-            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
             _v(st, v00, Vector3.UP, uv0, Color.WHITE)
-            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
             _v(st, v01, Vector3.UP, Vector2(uv0.x, uv1.y), Color.WHITE)
+            _v(st, v11, Vector3.UP, uv1, Color.WHITE)
     _commit(mesh, st, material)
     return mesh
 
