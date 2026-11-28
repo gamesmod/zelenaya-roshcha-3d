@@ -1,0 +1,134 @@
+{
+ "source": "Панорамный тур 2026-11-28 (© Яндекс), фасады docs/pano_tour/facades",
+ "updated": "2026-11-28",
+ "observations": [
+  {
+   "way": "738456821",
+   "addr": "5",
+   "point": 43,
+   "view": "043_000.jpg",
+   "confidence": "high",
+   "levels": 3,
+   "underground": 0,
+   "height": 9.0,
+   "tags": {
+    "building:colour": "#D9C9A5",
+    "building:material": "brick",
+    "roof:colour": "#3F7F5F",
+    "roof:material": "metal"
+   },
+   "note": "3-эт. кирпичный дом, зелёная металлическая крыша; панорамная текстура house5_facade.png"
+  },
+  {
+   "way": "738456823",
+   "addr": "9",
+   "point": 40,
+   "view": "040_270.jpg",
+   "confidence": "high",
+   "levels": 4,
+   "underground": 1,
+   "height": 12.0,
+   "tags": {
+    "building:colour": "#B9B9B1",
+    "building:material": "brick"
+   },
+   "note": "4 жилых этажа + подвал, серый силикатный кирпич, оранжевые ромбы; паспорт 4 этажа совпадает"
+  },
+  {
+   "way": "738456830",
+   "addr": "17",
+   "point": 15,
+   "view": "015_180.jpg",
+   "confidence": "high",
+   "levels": 4,
+   "underground": 0,
+   "height": 12.0,
+   "tags": {
+    "building:colour": "#C97F7F",
+    "building:material": "brick",
+    "roof:colour": "#3F7F5F",
+    "roof:material": "metal"
+   },
+   "note": "4 жилых этажа, розово-кирпичный, зелёная крыша, арочный вход и пандус; паспорт 4 этажа"
+  },
+  {
+   "way": "738456827",
+   "addr": "18",
+   "point": 16,
+   "view": "016_000.jpg",
+   "confidence": "high",
+   "levels": 4,
+   "underground": 1,
+   "height": 13.0,
+   "tags": {
+    "building:colour": "#C97F7F",
+    "building:material": "brick",
+    "roof:colour": "#3F7F5F",
+    "roof:material": "metal"
+   },
+   "note": "панорама: 4 жилых этажа + цоколь, розовый кирпич, зелёная крыша; паспорт 3 этажа — занижен"
+  },
+  {
+   "way": "738456828",
+   "addr": "18А",
+   "point": 19,
+   "view": "019_270.jpg",
+   "confidence": "medium",
+   "levels": 3,
+   "underground": 1,
+   "height": 9.0,
+   "tags": {
+    "building:colour": "#C97F7F",
+    "building:material": "brick"
+   },
+   "note": "3 этажа + подвал, розово-кирпичный с серой плиткой; фасад частично виден"
+  },
+  {
+   "way": "738456829",
+   "addr": "19",
+   "point": 28,
+   "view": "028_210.jpg",
+   "confidence": "high",
+   "levels": 4,
+   "underground": 1,
+   "height": 12.0,
+   "tags": {
+    "building:colour": "#C97F7F",
+    "building:material": "brick",
+    "roof:colour": "#3F7F5F",
+    "roof:material": "metal"
+   },
+   "note": "4 жилых этажа + подвал, розово-кирпичный, зелёная крыша; паспорт 4 этажа + подвал"
+  },
+  {
+   "way": "1380232724",
+   "addr": "27",
+   "point": 22,
+   "view": "022_120.jpg",
+   "confidence": "high",
+   "levels": 2,
+   "underground": 0,
+   "height": 6.0,
+   "tags": {
+    "building:colour": "#D9C9A5",
+    "building:material": "brick"
+   },
+   "note": "2-эт. бежевый кирпичный дом с оранжевыми наличниками; паспорт 2 этажа"
+  },
+  {
+   "way": "1380232727",
+   "addr": "32",
+   "point": 22,
+   "view": "022_150.jpg",
+   "confidence": "medium",
+   "levels": 3,
+   "underground": 0,
+   "height": 9.0,
+   "tags": {
+    "building:colour": "#B9B9B1",
+    "building:material": "brick"
+   },
+   "note": "фасад показывает 3 ряда окон; в OSM стоит 2 этажа — нужна проверка по месту"
+  }
+ ]
+}

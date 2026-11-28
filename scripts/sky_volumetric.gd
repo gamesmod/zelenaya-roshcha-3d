@@ -12,8 +12,10 @@ const TEX_WORL := "res://textures/sky/worlnoise.webp"
 const TEX_WEATHER := "res://textures/sky/weather.webp"
 const TEX_SPACE := "res://textures/sky/space.webp"
 
-## Радианс-карта 64 достаточно для рассеянного света, 128 — уже заметная цена.
-const RADIANCE := Sky.RADIANCE_SIZE_64
+## Радианс-карта 128 даёт более гладкий свет неба и почти не стоит FPS.
+const RADIANCE := Sky.RADIANCE_SIZE_128
+## Переопределяется из main.gd до создания неба (--sky-radiance=128).
+static var default_radiance := RADIANCE
 ## Скорость жизни облаков: смещение шума в секунду.
 const DEFAULT_TIME_SPEED := 0.008
 
@@ -36,7 +38,7 @@ func _init() -> void:
     sky.sky_material = material
     # Небо пересчитывается частями: полный купол каждый кадр на GTX 1060 слишком дорог.
     sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
-    sky.radiance_size = RADIANCE
+    sky.radiance_size = default_radiance
 
 
 static func is_supported() -> bool:

@@ -99,7 +99,33 @@ Endpoint метаданных: `https://api-maps.yandex.ru/services/panoramas/1.
   панорамы; для геометрии не используется.
 
 Панорамы сняты 15.05.2025 (весна). Главные расхождения с 3D — дом 18
-(на панораме 5 этажей, розовый кирпич; в OSM/паспорте 3 этажа, модель 9 м и
-серая), заборы (рабица/профлист 1,5–2 м вместо дерева 1,16 м), деревья
-(берёзы/ивы 8–15 м вместо шаров 4–6 м), дороги (заплаты и трещины вместо
-ровного асфальта). Подробности — `docs/pano_tour/compare.md`.
+(на панораме 4 жилых этажа + цоколь, розовый кирпич; в OSM/паспорте 3 этажа,
+модель 9 м и серая), заборы (рабица/профлист 1,5–2 м вместо дерева 1,16 м),
+деревья (берёзы/ивы 8–15 м вместо шаров 4–6 м), дороги (заплаты и трещины
+вместо ровного асфальта). Подробности — `docs/pano_tour/compare.md`.
+
+## Обновление OSM по панорамам
+
+`scripts/osm_update_heights.py` объединяет наблюдения по фасадам, паспорта
+ГИС ЖКХ и текущую выгрузку OSM и готовит правки этажности, высоты, цвета и
+материала зданий:
+
+- наблюдения лежат в `data/pano/building_observations.json` (way, точка тура,
+  ракурс, этажи, высота, теги, уверенность, примечание);
+- скрипт добавляет `building:levels`, `building:levels:underground`, `height`,
+  `building:colour`, `building:material`, `roof:colour`, `roof:material`;
+- паспортный запас добавляет этажность только там, где в OSM её нет, и не
+  перетирает панорамные наблюдения;
+- результат: `data/area_updated.osm`, `data/area_updates.osmChange` (для JOSM),
+  `docs/pano_tour/osm_update_report.md`, `docs/pano_tour/osm_updates.csv`;
+- `--in-place` заменяет `data/area.osm` с резервной копией
+  `data/area.osm.bak`; без флага исходник не меняется.
+
+Примеры:
+
+```
+python scripts/osm_update_heights.py --init-observations
+python scripts/osm_update_heights.py --dry-run
+python scripts/osm_update_heights.py
+python scripts/osm_update_heights.py --in-place
+```

@@ -13,7 +13,7 @@ var _autostart := false
 var _shots := false
 var _sky_shot := false
 var _bench := false
-var _bench_steps := Vector2(96, 64)
+var _bench_steps := Vector2(128, 72)
 var _bench_coverage := -1.0
 var _bench_lod := -1.0
 
@@ -31,6 +31,9 @@ func _ready() -> void:
             _bench_coverage = float(a.get_slice("=", 1))
         elif a.begins_with("--sky-lod="):
             _bench_lod = float(a.get_slice("=", 1))
+        elif a.begins_with("--sky-radiance="):
+            RoshchaSky.default_radiance = Sky.RADIANCE_SIZE_128 \
+                if int(a.get_slice("=", 1)) >= 128 else Sky.RADIANCE_SIZE_64
     _autostart = "--autostart" in args or "--shots" in args
     _shots = "--shots" in args
     _sky_shot = "--sky-shot" in args
@@ -156,6 +159,9 @@ func _sky_day_params() -> Dictionary:
         p["vol_cloud_coverage"] = _bench_coverage
     if _bench_lod >= 0.0:
         p["vol_clouds_screen_lod"] = _bench_lod
+    # Фотомод: для статичных скриншотов FPS не важен, берём качество демо.
+    if _shots and not _bench:
+        p["vol_cloud_steps_range"] = Vector2(192, 108)
     return p
 
 

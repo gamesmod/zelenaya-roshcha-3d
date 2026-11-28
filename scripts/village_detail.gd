@@ -5,6 +5,11 @@ extends Node3D
 
 var world: Node3D = null
 var _rng := RandomNumberGenerator.new()
+## Детализация считается в «координатах посёлка»: (0,0) — центр OSM-контура
+## place=village, а не центр рамки мира. Рамка теперь задана границами Яндекса,
+## и посёлок стоит в её северной части (при старом центре все детали уезжали
+## в пустое поле). _origin — центр контура в локальных координатах мира.
+var _origin := Vector2.ZERO
 var _roads: Array[PackedVector2Array] = []
 var _main_street := PackedVector2Array()
 var _buildings: Array[Dictionary] = []
@@ -84,14 +89,15 @@ func _make_materials() -> void:
 
 func _gather() -> void:
     _village = world._village_poly
+    _origin = _poly_center(_village)
     for key in world.chunks:
         var chunk: Dictionary = world.chunks[key]
         for b in chunk.buildings:
             var rect := _poly_rect(b.poly)
-            var center: Vector2 = b.centroid
+            var center: Vector2 = b.centroid - _origin
             if center.distance_to(Vector2.ZERO) > 360.0:
                 continue
-            _buildings.append({"rect": rect, "center": center, "height": b.height, "id": b.id})
+            _buildings.append({"rect": Rect2(rect.position - _origin, rect.size), "center": center, "height": b.height, "id": b.id})
     for id in world.reader.ways:
         var tags: Dictionary = world.reader.way_tags(id)
         if tags.has("building") or tags.has("building:part"):
@@ -101,8 +107,9 @@ func _gather() -> void:
                 for bp in bpoly:
                     bcenter += bp
                 bcenter /= float(bpoly.size())
+                bcenter -= _origin
                 if bcenter.distance_to(Vector2.ZERO) < 420.0:
-                    _raw_buildings.append({"poly": bpoly, "tags": tags, "center": bcenter})
+                    _raw_buildings.append({"poly": _shift_poly(bpoly), "tags": tags, "center": bcenter})
     for id in world.reader.relations:
         var rtags: Dictionary = world.reader.relation_tags(id)
         if not rtags.has("building"):
@@ -116,13 +123,14 @@ func _gather() -> void:
             for op in opoly:
                 ocenter += op
             ocenter /= float(opoly.size())
+            ocenter -= _origin
             if ocenter.distance_to(Vector2.ZERO) < 420.0:
-                _raw_buildings.append({"poly": opoly, "tags": rtags, "center": ocenter})
+                _raw_buildings.append({"poly": _shift_poly(opoly), "tags": rtags, "center": ocenter})
     for id in world.reader.ways:
         var tags: Dictionary = world.reader.way_tags(id)
         if not tags.has("highway"):
             continue
-        var pts: PackedVector2Array = world.reader.way_local(id)
+        var pts: PackedVector2Array = _shift_poly(world.reader.way_local(id))
         if pts.size() < 2:
             continue
         var near := false
@@ -137,6 +145,22 @@ func _gather() -> void:
             _main_street = pts
     print("Detail: полных зданий %d, дорог %d" % [_raw_buildings.size(), _roads.size()])
 
+## Центр полигона (среднее по вершинам) — начало координат детализации.
+func _poly_center(poly: PackedVector2Array) -> Vector2:
+    if poly.is_empty():
+        return Vector2.ZERO
+    var c := Vector2.ZERO
+    for p in poly:
+        c += p
+    return c / float(poly.size())
+
+## Перевод мировых локальных координат в «координаты посёлка».
+func _shift_poly(poly: PackedVector2Array) -> PackedVector2Array:
+    var out := PackedVector2Array()
+    for p in poly:
+        out.append(p - _origin)
+    return out
+
 func _poly_rect(poly: PackedVector2Array) -> Rect2:
     var mn := poly[0]
     var mx := poly[0]
@@ -146,7 +170,8 @@ func _poly_rect(poly: PackedVector2Array) -> Rect2:
     return Rect2(mn, mx - mn)
 
 func _v3(p: Vector2, y: float = 0.0) -> Vector3:
-    return Vector3(p.x, y, -p.y)
+    var q := p + _origin
+    return Vector3(q.x, y, -q.y)
 
 func _dist_seg(p: Vector2, a: Vector2, b: Vector2) -> float:
     var ab := b - a
@@ -181,16 +206,21 @@ func _inside_other_building(p: Vector2, margin: float, self_center: Vector2) -> 
     return false
 
 func _inside_water(p: Vector2) -> bool:
+    var q := p + _origin
     for key in world.chunks:
         var chunk: Dictionary = world.chunks[key]
         for w in chunk.water:
             var outer: PackedVector2Array = w.get("outer", PackedVector2Array())
-            if outer.size() >= 3 and Geometry2D.is_point_in_polygon(p, outer):
+            if outer.size() >= 3 and Geometry2D.is_point_in_polygon(q, outer):
                 return true
     return false
 
 func _in_bounds(p: Vector2) -> bool:
-    return absf(p.x) < 318.0 and absf(p.y) < 218.0
+    if absf(p.x) >= 318.0 or absf(p.y) >= 218.0:
+        return false
+    # Детали не выходят за рамку мира (границы Яндекса).
+    var q := p + _origin
+    return absf(q.x) <= WorldConfig.extent_m.x * 0.5 - 2.0 and absf(q.y) <= WorldConfig.extent_m.y * 0.5 - 2.0
 
 func _can_place_tree(p: Vector2) -> bool:
     if not _in_bounds(p):

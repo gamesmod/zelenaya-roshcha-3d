@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osmChange version="0.6" generator="zelenaya-roshcha-osm-update/1.0">
+  <modify>
+    <way id="738456821" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
+      <nd ref="6914827961" />
+      <nd ref="6914827960" />
+      <nd ref="6914827959" />
+      <nd ref="6914827958" />
+      <nd ref="6914827961" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="3" />
+      <tag k="height" v="9" />
+      <tag k="building:colour" v="#D9C9A5" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738456823" version="2" timestamp="2020-05-30T10:18:52Z" changeset="85977478" uid="11267839" user="KimiRimi">
+      <nd ref="6914827970" />
+      <nd ref="6914827967" />
+      <nd ref="6914827968" />
+      <nd ref="6914827969" />
+      <nd ref="6914827970" />
+      <tag k="addr:housenumber" v="9" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#B9B9B1" />
+      <tag k="building:material" v="brick" />
+    </way>
+    <way id="738456830" version="2" timestamp="2020-05-30T10:18:50Z" changeset="85977478" uid="11267839" user="KimiRimi">
+      <nd ref="6914827998" />
+      <nd ref="6914827995" />
+      <nd ref="6914827996" />
+      <nd ref="6914827997" />
+      <nd ref="6914827998" />
+      <tag k="addr:housenumber" v="17" />
+      <tag k="building" v="apartments" />
+      <tag k="source" v="Maxar" />
+      <tag k="building:levels" v="4" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#C97F7F" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738456827" version="2" timestamp="2020-05-30T10:18:50Z" changeset="85977478" uid="11267839" user="KimiRimi">
+      <nd ref="6914827986" />
+      <nd ref="6914827983" />
+      <nd ref="6914827984" />
+      <nd ref="6914827985" />
+      <nd ref="6914827986" />
+      <tag k="addr:housenumber" v="18" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="13" />
+      <tag k="building:colour" v="#C97F7F" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738456828" version="3" timestamp="2020-05-31T11:56:25Z" changeset="86005660" uid="481934" user="iWowik">
+      <nd ref="6914827990" />
+      <nd ref="6914827987" />
+      <nd ref="6914827988" />
+      <nd ref="6914827989" />
+      <nd ref="6914827990" />
+      <tag k="addr:housenumber" v="18А" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="3" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="9" />
+      <tag k="building:colour" v="#C97F7F" />
+      <tag k="building:material" v="brick" />
+    </way>
+    <way id="738456829" version="2" timestamp="2020-05-30T10:18:51Z" changeset="85977478" uid="11267839" user="KimiRimi">
+      <nd ref="6914827994" />
+      <nd ref="6914827991" />
+      <nd ref="6914827992" />
+      <nd ref="6914827993" />
+      <nd ref="6914827994" />
+      <tag k="addr:housenumber" v="19" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#C97F7F" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="1380232724" version="1" timestamp="2025-04-23T09:24:16Z" changeset="165322777" uid="3417100" user="desk77">
+      <nd ref="12778172329" />
+      <nd ref="12778172326" />
+      <nd ref="12778172327" />
+      <nd ref="12778172328" />
+      <nd ref="12778172329" />
+      <tag k="addr:housenumber" v="27" />
+      <tag k="addr:place" v="Зелёная Роща" />
+      <tag k="building" v="yes" />
+      <tag k="source:addr" v="ЕГРН" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="6" />
+      <tag k="building:colour" v="#D9C9A5" />
+      <tag k="building:material" v="brick" />
+    </way>
+    <way id="1380232727" version="1" timestamp="2025-04-23T09:24:16Z" changeset="165322777" uid="3417100" user="desk77">
+      <nd ref="12778172341" />
+      <nd ref="12778172338" />
+      <nd ref="12778172339" />
+      <nd ref="12778172340" />
+      <nd ref="12778172341" />
+      <tag k="addr:housenumber" v="32" />
+      <tag k="addr:place" v="Зелёная Роща" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="3" />
+      <tag k="source:addr" v="ЕГРН" />
+      <tag k="start_date" v="2013" />
+      <tag k="height" v="9" />
+      <tag k="building:colour" v="#B9B9B1" />
+      <tag k="building:material" v="brick" />
+    </way>
+  </modify>
+</osmChange>
