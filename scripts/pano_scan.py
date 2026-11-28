@@ -113,6 +113,9 @@ def query(p):
                 "lat": float(c[1]),
                 "imageId": data["Images"]["imageId"],
                 "timestamp": data.get("timestamp", 0),
+                "origin": data.get("EquirectangularProjection", {}).get("Origin", [0, 0]),
+                "view": data.get("View", {}),
+                "zooms": data["Images"].get("Zooms", []),
             }
     except Exception:  # noqa: BLE001 — сеть нестабильна, точку просто пропускаем
         return None
@@ -134,6 +137,9 @@ def query_oid(oid):
                     "lat": float(c[1]),
                     "imageId": data["Images"]["imageId"],
                     "timestamp": data.get("timestamp", 0),
+                    "origin": data.get("EquirectangularProjection", {}).get("Origin", [0, 0]),
+                    "view": data.get("View", {}),
+                    "zooms": data["Images"].get("Zooms", []),
                 }
         except Exception:  # noqa: BLE001 — повторяем запрос
             time.sleep(0.8 * (attempt + 1))
