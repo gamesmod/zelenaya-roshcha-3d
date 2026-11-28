@@ -15,7 +15,7 @@
 карточки трёх зданий (дом 5, дома 9 и 18А), переключение слоёв, движение по карте.
 
 Бинарники Windows/Linux и архив исходников — в
-[релизе v1.0.0](https://github.com/gamesmod/zelenaya-roshcha-3d/releases/tag/v1.0.0).
+[релизе v0.0.1](https://github.com/gamesmod/zelenaya-roshcha-3d/releases/tag/v0.0.1).
 
 ## Что внутри
 
