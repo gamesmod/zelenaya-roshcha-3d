@@ -51,7 +51,11 @@ func _ready() -> void:
     player.name = "Player"
     add_child(player)
     # Старт — на главной улице перед домом 5, лицом к дому.
-    player.set_spawn(Vector3(30, 0.05, -63), 90.0)
+    # Точка задана в координатах посёлка (центр OSM-контура), а не рамки:
+    # рамка теперь — границы Яндекса, её центр южнее посёлка.
+    var spawn := WorldConfig.village_point(Vector2(30, 63))
+    spawn.y = 0.05
+    player.set_spawn(spawn, 90.0)
     player.sfx = sfx
 
     game = preload("res://scripts/game.gd").new()

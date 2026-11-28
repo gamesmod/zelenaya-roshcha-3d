@@ -92,6 +92,18 @@ func project(lat: float, lon: float) -> Vector2:
     # локальные метры совпали с extent_m, шириной дорог и высотами зданий.
     return (latlon_to_mercator(lat, lon) - origin_mercator) * project_scale
 
+## Центр OSM-контура place=village (way 15215439) — начало «координат посёлка».
+## В этих координатах заданы точки спавна героя и метателей яиц; раньше центр
+## контура совпадал с центром рамки, теперь рамка — границы Яндекса и сдвинута.
+const VILLAGE_ORIGIN_LAT := 57.5558662
+const VILLAGE_ORIGIN_LON := 38.3362852
+
+## Точка в «координатах посёлка» (x — восток, y — север, метры) -> локальные
+## координаты сцены (x — восток, y — высота 0, z — юг).
+func village_point(p: Vector2) -> Vector3:
+    var o := project(VILLAGE_ORIGIN_LAT, VILLAGE_ORIGIN_LON)
+    return Vector3(p.x + o.x, 0.0, -p.y - o.y)
+
 static func deg_to_rad(v: float) -> float: return v * PI / 180.0
 static func rad_to_deg(v: float) -> float: return v * 180.0 / PI
 

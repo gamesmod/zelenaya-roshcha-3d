@@ -68,14 +68,14 @@ func _on_built(_stats: Dictionary) -> void:
     add_child(detail)
     detail.build(world)
     var shots := [
-        # Вся рамка Яндекса с юго-востока сверху.
-        {"name": "yandex_frame_aerial", "pos": Vector3(620, 760, 980), "look": Vector3(0, 0, -60)},
-        # Спавн игры (57.5567, 38.3361 -> x 49, z -503), взгляд на юг по улице.
-        {"name": "yandex_frame_spawn", "pos": Vector3(49, 1.7, -503), "look": Vector3(20, 1.6, -380)},
-        # Главная улица посёлка с востока на запад.
-        {"name": "yandex_frame_street", "pos": Vector3(300, 1.8, -470), "look": Vector3(-300, 2.0, -470)},
+        # Вся рамка Яндекса с юго-востока сверху; посёлок — в северной части.
+        {"name": "yandex_frame_aerial", "pos": Vector3(520, 640, 520), "look": Vector3(40, 0, -380)},
+        # Спавн игры: главная улица у дома 5, взгляд на юг по улице.
+        {"name": "yandex_frame_spawn", "pos": Vector3(90, 1.7, -473), "look": Vector3(40, 1.6, -380)},
+        # Главная улица посёлка (way 108120483) с востока на запад.
+        {"name": "yandex_frame_street", "pos": Vector3(350, 1.8, -470), "look": Vector3(-140, 2.0, -490)},
         # Южная граница рамки: за ней мир заканчивается.
-        {"name": "yandex_frame_south_edge", "pos": Vector3(0, 120, 900), "look": Vector3(0, 0, -100)},
+        {"name": "yandex_frame_south_edge", "pos": Vector3(0, 200, 700), "look": Vector3(0, 0, -200)},
     ]
     for s in shots:
         await _take(s.name, s.pos, s.look)

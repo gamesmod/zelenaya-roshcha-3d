@@ -31,11 +31,15 @@ var _swing_cooldown := 0.0
 var _i_frames := 0.0
 var _shake := 0.0
 var _swing_checked := false
-var _spawn_pos := Vector3(0, 0.05, -60)
+var _spawn_pos := Vector3.ZERO
 var _spawn_yaw := 0.0
 
 func _ready() -> void:
     add_to_group("player")
+    if _spawn_pos == Vector3.ZERO:
+        # Запасная точка — та же улица, что в main.gd, в координатах посёлка.
+        _spawn_pos = WorldConfig.village_point(Vector2(30, 63))
+        _spawn_pos.y = 0.05
     collision_layer = 4
     collision_mask = 1 | 2 | 8
     var shape := CapsuleShape3D.new()

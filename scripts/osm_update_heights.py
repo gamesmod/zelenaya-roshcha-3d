@@ -43,11 +43,11 @@ OSM = ROOT / "data" / "area.osm"
 PASSPORTS = ROOT / "data" / "houses_passport.json"
 OBSERVATIONS = ROOT / "data" / "pano" / "building_observations.json"
 TOUR_INDEX = ROOT / "docs" / "pano_tour" / "index.json"
+TOUR_OBJECTS = ROOT / "docs" / "pano_tour" / "objects.json"
 OUT_OSM = ROOT / "data" / "area_updated.osm"
 OUT_CHANGE = ROOT / "data" / "area_updates.osmChange"
 REPORT = ROOT / "docs" / "pano_tour" / "osm_update_report.md"
 CSV_OUT = ROOT / "docs" / "pano_tour" / "osm_updates.csv"
-BACKUP = ROOT / "data" / "area.osm.bak"
 
 LAT0, LON0 = 57.556, 38.3355
 CONF_RANK = {"low": 0, "medium": 1, "high": 2}
@@ -170,6 +170,13 @@ def load_tour():
     if not TOUR_INDEX.exists():
         return {}
     data = json.loads(TOUR_INDEX.read_text(encoding="utf-8"))
+    return {p["num"]: p for p in data.get("points", [])}
+
+
+def load_tour_objects():
+    if not TOUR_OBJECTS.exists():
+        return {}
+    data = json.loads(TOUR_OBJECTS.read_text(encoding="utf-8"))
     return {p["num"]: p for p in data.get("points", [])}
 
 
@@ -296,7 +303,7 @@ def validate_observation(obs):
     return errors
 
 
-def collect_changes(root, ways, nodes, passports, tour, observations,
+def collect_changes(root, ways, nodes, passports, tour, objects, observations,
                     min_conf, use_passports):
     """Собирает изменения из наблюдений и паспортов.
 
@@ -323,6 +330,19 @@ def collect_changes(root, ways, nodes, passports, tour, observations,
         if "building" not in tags:
             warnings.append(f"way {way_id}: не здание")
             continue
+        view = obs.get("view", "")
+        m = re.match(r"(\d+)_(\d+)", Path(view).stem)
+        if m and objects:
+            pnum, hdg = int(m.group(1)), int(m.group(2))
+            rec = objects.get(pnum)
+            sec = str(int(round(hdg / 30.0) * 30) % 360)
+            if rec:
+                ids = [it.get("id") for it in rec.get("sectors", {}).get(sec, [])
+                       if it.get("kind") == "building"]
+                if way_id not in ids:
+                    warnings.append(
+                        f"way {way_id}: в objects.json точка {pnum:02d}, "
+                        f"сектор {sec}° здание не найдено")
         rank = CONF_RANK.get(str(obs.get("confidence", "low")).lower(), 0)
         if rank < min_rank:
             warnings.append(f"way {way_id}: уверенность {obs.get('confidence')} "
@@ -577,11 +597,12 @@ def main():
     tree, root, nodes, ways = load_osm(args.osm)
     passports = load_passports()
     tour = load_tour()
+    objects = load_tour_objects()
     data = json.loads(args.observations.read_text(encoding="utf-8"))
     observations = data.get("observations", data if isinstance(data, list) else [])
 
     changes, warnings = collect_changes(
-        root, ways, nodes, passports, tour, observations,
+        root, ways, nodes, passports, tour, objects, observations,
         args.min_confidence, not args.no_passports)
 
     errors = validate_tree(root)
@@ -621,11 +642,12 @@ def main():
         if not changes:
             print("нет изменений — area.osm не тронут")
             return 0
-        if not BACKUP.exists():
-            shutil.copy2(args.osm, BACKUP)
-            print("резервная копия:", BACKUP)
+        backup = args.osm.with_name(args.osm.name + ".bak")
+        if not backup.exists():
+            shutil.copy2(args.osm, backup)
+            print("резервная копия:", backup)
         else:
-            print("резервная копия уже есть:", BACKUP)
+            print("резервная копия уже есть:", backup)
         shutil.copy2(OUT_OSM, args.osm)
         print("обновлён:", args.osm)
     return 0

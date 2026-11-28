@@ -110,7 +110,8 @@ func _pick_spawns(count: int) -> Array:
     var origin := player.global_position
     var candidates: Array = []
     for sp in SPAWNS:
-        var pos := Vector3(sp.x, 0.0, -sp.y)
+        # SPAWNS заданы в координатах посёлка (центр OSM-контура), не рамки.
+        var pos := WorldConfig.village_point(sp)
         var d := pos.distance_to(origin)
         if d >= 10.0 and d <= 60.0:
             candidates.append(pos)
@@ -136,7 +137,7 @@ func _pick_spawns(count: int) -> Array:
     if result.size() < count:
         var rest: Array = []
         for sp in SPAWNS:
-            var pos2 := Vector3(sp.x, 0.0, -sp.y)
+            var pos2 := WorldConfig.village_point(sp)
             if pos2.distance_to(origin) > 6.0:
                 rest.append(pos2)
         rest.shuffle()
