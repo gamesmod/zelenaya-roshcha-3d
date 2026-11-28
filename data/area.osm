@@ -6520,6 +6520,7 @@
     <tag k="roof:shape" v="hipped"/>
   </way>
   <way id="46685458" version="7" timestamp="2025-07-13T10:51:12Z" changeset="168867508" uid="371263" user="augxcgrwxo">
+    <!-- Проверка по панорамам Яндекса 15.05.2025: 4 жилых этажа + 1-й этаж с магазином = 5 надземных; в OSM было 4 -->
     <nd ref="596623099"/>
     <nd ref="596623114"/>
     <nd ref="596623107"/>
@@ -6532,7 +6533,7 @@
     <tag k="addr:housenumber" v="14"/>
     <tag k="addr:street" v="Северная улица"/>
     <tag k="building" v="apartments"/>
-    <tag k="building:levels" v="4"/>
+    <tag k="building:levels" v="5"/>
     <tag k="roof:levels" v="0"/>
     <tag k="roof:shape" v="hipped"/>
   </way>
