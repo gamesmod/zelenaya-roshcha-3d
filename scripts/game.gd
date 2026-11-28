@@ -109,26 +109,30 @@ func _spawn_wave() -> void:
 
 func _pick_spawns(count: int) -> Array:
     var origin := player.global_position
-    var candidates: Array = []
+    var visible_front: Array = []
+    var visible_back: Array = []
+    var hidden: Array = []
+    var forward := -player.global_transform.basis.z
     for sp in SPAWNS:
         # SPAWNS заданы в координатах посёлка (центр OSM-контура), не рамки.
         var pos := WorldConfig.village_point(sp)
         var d := pos.distance_to(origin)
-        if d >= 10.0 and d <= 60.0:
-            candidates.append(pos)
-    var forward := -player.global_transform.basis.z
-    var front: Array = []
-    var back: Array = []
-    for pos in candidates:
+        if d < 10.0 or d > 60.0:
+            continue
         var dir: Vector3 = pos - origin
         dir.y = 0.0
-        if dir.length() > 0.1 and dir.normalized().dot(forward) > 0.15:
-            front.append(pos)
+        var is_front: bool = dir.length() > 0.1 and dir.normalized().dot(forward) > 0.15
+        if not _has_los(pos):
+            hidden.append(pos)
+        elif is_front:
+            visible_front.append(pos)
         else:
-            back.append(pos)
-    front.shuffle()
-    back.shuffle()
-    candidates = front + back
+            visible_back.append(pos)
+    # Активные метатели важнее скрытых: сначала точки с прямой видимостью.
+    visible_front.shuffle()
+    visible_back.shuffle()
+    hidden.shuffle()
+    var candidates := visible_front + visible_back + hidden
     var result: Array = []
     for pos in candidates:
         if result.size() >= count:
@@ -147,6 +151,14 @@ func _pick_spawns(count: int) -> Array:
                 break
             result.append(pos3)
     return result
+
+func _has_los(pos: Vector3) -> bool:
+    ## Прямая видимость от точки спавна до игрока (без учёта воды и мелочи).
+    var space := player.get_world_3d().direct_space_state
+    var q := PhysicsRayQueryParameters3D.create(
+        pos + Vector3(0, 1.5, 0), player.global_position + Vector3(0, 1.2, 0), 1 | 2)
+    q.collide_with_areas = false
+    return space.intersect_ray(q).is_empty()
 
 func _on_thrower_defeated(thrower: Node3D) -> void:
     if state != "playing":

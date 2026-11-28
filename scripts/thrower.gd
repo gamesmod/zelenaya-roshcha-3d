@@ -156,6 +156,52 @@ func _build_model() -> void:
     _model.add_child(_left_arm)
     _add_capsule(_left_arm, Vector3(0, -0.27, 0), 0.062, 0.5, coat_mat)
     _add_sphere(_left_arm, Vector3(0, -0.54, 0), 0.06, skin)
+    _build_basket(_left_arm, Vector3(0, -0.62, 0.02))
+
+func _build_basket(parent: Node3D, pos: Vector3) -> void:
+    ## Плетёная корзинка с пасхальными яйцами в левой руке — примета праздника.
+    var basket := Node3D.new()
+    basket.name = "Basket"
+    basket.position = pos
+    parent.add_child(basket)
+    var wicker := StandardMaterial3D.new()
+    wicker.albedo_color = Color("#9a6b3f")
+    wicker.roughness = 1.0
+    var body := MeshInstance3D.new()
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = 0.115
+    mesh.bottom_radius = 0.085
+    mesh.height = 0.16
+    mesh.radial_segments = 12
+    body.mesh = mesh
+    body.material_override = wicker
+    basket.add_child(body)
+    var handle := MeshInstance3D.new()
+    var torus := TorusMesh.new()
+    torus.inner_radius = 0.09
+    torus.outer_radius = 0.115
+    torus.rings = 14
+    torus.ring_segments = 5
+    handle.mesh = torus
+    handle.material_override = wicker
+    handle.rotation_degrees.x = 90.0
+    handle.position = Vector3(0, 0.06, 0)
+    basket.add_child(handle)
+    for i in range(3):
+        var em := StandardMaterial3D.new()
+        em.albedo_color = EGG_COLORS[(i * 2 + 1) % EGG_COLORS.size()]
+        em.roughness = 0.35
+        var egg := MeshInstance3D.new()
+        var sp := SphereMesh.new()
+        sp.radius = 0.045
+        sp.height = 0.065
+        sp.radial_segments = 10
+        sp.rings = 6
+        egg.mesh = sp
+        egg.material_override = em
+        egg.position = Vector3(cos(i * 2.1) * 0.05, 0.075, sin(i * 2.1) * 0.05)
+        egg.rotation_degrees.z = -12.0 + i * 12.0
+        basket.add_child(egg)
 
 func _build_alert() -> void:
     _alert = Label3D.new()
@@ -287,7 +333,6 @@ func _throw() -> void:
     if _hand == null:
         return
     var spawn := _hand.global_position
-    print("THROW: яйцо от %s на %.1f м" % [str(global_position), global_position.distance_to(player.global_position)])
     var target := player.global_position + Vector3(0, 1.15, 0)
     target += Vector3(randf_range(-0.55, 0.55), randf_range(-0.25, 0.35), randf_range(-0.55, 0.55))
     var d := target - spawn

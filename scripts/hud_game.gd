@@ -464,6 +464,9 @@ func _on_reflect(_egg: Node, perfect: bool) -> void:
 func show_message(text: String, color: Color) -> void:
     if _message == null:
         return
+    # На финальных экранах текст уже есть в заголовке — не дублируем.
+    if game != null and game.state in ["gameover", "victory"]:
+        return
     _message.text = text
     _message.add_theme_color_override("font_color", color)
     _message.modulate.a = 1.0
@@ -474,6 +477,9 @@ func show_message(text: String, color: Color) -> void:
     _message_tween.tween_property(_message, "modulate:a", 0.0, 0.8)
 
 func _on_game_finished(victory: bool, score: int) -> void:
+    if _message_tween:
+        _message_tween.kill()
+    _message.modulate.a = 0.0
     _end_victory = victory
     _end_title.text = "ПОБЕДА!" if victory else "ВАС ЗАКИДАЛИ"
     _end_title.add_theme_color_override("font_color", Color("#ffd54a") if victory else Color("#ff7b6a"))

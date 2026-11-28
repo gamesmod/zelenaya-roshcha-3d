@@ -247,7 +247,6 @@ func take_egg_hit(egg: Node) -> void:
     _i_frames = 0.75
     health = maxf(0.0, health - egg.damage)
     _shake = 1.0
-    print("PLAYER HIT: урон %.0f, здоровье %.0f" % [egg.damage, health])
     if sfx:
         sfx.play("damage", -2.0, randf_range(0.9, 1.1))
     health_changed.emit(health, max_health)

@@ -286,6 +286,18 @@ func _debug_shots() -> void:
     await _save_shot("game_wave")
     await get_tree().create_timer(2.0).timeout
     await _save_shot("game_wave2")
+    # Проверка экранов интерфейса.
+    game.toggle_pause()
+    await get_tree().create_timer(0.25).timeout
+    await _save_shot("game_pause")
+    game.toggle_pause()
+    await get_tree().create_timer(0.2).timeout
+    game.player_died()
+    await get_tree().create_timer(0.4).timeout
+    await _save_shot("game_over")
+    hud._on_menu_pressed()
+    await get_tree().create_timer(0.4).timeout
+    await _save_shot("game_menu")
     get_tree().quit(0)
 
 func _save_shot(shot_name: String) -> void:
