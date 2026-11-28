@@ -165,7 +165,7 @@ static func build_building_mesh(buildings: Array, wall_material: Material, roof_
         _wall_surface(walls, outer, y0, y1, color, false)
         for h in holes:
             _wall_surface(walls, _ccw(h), y0, y1, color.darkened(0.18), true)
-        _flat_surface(roofs, outer, holes, y1, color.darkened(0.28))
+        _flat_surface(roofs, outer, holes, y1, b.get("roof_color", color.darkened(0.28)))
     _commit(mesh, walls, wall_material)
     _commit(mesh, roofs, roof_material)
     return mesh
@@ -345,7 +345,7 @@ static func build_water_mesh(polygons: Array, water_material: Material, bank_mat
     _commit(mesh, banks, bank_material)
     return mesh
 
-static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Array, material: Material, cells: int = 16) -> ArrayMesh:
+static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Array, material: Material, cells: int = 16, uv_tiles: float = 1.0) -> ArrayMesh:
     var mesh := ArrayMesh.new()
     var st := SurfaceTool.new()
     st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -365,8 +365,8 @@ static func build_ground_mesh(rect: Rect2, _texture: Texture2D, water_polys: Arr
             var px1 := 1.0 + float(ix + 1) * 256.0 / float(cells)
             var v_south := (1.0 + float(cells - iy - 1) * 256.0 / float(cells)) / 258.0
             var v_north := (1.0 + float(cells - iy) * 256.0 / float(cells)) / 258.0
-            var uv0 := Vector2(px0 / 258.0, v_south)
-            var uv1 := Vector2(px1 / 258.0, v_north)
+            var uv0 := Vector2(px0 / 258.0, v_south) * uv_tiles
+            var uv1 := Vector2(px1 / 258.0, v_north) * uv_tiles
             var v00 := Vector3(x0, 0.0, -y0)
             var v10 := Vector3(x1, 0.0, -y0)
             var v11 := Vector3(x1, 0.0, -y1)

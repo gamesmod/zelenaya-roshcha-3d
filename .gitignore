@@ -4,9 +4,14 @@ node_modules/
 .manus-logs/
 tile_cache/
 ground_cache/
+tmp/
 releases/
 *.log
 *.tmp
+godot_log.txt
+*_log.txt
+site/**/*.import
+tools/village_dump.txt
 data/pano/tiles0/
 docs/status.md
 __pycache__/

@@ -1,35 +1,54 @@
 extends Node3D
-## Точка входа: окружение, солнце, World, CameraRig, HUD. Сцена
-## scenes/main.tscn содержит только этот узел; остальное создаётся здесь.
+## Точка входа игры «Зелёная Роща: Пасхальный отпор»: окружение, посёлок,
+## герой с ракеткой, менеджер игры и HUD.
 
 var world: Node3D
-var camera_rig: Node3D
+var detail: Node3D
+var player: Node3D
+var game: Node
 var hud: CanvasLayer
+var sfx: Node
+var _autostart := false
+var _shots := false
 
 func _ready() -> void:
+    DisplayServer.window_set_title("Зелёная Роща: Пасхальный отпор")
     var args := OS.get_cmdline_user_args()
-    if "--offline" in args:
-        TileService.set_offline(true)
+    _autostart = "--autostart" in args or "--shots" in args
+    _shots = "--shots" in args
     _setup_environment()
-    camera_rig = preload("res://scripts/camera_rig.gd").new()
-    camera_rig.name = "CameraRig"
-    add_child(camera_rig)
-    # Точка посёлка с Яндекс.Карт (sll=38.335434,57.555860); фокус — центр застройки,
-    # а не геометрический центр рамки +1200 м.
-    var focus := WorldConfig.project(57.555860, 38.335434)
-    camera_rig.target = Vector3(focus.x, 0.0, -focus.y)
-    camera_rig.position = camera_rig.target
-    world = preload("res://scripts/world.gd").new()
-    world.name = "World"
-    add_child(world)
-    world.camera_rig = camera_rig
-    hud = preload("res://scripts/hud.gd").new()
+    sfx = preload("res://scripts/sfx.gd").new()
+    sfx.name = "Sfx"
+    add_child(sfx)
+
+    hud = preload("res://scripts/hud_game.gd").new()
     hud.name = "HUD"
     add_child(hud)
-    hud.setup(world, camera_rig)
+    hud.set_loading_text("Загрузка посёлка…")
+
+    player = preload("res://scripts/player.gd").new()
+    player.name = "Player"
+    add_child(player)
+    # Старт — на главной улице перед домом 5, лицом к дому.
+    player.set_spawn(Vector3(32, 0.05, -60), 90.0)
+    player.sfx = sfx
+
+    game = preload("res://scripts/game.gd").new()
+    game.name = "Game"
+    add_child(game)
+    game.player = player
+    game.sfx = sfx
+    player.game = game
+
+    world = preload("res://scripts/world.gd").new()
+    world.name = "World"
+    world.use_ground_cache = false
+    add_child(world)
+    game.world = world
     world.build_finished.connect(_on_build_finished)
     world.build_failed.connect(_on_build_failed)
-    print("Main: старт | args=%s | renderer=%s" % [str(args), RenderingServer.get_video_adapter_name()])
+    hud.setup(game, player, world)
+    print("Main: старт | renderer=%s" % RenderingServer.get_video_adapter_name())
     world.build()
 
 func _setup_environment() -> void:
@@ -37,44 +56,94 @@ func _setup_environment() -> void:
     env.background_mode = Environment.BG_SKY
     var sky := Sky.new()
     var sky_mat := ProceduralSkyMaterial.new()
-    sky_mat.sky_top_color = Color("#6f9fc4")
-    sky_mat.sky_horizon_color = Color("#d7dfd9")
-    sky_mat.ground_bottom_color = Color("#4f5c47")
-    sky_mat.ground_horizon_color = Color("#aab6a3")
-    sky_mat.sun_angle_max = 30.0
-    sky_mat.sun_curve = 0.15
+    sky_mat.sky_top_color = Color("#5f92bf")
+    sky_mat.sky_horizon_color = Color("#dbe4d8")
+    sky_mat.ground_bottom_color = Color("#4b5a44")
+    sky_mat.ground_horizon_color = Color("#a9b7a2")
+    sky_mat.sun_angle_max = 24.0
+    sky_mat.sun_curve = 0.12
     sky.sky_material = sky_mat
     env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-    env.ambient_light_energy = 1.0
+    env.ambient_light_energy = 0.55
+    env.ambient_light_sky_contribution = 0.62
+    env.ambient_light_color = Color("#e8e2cf")
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+    env.tonemap_exposure = 0.92
     env.glow_enabled = true
+    env.glow_intensity = 0.5
     env.fog_enabled = true
     env.fog_light_color = Color(0.72, 0.78, 0.75)
-    env.fog_density = 0.00035
+    env.fog_density = 0.00045
     env.fog_sky_affect = 0.0
+    env.ssao_enabled = true
+    env.ssao_radius = 1.4
+    env.ssao_intensity = 1.3
     env.adjustment_enabled = true
-    env.adjustment_contrast = 1.05
-    env.adjustment_saturation = 1.05
+    env.adjustment_contrast = 1.08
+    env.adjustment_saturation = 1.12
     var we := WorldEnvironment.new()
     we.name = "WorldEnvironment"
     we.environment = env
     add_child(we)
+
     var sun := DirectionalLight3D.new()
     sun.name = "Sun"
-    sun.rotation_degrees = Vector3(-48, -35, 0)
-    sun.light_color = Color(1.0, 0.96, 0.86)
-    sun.light_energy = 1.25
+    sun.rotation_degrees = Vector3(-46, -38, 0)
+    sun.light_color = Color(1.0, 0.95, 0.84)
+    sun.light_energy = 0.95
     sun.shadow_enabled = true
     sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-    sun.directional_shadow_max_distance = 900.0
-    sun.directional_shadow_fade_start = 0.8
-    sun.shadow_bias = 0.05
+    sun.directional_shadow_max_distance = 380.0
+    sun.directional_shadow_fade_start = 0.75
+    sun.shadow_bias = 0.04
     sun.shadow_normal_bias = 1.0
     add_child(sun)
 
+    # Тёплый заполняющий свет: убирает синие тени от неба.
+    var fill := DirectionalLight3D.new()
+    fill.name = "Fill"
+    fill.rotation_degrees = Vector3(-18, 145, 0)
+    fill.light_color = Color("#ffe6c4")
+    fill.light_energy = 0.3
+    fill.shadow_enabled = false
+    add_child(fill)
+
 func _on_build_finished(stats: Dictionary) -> void:
     print("Main: мир собран | " + str(stats))
+    hud.set_loading_text("Озеленение и заборы…")
+    world.layers["labels"].visible = false
+    world.layers["markers"].visible = false
+    world.set_process_unhandled_input(false)
+    detail = preload("res://scripts/village_detail.gd").new()
+    detail.name = "VillageDetail"
+    add_child(detail)
+    detail.build(world)
+    hud.on_world_ready()
+    if _autostart:
+        hud.start_game_debug()
+        if _shots:
+            _debug_shots()
+
+func _debug_shots() -> void:
+    await get_tree().create_timer(1.6).timeout
+    _save_shot("game_start")
+    await get_tree().create_timer(1.2).timeout
+    player._start_swing()
+    await get_tree().create_timer(0.12).timeout
+    _save_shot("game_swing")
+    await get_tree().create_timer(1.0).timeout
+    _save_shot("game_wave")
+    await get_tree().create_timer(2.0).timeout
+    _save_shot("game_wave2")
+    get_tree().quit(0)
+
+func _save_shot(name: String) -> void:
+    var img := get_viewport().get_texture().get_image()
+    var path := "res://docs/verify/%s.png" % name
+    img.save_png(path)
+    print("SHOT: " + path)
 
 func _on_build_failed(reason: String) -> void:
     push_error("Main: сборка не удалась: " + reason)
+    hud.set_loading_text("Ошибка загрузки посёлка: " + reason)

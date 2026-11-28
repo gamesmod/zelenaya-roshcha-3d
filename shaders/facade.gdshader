@@ -37,16 +37,23 @@ void fragment() {
         col = texture(panorama_texture, vec2(puv.x, 1.0 - puv.y)).rgb;
     } else if (windows_enabled) {
         vec2 cell = fract(UV);
-        float wx = step(0.28, cell.x) * step(cell.x, 0.72);
-        float wy = step(0.35, cell.y) * step(cell.y, 0.78);
+        float wx = step(0.30, cell.x) * step(cell.x, 0.70);
+        float wy = step(0.38, cell.y) * step(cell.y, 0.76);
         float win = wx * wy * (1.0 - plinth);
-        float fx = step(0.24, cell.x) * step(cell.x, 0.76);
-        float fy = step(0.31, cell.y) * step(cell.y, 0.82);
+        float fx = step(0.27, cell.x) * step(cell.x, 0.73);
+        float fy = step(0.35, cell.y) * step(cell.y, 0.79);
         float frame = fx * fy * (1.0 - plinth);
-        col = mix(col, frame_color, frame * 0.55);
+        float sill = step(0.335, cell.y) * step(cell.y, 0.365)
+                   * step(0.27, cell.x) * step(cell.x, 0.73) * (1.0 - plinth);
+        col = mix(col, frame_color, frame * 0.72);
+        col = mix(col, frame_color * 0.9, sill);
         float tint = hash21(floor(UV * 7.0) + floor(v_world.xz * 3.0));
-        vec3 glass = mix(window_color, window_light, tint * 0.55);
+        float grad = clamp((cell.y - 0.38) / 0.38, 0.0, 1.0);
+        vec3 glass = mix(window_color, window_light, grad * 0.7 + tint * 0.2);
         col = mix(col, glass, win);
+        // Тонкая горизонтальная линия между этажами.
+        float floorline = max(step(0.975, cell.y), step(cell.y, 0.02));
+        col *= 1.0 - floorline * 0.07 * (1.0 - plinth);
     }
 
     ALBEDO = col;

@@ -294,9 +294,12 @@ func _on_address_selected(info: Dictionary) -> void:
         var year := str(pp.get("year_built", ""))
         if year != "":
             bits.append(year + " г.")
-        var floors := int(pp.get("floors", 0.0))
+        var floors := int(pp.get("floors_above", pp.get("floors", 0.0)))
         if floors > 0:
             bits.append("%d эт." % floors)
+        var under := int(pp.get("floors_underground", 0.0))
+        if under > 0:
+            bits.append("+%d подз." % under)
         var rooms := int(pp.get("rooms", 0.0))
         if rooms > 0:
             bits.append("%d кв." % rooms)

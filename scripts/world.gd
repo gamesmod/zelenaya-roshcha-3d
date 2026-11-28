@@ -30,6 +30,7 @@ var stats: Dictionary = {}
 var _building := false
 var _lod_timer := 0.0
 var _missing_ground := 0
+var use_ground_cache := true
 var _markers: Array = []
 var _marker_multi: MultiMeshInstance3D = null
 var _group_multi: MultiMeshInstance3D = null
@@ -49,8 +50,8 @@ var _road_mat: StandardMaterial3D
 var _mark_mat: StandardMaterial3D
 var _water_mat: StandardMaterial3D
 var _bank_mat: StandardMaterial3D
-var _green_mat: StandardMaterial3D
-var _forest_mat: StandardMaterial3D
+var _green_mat: Material
+var _forest_mat: Material
 var _marker_mat: StandardMaterial3D
 var _cross_mat: StandardMaterial3D
 
@@ -74,6 +75,10 @@ func _create_materials() -> void:
     _road_mat = StandardMaterial3D.new()
     _road_mat.vertex_color_use_as_albedo = true
     _road_mat.roughness = 0.95
+    _road_mat.albedo_texture = _asphalt_texture()
+    _road_mat.uv1_triplanar = true
+    _road_mat.uv1_scale = Vector3(0.32, 0.32, 0.32)
+    _road_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
     _mark_mat = StandardMaterial3D.new()
     _mark_mat.vertex_color_use_as_albedo = true
@@ -90,15 +95,8 @@ func _create_materials() -> void:
     _bank_mat.vertex_color_use_as_albedo = true
     _bank_mat.roughness = 1.0
 
-    _green_mat = StandardMaterial3D.new()
-    _green_mat.vertex_color_use_as_albedo = true
-    _green_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    _green_mat.roughness = 1.0
-
-    _forest_mat = StandardMaterial3D.new()
-    _forest_mat.vertex_color_use_as_albedo = true
-    _forest_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    _forest_mat.roughness = 1.0
+    _green_mat = _overlay_material()
+    _forest_mat = _overlay_material()
 
     _marker_mat = StandardMaterial3D.new()
     _marker_mat.vertex_color_use_as_albedo = true
@@ -109,6 +107,39 @@ func _create_materials() -> void:
     _cross_mat.vertex_color_use_as_albedo = true
     _cross_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     _cross_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+
+func _overlay_material() -> ShaderMaterial:
+    # Полупрозрачные подложки кварталов и леса: вершинный ALPHA надёжно
+    # смешивается с землёй (StandardMaterial3D игнорировал альфу вершин).
+    var sh := Shader.new()
+    sh.code = """shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled, diffuse_burley;
+void fragment() {
+    ALBEDO = COLOR.rgb;
+    ALPHA = COLOR.a;
+    ROUGHNESS = 1.0;
+}
+"""
+    var m := ShaderMaterial.new()
+    m.shader = sh
+    return m
+
+func _asphalt_texture() -> Texture2D:
+    var size := 128
+    var img := Image.create(size, size, false, Image.FORMAT_RGB8)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 998877
+    for y in range(size):
+        for x in range(size):
+            var v := 0.80 + (rng.randf() - 0.5) * 0.22
+            if rng.randf() < 0.05:
+                v -= 0.16
+            elif rng.randf() < 0.02:
+                v += 0.10
+            v = clampf(v, 0.35, 1.0)
+            img.set_pixel(x, y, Color(v, v, v))
+    img.generate_mipmaps()
+    return ImageTexture.create_from_image(img)
 
 func _create_layers() -> void:
     for layer_name in ["Ground", "Roads", "Buildings", "Water", "Forest", "Green", "Markers", "Labels"]:
@@ -410,9 +441,19 @@ func _collect_buildings() -> void:
             "color": TagTable.building_color(tags),
             "info": info, "centroid": c
         }
+        # Палитра посёлка: у большинства домов нет building:colour в OSM,
+        # поэтому цвет стен и крыши выбирается детерминированно по id.
+        if not tags.has("building:colour") and not tags.has("building:color"):
+            b["color"] = _palette_color(id)
+        b["roof_color"] = _roof_color(id)
         if not passport.is_empty():
             # Домовой паспорт ГИС ЖКХ точнее OSM: этажность и высота по факту.
             var floors := float(passport.get("floors", 0.0))
+            # У домов 12, 15 и 19 ГИС ЖКХ включает цокольный этаж в общее
+            # число этажей; высота считается по надземным (floors_above).
+            var above := float(passport.get("floors_above", 0.0))
+            if above >= 1.0:
+                floors = above
             if floors >= 1.0:
                 b["height"] = clampf(floors * TagTable.FLOOR_HEIGHT, 2.5, 40.0)
                 info["levels"] = floors
@@ -638,11 +679,11 @@ func _add_area_polygon(layer: String, outer: PackedVector2Array, holes: Array, t
         color = TagTable.forest_color(tags)
     else:
         color = TagTable.green_color(tags)
-        alpha = 0.18
+        alpha = 0.10
         y = 0.015
         var lu := str(tags.get("landuse", ""))
         if lu == "residential":
-            alpha = 0.12
+            alpha = 0.07
         elif lu in ["industrial", "commercial"]:
             alpha = 0.25
     for key in _chunks_for_rect(_points_rect(points)):
@@ -703,10 +744,50 @@ func _load_ground_texture(x: int, y: int) -> Texture2D:
             return ImageTexture.create_from_image(img)
     _missing_ground += 1
     if _fallback_tex == null:
-        var img2 := Image.create(4, 4, false, Image.FORMAT_RGB8)
-        img2.fill(Color(0.42, 0.47, 0.34))
-        _fallback_tex = ImageTexture.create_from_image(img2)
+        _fallback_tex = _grass_texture()
     return _fallback_tex
+
+func _grass_texture() -> Texture2D:
+    # Бесшовная процедурная трава: несколько синусоид с целыми частотами
+    # плюс мелкий шум. Текстура растягивается на чанк с повтором ~40 раз.
+    var size := 256
+    var img := Image.create(size, size, false, Image.FORMAT_RGB8)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 424242
+    var dark := Color("#425d2c")
+    var light := Color("#7f9d50")
+    for y in range(size):
+        for x in range(size):
+            var fx := float(x) / float(size)
+            var fy := float(y) / float(size)
+            var n := 0.5
+            n += 0.20 * sin(TAU * 3.0 * fx) * sin(TAU * 2.0 * fy)
+            n += 0.12 * sin(TAU * 7.0 * fx + 1.3) * cos(TAU * 5.0 * fy + 0.7)
+            n += 0.07 * sin(TAU * 13.0 * fx + 2.1) * sin(TAU * 11.0 * fy + 0.4)
+            n += (rng.randf() - 0.5) * 0.16
+            var c := dark.lerp(light, clampf(n, 0.0, 1.0))
+            if rng.randf() < 0.045:
+                c = c.darkened(0.26)
+            elif rng.randf() < 0.02:
+                c = c.lightened(0.14)
+            img.set_pixel(x, y, c)
+    img.generate_mipmaps()
+    return ImageTexture.create_from_image(img)
+
+func _palette_color(id: int) -> Color:
+    var palette := [
+        Color("#d9c08c"), Color("#e2cf9e"), Color("#bccb9d"),
+        Color("#b3c4c9"), Color("#d9b69e"), Color("#e6ddc8"),
+        Color("#cdb2c6"), Color("#c7bea9"),
+    ]
+    return palette[absi(id) % palette.size()]
+
+func _roof_color(id: int) -> Color:
+    var palette := [
+        Color("#8a4a3a"), Color("#6b5240"), Color("#4a6b4f"),
+        Color("#5a5a5a"), Color("#3f4d63"), Color("#7a4a44"),
+    ]
+    return palette[(absi(id) / 7) % palette.size()]
 
 func _build_chunks() -> void:
     var total := nx * ny
@@ -735,7 +816,9 @@ func _build_ground_chunk(chunk: Dictionary) -> void:
     mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     mat.roughness = 1.0
     mat.metallic = 0.0
-    var mesh := FeatureBuilder.build_ground_mesh(chunk.rect, tex, chunk.water, mat, GRID_CELLS)
+    var has_cache := use_ground_cache and FileAccess.file_exists("%s/chunk_%d_%d.png" % [GROUND_DIR, chunk.x, chunk.y])
+    var tiles := 1.0 if has_cache else 56.0
+    var mesh := FeatureBuilder.build_ground_mesh(chunk.rect, tex, chunk.water, mat, GRID_CELLS, tiles)
     if mesh.get_surface_count() == 0:
         return
     var mi := MeshInstance3D.new()
@@ -863,7 +946,7 @@ func _build_water_chunk(chunk: Dictionary) -> void:
     mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     layers.water.add_child(mi)
 
-func _build_area_chunk(chunk: Dictionary, layer: String, mat: StandardMaterial3D) -> void:
+func _build_area_chunk(chunk: Dictionary, layer: String, mat: Material) -> void:
     if chunk[layer].is_empty():
         return
     var mesh := FeatureBuilder.build_polygon_mesh(chunk[layer], mat)
