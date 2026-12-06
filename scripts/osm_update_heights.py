@@ -304,7 +304,7 @@ def validate_observation(obs):
 
 
 def collect_changes(root, ways, nodes, passports, tour, objects, observations,
-                    min_conf, use_passports):
+                    min_conf, use_passports, set_addresses=False):
     """Собирает изменения из наблюдений и паспортов.
 
     Возвращает (changes, warnings). change — словарь с way, источником и
@@ -366,6 +366,13 @@ def collect_changes(root, ways, nodes, passports, tour, objects, observations,
         if obs.get("height") is not None:
             want["height"] = fmt_num(obs["height"])
         want.update(obs.get("tags") or {})
+        # Адрес ставим только по явному флагу set_addr: номера 5, 13 и 16
+        # прочитаны на панораме, остальные адреса требуют проверки.
+        if set_addresses and obs.get("set_addr") and obs.get("addr"):
+            if not tags.get("addr:housenumber"):
+                want["addr:housenumber"] = str(obs["addr"])
+            if not tags.get("addr:place") and not tags.get("addr:street"):
+                want["addr:place"] = "посёлок Зелёная Роща"
 
         diffs = []
         for key, new in want.items():
@@ -380,6 +387,7 @@ def collect_changes(root, ways, nodes, passports, tour, objects, observations,
                                 f"{tags.get('addr:housenumber', obs.get('addr', '—'))}): "
                                 f"OSM levels={old}, панорама {new}")
             set_tag(way, key, new)
+            tags[key] = new
         psp = passports.get(norm_house(tags.get("addr:housenumber",
                                                 obs.get("addr", ""))))
         if psp and psp.get("floors_above") and obs.get("levels") is not None:
@@ -572,6 +580,8 @@ def main():
                     default="medium", help="минимальная уверенность наблюдений")
     ap.add_argument("--no-passports", action="store_true",
                     help="не добавлять данные из паспортов ГИС ЖКХ")
+    ap.add_argument("--set-addresses", action="store_true",
+                    help="ставить addr:housenumber из наблюдений с set_addr")
     ap.add_argument("--dry-run", action="store_true",
                     help="только показать изменения, ничего не писать")
     ap.add_argument("--in-place", action="store_true",
@@ -603,7 +613,7 @@ def main():
 
     changes, warnings = collect_changes(
         root, ways, nodes, passports, tour, objects, observations,
-        args.min_confidence, not args.no_passports)
+        args.min_confidence, not args.no_passports, args.set_addresses)
 
     errors = validate_tree(root)
     warnings.extend(errors)

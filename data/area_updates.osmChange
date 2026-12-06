@@ -14,6 +14,8 @@
       <tag k="building:material" v="brick" />
       <tag k="roof:colour" v="#3F7F5F" />
       <tag k="roof:material" v="metal" />
+      <tag k="addr:housenumber" v="5" />
+      <tag k="addr:place" v="посёлок Зелёная Роща" />
     </way>
     <way id="738456823" version="2" timestamp="2020-05-30T10:18:52Z" changeset="85977478" uid="11267839" user="KimiRimi">
       <nd ref="6914827970" />
@@ -121,6 +123,190 @@
       <tag k="height" v="9" />
       <tag k="building:colour" v="#B9B9B1" />
       <tag k="building:material" v="brick" />
+    </way>
+    <way id="738456825" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
+      <nd ref="6914827978" />
+      <nd ref="6914827975" />
+      <nd ref="6914827976" />
+      <nd ref="6914827977" />
+      <nd ref="6914827978" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#B9B9B1" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+      <tag k="addr:housenumber" v="13" />
+      <tag k="addr:place" v="посёлок Зелёная Роща" />
+    </way>
+    <way id="738456826" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
+      <nd ref="6914827982" />
+      <nd ref="6914827979" />
+      <nd ref="6914827980" />
+      <nd ref="6914827981" />
+      <nd ref="6914827982" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#B9B9B1" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#5A4A42" />
+      <tag k="roof:material" v="metal" />
+      <tag k="addr:housenumber" v="16" />
+      <tag k="addr:place" v="посёлок Зелёная Роща" />
+    </way>
+    <way id="738456820" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
+      <nd ref="6914827957" />
+      <nd ref="6914827954" />
+      <nd ref="6914827955" />
+      <nd ref="6914827956" />
+      <nd ref="6914827957" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="4" />
+      <tag k="building:levels:underground" v="1" />
+      <tag k="height" v="12" />
+      <tag k="building:colour" v="#B9B9B1" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#4A4A4A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738456824" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
+      <nd ref="6914827974" />
+      <nd ref="6914827971" />
+      <nd ref="6914827972" />
+      <nd ref="6914827973" />
+      <nd ref="6914827974" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="6" />
+      <tag k="building:colour" v="#D9C9A5" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#6B7F6B" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="108120488" version="25" timestamp="2023-10-24T04:00:39Z" changeset="143045547" uid="461130" user="Fizzie-DWG">
+      <nd ref="1240962065" />
+      <nd ref="1240962129" />
+      <nd ref="1240962194" />
+      <nd ref="1240962121" />
+      <nd ref="1240962065" />
+      <tag k="addr:housenumber" v="5А" />
+      <tag k="addr:place" v="посёлок Зелёная Роща" />
+      <tag k="building" v="yes" />
+      <tag k="is_in:country" v="Russia" />
+      <tag k="is_in:country_code" v="RU" />
+      <tag k="name" v="Продукты" />
+      <tag k="opening_hours" v="Mo-Su 09:00-21:00" />
+      <tag k="shop" v="convenience" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="6" />
+      <tag k="building:colour" v="#D9C9A5" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#5A5A5A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738456822" version="2" timestamp="2025-04-23T09:16:44Z" changeset="165322388" uid="3417100" user="desk77">
+      <nd ref="6914827966" />
+      <nd ref="6914827965" />
+      <nd ref="6914827964" />
+      <nd ref="6914827963" />
+      <nd ref="6914827966" />
+      <tag k="addr:housenumber" v="8А" />
+      <tag k="addr:place" v="Зелёная Роща" />
+      <tag k="building" v="yes" />
+      <tag k="source:addr" v="ЕГРН" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="7" />
+      <tag k="building:colour" v="#D0D0C8" />
+      <tag k="building:material" v="plaster" />
+      <tag k="roof:colour" v="#6A6A6A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="1380232720" version="1" timestamp="2025-04-23T09:24:16Z" changeset="165322777" uid="3417100" user="desk77">
+      <nd ref="12778172313" />
+      <nd ref="12778172312" />
+      <nd ref="12778172311" />
+      <nd ref="12778172310" />
+      <nd ref="12778172313" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="6.5" />
+      <tag k="building:colour" v="#E8E0D0" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#8A8A8A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="1380232721" version="1" timestamp="2025-04-23T09:24:16Z" changeset="165322777" uid="3417100" user="desk77">
+      <nd ref="12778172317" />
+      <nd ref="12778172314" />
+      <nd ref="12778172315" />
+      <nd ref="12778172316" />
+      <nd ref="12778172317" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="2" />
+      <tag k="height" v="6.5" />
+      <tag k="building:colour" v="#E8E0D0" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#8A8A8A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="1380232723" version="1" timestamp="2025-04-23T09:24:16Z" changeset="165322777" uid="3417100" user="desk77">
+      <nd ref="12778172325" />
+      <nd ref="12778172324" />
+      <nd ref="12778172323" />
+      <nd ref="12778172322" />
+      <nd ref="12778172325" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="1" />
+      <tag k="height" v="4" />
+      <tag k="building:colour" v="#D9C9A5" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#6B4A3A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738463416" version="1" timestamp="2019-10-25T08:07:06Z" changeset="76192020" uid="186042" user="Paravoz">
+      <nd ref="6914893437" />
+      <nd ref="6914893436" />
+      <nd ref="6914893435" />
+      <nd ref="6914893434" />
+      <nd ref="6914893437" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="1" />
+      <tag k="height" v="3.5" />
+      <tag k="building:colour" v="#E8E0D0" />
+      <tag k="building:material" v="brick" />
+      <tag k="roof:colour" v="#8B4A3A" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738463417" version="1" timestamp="2019-10-25T08:07:06Z" changeset="76192020" uid="186042" user="Paravoz">
+      <nd ref="6914893441" />
+      <nd ref="6914893440" />
+      <nd ref="6914893439" />
+      <nd ref="6914893438" />
+      <nd ref="6914893441" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="1" />
+      <tag k="height" v="4" />
+      <tag k="building:colour" v="#D0D0C8" />
+      <tag k="building:material" v="wood" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
+    </way>
+    <way id="738463418" version="1" timestamp="2019-10-25T08:07:06Z" changeset="76192020" uid="186042" user="Paravoz">
+      <nd ref="6914893445" />
+      <nd ref="6914893444" />
+      <nd ref="6914893443" />
+      <nd ref="6914893442" />
+      <nd ref="6914893445" />
+      <tag k="building" v="yes" />
+      <tag k="building:levels" v="1" />
+      <tag k="height" v="4" />
+      <tag k="building:colour" v="#D0D0C8" />
+      <tag k="building:material" v="wood" />
+      <tag k="roof:colour" v="#3F7F5F" />
+      <tag k="roof:material" v="metal" />
     </way>
   </modify>
 </osmChange>
