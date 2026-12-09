@@ -1,0 +1,51 @@
+{
+  "name": "Wooden Utility Pole",
+  "slug": "utility-pole",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/utility-pole",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 2,
+    "y": 9.545,
+    "z": 3.923
+  },
+  "triangles_by_lod": {
+    "lod0": 2768,
+    "lod1": 1298,
+    "lod2": 404
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 617064,
+      "sha256": "5f2892c97e2dcc0fd75fccdcae9fe1bf8bcda444ed771c112fdf655824c6c262",
+      "sha256_expected": "5f2892c97e2dcc0fd75fccdcae9fe1bf8bcda444ed771c112fdf655824c6c262",
+      "match": true,
+      "triangles": 2768,
+      "url": "https://tevy.dev/models/utility-pole/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 201340,
+      "sha256": "f9896e987601cf9a4bccaae51ea928dfc4839ea2815d58261ce650e706fda78e",
+      "sha256_expected": "f9896e987601cf9a4bccaae51ea928dfc4839ea2815d58261ce650e706fda78e",
+      "match": true,
+      "triangles": 1298,
+      "url": "https://tevy.dev/models/utility-pole/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 67468,
+      "sha256": "9185921353fe50c7cc54e7cbb3bd969cb505af6dd6a1f2c36999b5fdbaf72e98",
+      "sha256_expected": "9185921353fe50c7cc54e7cbb3bd969cb505af6dd6a1f2c36999b5fdbaf72e98",
+      "match": true,
+      "triangles": 404,
+      "url": "https://tevy.dev/models/utility-pole/v1/lod2.glb"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "key": "pole-wood-transformer",
+  "role": "столб с трансформатором",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "transformer-utility-pole",
+    "name": "Wooden Utility Pole with Transformer",
+    "url": "https://tevy.dev/models/transformer-utility-pole",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod1": 22584,
+    "lod2": 5105
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

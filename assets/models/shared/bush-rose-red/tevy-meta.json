@@ -1,0 +1,51 @@
+{
+  "name": "Red Rose Bush",
+  "slug": "red-rose-bush",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/red-rose-bush",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 1.324,
+    "y": 0.904,
+    "z": 1.077
+  },
+  "triangles_by_lod": {
+    "lod0": 11156,
+    "lod1": 3460,
+    "lod2": 1176
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 474360,
+      "sha256": "1c5b9ae779cc24989df3c58b0172ac2d0373baef208deef7f4d66257c65d6e95",
+      "sha256_expected": "1c5b9ae779cc24989df3c58b0172ac2d0373baef208deef7f4d66257c65d6e95",
+      "match": true,
+      "triangles": 11156,
+      "url": "https://tevy.dev/models/red-rose-bush/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 169216,
+      "sha256": "28245f1b2ac69b22cfea021f0e5b5ce7de2c6e582ef490219700709677c74d0c",
+      "sha256_expected": "28245f1b2ac69b22cfea021f0e5b5ce7de2c6e582ef490219700709677c74d0c",
+      "match": true,
+      "triangles": 3460,
+      "url": "https://tevy.dev/models/red-rose-bush/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 62176,
+      "sha256": "051113cb97f5b1302b3693d63dcee4c0d9f728447f82c8a3a819199df66e8346",
+      "sha256_expected": "051113cb97f5b1302b3693d63dcee4c0d9f728447f82c8a3a819199df66e8346",
+      "match": true,
+      "triangles": 1176,
+      "url": "https://tevy.dev/models/red-rose-bush/v1/lod2.glb"
+    }
+  ]
+}

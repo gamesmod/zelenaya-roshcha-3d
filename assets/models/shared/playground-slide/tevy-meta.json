@@ -1,0 +1,51 @@
+{
+  "name": "Playground Slide Tower",
+  "slug": "playground-slide-tower",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/playground-slide-tower",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 3.417,
+    "y": 3.603,
+    "z": 4.94
+  },
+  "triangles_by_lod": {
+    "lod0": 3824,
+    "lod1": 1906,
+    "lod2": 1204
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 317316,
+      "sha256": "868a71ad0484c81036620c3aa6ab8945aa8d4e63f9e06a57f7ea6e396b411f3d",
+      "sha256_expected": "868a71ad0484c81036620c3aa6ab8945aa8d4e63f9e06a57f7ea6e396b411f3d",
+      "match": true,
+      "triangles": 3824,
+      "url": "https://tevy.dev/models/playground-slide-tower/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 263528,
+      "sha256": "a1bd29ac182b26d5f01b4b8380c66f64919f25173499d3d5aa58cc72a4914d03",
+      "sha256_expected": "a1bd29ac182b26d5f01b4b8380c66f64919f25173499d3d5aa58cc72a4914d03",
+      "match": true,
+      "triangles": 1906,
+      "url": "https://tevy.dev/models/playground-slide-tower/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 154044,
+      "sha256": "2729d7fd0d1d1d9cece256db69f2873df1f672b4957a2571937a79fb025d52d6",
+      "sha256_expected": "2729d7fd0d1d1d9cece256db69f2873df1f672b4957a2571937a79fb025d52d6",
+      "match": true,
+      "triangles": 1204,
+      "url": "https://tevy.dev/models/playground-slide-tower/v1/lod2.glb"
+    }
+  ]
+}

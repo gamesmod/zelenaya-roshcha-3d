@@ -1,0 +1,28 @@
+{
+  "key": "tree-scots-pine",
+  "role": "сосна обыкновенная",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "scots-pine",
+    "name": "Scots Pine",
+    "url": "https://tevy.dev/models/scots-pine",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 46910,
+    "lod1": 11450,
+    "lod2": 1942
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

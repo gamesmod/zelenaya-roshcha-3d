@@ -1,0 +1,51 @@
+{
+  "name": "Aspen",
+  "slug": "aspen",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/aspen",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 7.609,
+    "y": 15.609,
+    "z": 7.201
+  },
+  "triangles_by_lod": {
+    "lod0": 20358,
+    "lod1": 6126,
+    "lod2": 2444
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 1407296,
+      "sha256": "28eee34f667fefcfcedbc8952ee29d9d40845d1b01f3438501d07ddf1c6eaefc",
+      "sha256_expected": "28eee34f667fefcfcedbc8952ee29d9d40845d1b01f3438501d07ddf1c6eaefc",
+      "match": true,
+      "triangles": 20358,
+      "url": "https://tevy.dev/models/aspen/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 457932,
+      "sha256": "7a583da6e94265f0a3506858c7a80d22d3598ea4ddca24d6d252cfb45e7e02d3",
+      "sha256_expected": "7a583da6e94265f0a3506858c7a80d22d3598ea4ddca24d6d252cfb45e7e02d3",
+      "match": true,
+      "triangles": 6126,
+      "url": "https://tevy.dev/models/aspen/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 151260,
+      "sha256": "d4adcb0b050e168be7107b5ff73675926a442ce0560ef679ba05346633cd1f3d",
+      "sha256_expected": "d4adcb0b050e168be7107b5ff73675926a442ce0560ef679ba05346633cd1f3d",
+      "match": true,
+      "triangles": 2444,
+      "url": "https://tevy.dev/models/aspen/v1/lod2.glb"
+    }
+  ]
+}

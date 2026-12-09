@@ -1,0 +1,51 @@
+{
+  "name": "Common Juniper",
+  "slug": "juniper-shrub",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/juniper-shrub",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 1.823,
+    "y": 2.776,
+    "z": 2.163
+  },
+  "triangles_by_lod": {
+    "lod0": 14460,
+    "lod1": 2706,
+    "lod2": 1184
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 1111112,
+      "sha256": "03ad06d536ea3d36d9e320d7f104f335b46ac81a489b0145e51965b0b99bd8c9",
+      "sha256_expected": "03ad06d536ea3d36d9e320d7f104f335b46ac81a489b0145e51965b0b99bd8c9",
+      "match": true,
+      "triangles": 14460,
+      "url": "https://tevy.dev/models/juniper-shrub/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 321264,
+      "sha256": "bdb61a885d4a711853345c9886c770d75cf81db0764ea62158bd266141c5cf17",
+      "sha256_expected": "bdb61a885d4a711853345c9886c770d75cf81db0764ea62158bd266141c5cf17",
+      "match": true,
+      "triangles": 2706,
+      "url": "https://tevy.dev/models/juniper-shrub/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 118568,
+      "sha256": "a564dd6e7326a7ce73a14b02c66c6373f3549c68714cd7dd2bf0bf5f761e566a",
+      "sha256_expected": "a564dd6e7326a7ce73a14b02c66c6373f3549c68714cd7dd2bf0bf5f761e566a",
+      "match": true,
+      "triangles": 1184,
+      "url": "https://tevy.dev/models/juniper-shrub/v1/lod2.glb"
+    }
+  ]
+}

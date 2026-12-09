@@ -1,0 +1,28 @@
+{
+  "key": "tree-silver-birch",
+  "role": "берёза повислая",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "silver-birch",
+    "name": "Silver Birch",
+    "url": "https://tevy.dev/models/silver-birch",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 34726,
+    "lod1": 11108,
+    "lod2": 5446
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

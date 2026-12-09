@@ -1,0 +1,28 @@
+{
+  "key": "mailbox-rural",
+  "role": "почтовый ящик",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "mailbox",
+    "name": "Rural Mailbox",
+    "url": "https://tevy.dev/models/mailbox",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 612,
+    "lod1": 178,
+    "lod2": 48
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

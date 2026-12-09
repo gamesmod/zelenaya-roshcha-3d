@@ -1,0 +1,28 @@
+{
+  "key": "bush-rose-red",
+  "role": "куст розы",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "red-rose-bush",
+    "name": "Red Rose Bush",
+    "url": "https://tevy.dev/models/red-rose-bush",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 11156,
+    "lod1": 3460,
+    "lod2": 1176
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

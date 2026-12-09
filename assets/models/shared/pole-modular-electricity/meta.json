@@ -1,0 +1,21 @@
+{
+  "key": "pole-modular-electricity",
+  "role": "модульные столбы/провода",
+  "status": "downloaded",
+  "source": {
+    "site": "Poly Haven",
+    "asset": "modular_electricity_poles",
+    "url": "https://polyhaven.com/a/modular_electricity_poles",
+    "authors": [
+      "James Ray Cock"
+    ]
+  },
+  "license": "CC0",
+  "downloaded": "2026-12-09",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": {
+    "lod0": "lod0/modular_electricity_poles_1k.gltf"
+  },
+  "notes": "Только 1k текстуры. Модульные столбы/изолирующие элементы — дополняет tevy poles + wire span."
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Wooden Utility Pole with Transformer",
+  "slug": "transformer-utility-pole",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/transformer-utility-pole",
+  "created": "2026-11-08",
+  "updated": "2026-11-08",
+  "version": 1,
+  "dimensions": {
+    "x": 2.44,
+    "y": 10.723,
+    "z": 7.47
+  },
+  "triangles_by_lod": {
+    "lod1": 22584,
+    "lod2": 5105
+  },
+  "files": [
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 2668316,
+      "sha256": "6ae604260d1c674621ef3cc1a44a7ba787bea4e558a8b5b6dfd6df44a5492e7f",
+      "sha256_expected": "6ae604260d1c674621ef3cc1a44a7ba787bea4e558a8b5b6dfd6df44a5492e7f",
+      "match": true,
+      "triangles": 22584,
+      "url": "https://tevy.dev/models/transformer-utility-pole/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 775832,
+      "sha256": "ec4962761b2ae20881e5848b361a1c59a96b01a3189b5c1c0aff4ed570896290",
+      "sha256_expected": "ec4962761b2ae20881e5848b361a1c59a96b01a3189b5c1c0aff4ed570896290",
+      "match": true,
+      "triangles": 5105,
+      "url": "https://tevy.dev/models/transformer-utility-pole/v1/lod2.glb"
+    }
+  ]
+}
