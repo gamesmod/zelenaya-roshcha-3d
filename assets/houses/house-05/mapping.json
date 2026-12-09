@@ -1,0 +1,29 @@
+{
+  "house": "5",
+  "osm_way": "738456821",
+  "passport_ref": "data/houses_passport.json",
+  "observation_ref": "data/pano/building_observations.json",
+  "pano_point_num": 43,
+  "pano_oid": "1302429661_653696860_23_1747309610",
+  "floors_above": 3,
+  "mansard": {
+    "floor": 3,
+    "clad_entirely_in": "textures/materials/roofs/metal-tile-green",
+    "note": "Третий этаж — мансарда, обшита металлочерепицей целиком"
+  },
+  "materials": {
+    "walls": "textures/materials/walls/brick-silicate-beige",
+    "roof": "textures/materials/roofs/metal-tile-green",
+    "roof_shape": "mansard",
+    "windows": "models/shared/window-pvc-white"
+  },
+  "colors": {
+    "building": "#D9C9A5",
+    "roof": "#3F7F5F"
+  },
+  "references": {
+    "facade": "houses/house-05/references/facade.png",
+    "license": "licenses/yandex-panoramas.md"
+  },
+  "reuse_rule": "Другие дома с metal+#3F7F5F ссылаются на тот же roof key; не копировать albedo"
+}

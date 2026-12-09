@@ -1,0 +1,14 @@
+{
+  "key": "walls/brick-silicate-beige",
+  "match": {
+    "passport_walls": ["Кирпич"],
+    "osm_building_material": ["brick"],
+    "osm_building_colour": ["#D9C9A5"],
+    "visual": "светлый силикатный / бежевый кирпич как на house5_facade.png"
+  },
+  "maps": {
+    "albedo": "albedo.png"
+  },
+  "license": "procedural-internal",
+  "style": "half-life/stalker-realistic"
+}
