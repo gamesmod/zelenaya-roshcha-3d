@@ -9,6 +9,6 @@
 | Формат | `gltf` |
 | Файлы | `lod0/metal_trash_can_1k.gltf` |
 
-1k PBR + rust maps. Ближе к STALKER rust aesthetic.
+1k PBR + rust maps. Выраженная коррозия и реалистичное старение металла.
 
 Атрибуция: `assets/licenses/external-props.md`, индекс — `assets/licenses/INDEX.md`.
