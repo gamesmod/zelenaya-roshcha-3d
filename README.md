@@ -71,15 +71,16 @@ godot --path . -- --offline    # без сети (кэш тайлов уже в 
          "command": "node",
          "args": ["C:/Users/<user>/AppData/Roaming/npm/node_modules/@npgamedev/godot-mcp-server/dist/index.js"],
          "env": {
-           "GODOT_MCP_PROJECT_PATH": "W:/DEV/git/GitHub/gamesmod/zelenaya-roshcha-3d",
-           "GODOT_PATH": "R:/app/godot472/Godot_v4.7.2-stable_win64_console.exe"
+           "GODOT_MCP_PROJECT_PATH": ".",
+           "GODOT_PATH": "C:/path/to/Godot_v4.7.2-stable_win64_console.exe"
          }
        }
      }
    }
    ```
 
-   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта), путь без
+   `GODOT_MCP_PROJECT_PATH` — корень клона (`.` или абсолютный путь к репозиторию).
+   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта); путь без
    пробелов на Windows надёжнее.
 5. Запустить редактор с проектом: плагин слушает порты 6550–6560, игра — 6570–6585.
    Проверка: `scene_get_tree` и `project_get_settings` в MCP-клиенте.
@@ -122,25 +123,17 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
 - [docs/atmosphere.md](docs/atmosphere.md) — туман, освещение и постобработка в стиле STALKER и Half-Life: пресеты, экранный шейдер, тестовый стенд.
 - [docs/sky_volumetric.md](docs/sky_volumetric.md) — объёмное небо на официальном шейдере Godot: облака, параметры, замеры FPS, запасной режим.
-- [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.
+- [docs/verify/](docs/verify/) — курируемые игровые и атмосферные скриншоты (тяжёлые
+  спутниковые/панорамные дампы в публичный tree не входят).
 
 ### Спутник и панорамы
 
-![Спутниковый мозаик z17 с контуром посёлка](docs/verify/satellite_z17.jpg)
-
-![Карта съёмки: 45 точек панорам в контуре](docs/verify/pano_map.jpg)
-
-Тур по панорамам: `scripts/scan_panoramas.py` нашёл **45 панорам** внутри контура
-(сетка 25 м + дороги, 10 потоков), `scripts/pano_tour.py` скачал полотна уровня 3
-(1792×623) и отрендерил по 4 направления на точку (0/90/180/270°) — 180 видов в
-[docs/verify/tour/](docs/verify/tour/), обзорные листы
-[tour_sheet_1](docs/verify/tour_sheet_1.jpg), [2](docs/verify/tour_sheet_2.jpg),
-[3](docs/verify/tour_sheet_3.jpg). Горизонт определяется автоматически по перепаду
-яркости «небо → земля».
-
-Спутниковый мозаик z17: `scripts/sat_mosaic.py` (30 тайлов Яндекс.Карт в EPSG:3395,
-жёлтый контур `way 15215439`, подпись, север, атрибуция), карта съёмки —
-`scripts/pano_map.py`.
+Исследовательские дампы (`docs/pano_cloud/`, тур `docs/verify/tour/`, спутниковые
+мозаики) **не публикуются** в git: условия Яндекс.Карт и размер клона. Скрипты
+`scripts/scan_panoramas.py`, `scripts/pano_tour.py`, `scripts/sat_mosaic.py`,
+`scripts/pano_map.py` остаются для локальной регенерации при наличии ключей
+(`YANDEX_MAPS_API_KEY` / `YANDEX_STATIC_API_KEY`, см. `.env.example`). В игре
+используется вырезанный фасад `data/pano/house5_facade.png` с атрибуцией © Яндекс.
 
 ## Лицензии и данные
 

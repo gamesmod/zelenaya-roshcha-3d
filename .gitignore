@@ -21,6 +21,18 @@ node_modules/
 .manus/
 .manus-logs/
 
+# Secrets / local env (never commit values)
+.env
+.env.*
+!.env.example
+
+# Local key scratch (historical Windows paths under tmp/)
+tmp/yandex_key*.txt
+**/yandex_key*.txt
+# Historical root UUID files that only pointed at local key paths
+/99eb7994-748c-490c-8515-5acf64fc0218
+/aff7fd34-58ac-40fb-92cf-cb903dd76037
+
 # Generated caches and temporary data
 tile_cache/
 ground_cache/
@@ -29,6 +41,27 @@ data/pano/tiles0/
 tools/village_dump.txt
 __pycache__/
 *.pyc
+
+# OSM intermediates (source of truth: data/area.osm + *.osmChange)
+data/area_updated.osm
+data/area.osm.bak
+
+# Research dumps / redistribution-risky imagery (regenerate locally if needed)
+docs/pano_cloud/
+docs/step0/q2.json
+docs/verify/tour/
+docs/verify/pano/
+docs/verify/yandex_frame_*.png
+docs/verify/satellite_*.jpg
+docs/verify/pano_map.jpg
+docs/verify/tour_sheet_*.jpg
+docs/verify/spot_*.png
+docs/verify/map_*.png
+docs/verify/house*_pano*.png
+docs/verify/house5_*.png
+docs/verify/bench.png
+docs/verify/demo.mp4
+docs/verify/export_test.png
 
 # Logs and temporary files
 *.log
@@ -44,4 +77,4 @@ site/**/*.import
 docs/status.md
 docs/verify/debug_sky.png
 docs/verify/sky_steps_*.png
-docs/pano_tour/index_part.json
+docs/pano_cloud/index_part.json
