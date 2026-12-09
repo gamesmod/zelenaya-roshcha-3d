@@ -61,6 +61,7 @@ OAUTH_AUTHORIZE = "https://www.openstreetmap.org/oauth2/authorize"
 OAUTH_TOKEN = "https://www.openstreetmap.org/oauth2/token"
 DEFAULT_REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
 SCOPES = "write_api read_prefs"
+OAUTH_APP_NAME = "zelenaya-roshcha-3d"  # GitHub repo name; not the village display name
 GENERATOR = "zelenaya-roshcha-osm-writeback/0.2"
 SOURCE_TAG = (
     "Runet cadastral/passport (mkdbase/GIS ZKH) + secondary cartography cache"
@@ -305,17 +306,18 @@ def print_register_steps() -> None:
     print("\n=== Register OAuth app (one-time, owner) ===")
     print("1. Log in: https://www.openstreetmap.org/login")
     print("2. Open: https://www.openstreetmap.org/oauth2/applications/new")
-    print("3. Name: e.g. zelenaya-roshcha-writeback")
+    print(f"3. Name: {OAUTH_APP_NAME}  (GitHub repo name)")
     print(f"4. Redirect URI: {DEFAULT_REDIRECT}")
     print("5. Confidential application: optional (CLI can use PKCE without secret).")
-    print("6. Enable scopes: write_api AND read_prefs.")
-    print("7. Register → copy client id (and secret if shown) into either:")
-    print("     export OSM_OAUTH_CLIENT_ID='…'")
-    print("     export OSM_OAUTH_CLIENT_SECRET='…'   # if confidential")
-    print("   or gitignored .osm_oauth_app.json:")
+    print(f"6. Enable scopes: {SCOPES.replace(' ', ' AND ')}.")
+    print("7. Register → put client id (and secret if shown) into gitignored .env:")
+    print("     OSM_OAUTH_CLIENT_ID=…")
+    print("     OSM_OAUTH_CLIENT_SECRET=…   # if confidential")
+    print("   or .osm_oauth_app.json:")
     print('     {"client_id":"…","client_secret":"…",')
     print('      "redirect_uri":"' + DEFAULT_REDIRECT + '"}')
-    print("8. Re-run: python3 scripts/osm_writeback.py --print-auth-url")
+    print("8. Tell the agent client_id is ready — authorize URL is printed immediately:")
+    print("     python3 scripts/osm_writeback.py --print-auth-url")
     print("=== end register steps ===\n")
 
 
