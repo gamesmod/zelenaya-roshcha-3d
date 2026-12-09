@@ -265,6 +265,13 @@ attribution; gameplay/offline packs should ship with caches already present.
 
 ---
 
+### 9.1. Единая сборка релиза
+
+- Штатный запуск и сборка требуют стандартный Godot закреплённой версии и соответствующие export templates. MCP, Node.js и агенты — только локальные необязательные инструменты; не включать их autoload и editor plugins в канонический `project.godot`.
+- Локальная сборка и GitHub Actions используют один `project.godot`, один `export_presets.cfg`, одну версию Godot и одинаковые команды `--headless --import` и `--export-release`; не переписывать конфигурацию специально для CI. Ошибки импорта и экспорта не скрывать. Проверять релизный артефакт на целевой платформе.
+
+---
+
 ## 10. Verification
 
 Minimum before claiming a change works:
