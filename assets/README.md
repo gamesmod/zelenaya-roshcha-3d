@@ -11,4 +11,5 @@
 Существующие `og-terminal.png` / `make_og.py` сохранены.
 
 Пилот сейчас: дом 5 (мансарда: зелёные скаты + белые дормеры/сайдинг; силикатный кирпич), точка панорамы №43, sat research `tiles/sources/house5/`, **CC0 rural props** в `models/shared/` — batch 1 (bench/bin/phone-booth/fence/gate/well) + batch 2 (swings, mangals, dumpster, poles/wires, trees/species, bushes, lamp, cabinet, firewood, dish, mailbox); см. `licenses/external-props.md`.  
+**CC0 character samples** в `models/characters/` — folk (сарафан / пальто) + 1990s (спортивка / петушок / лыжи); см. `models/characters/LICENSE.md`, `licenses/external-characters.md`.  
 Пересмотр мансарды / sat / props: store `docs/house5-mansard-pano.md`.
