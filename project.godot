@@ -93,6 +93,7 @@ fetch_tiles={
 [mcp_toolkit]
 
 limits/ws_buffer_kb=768
+server/version="latest"
 
 [physics]
 

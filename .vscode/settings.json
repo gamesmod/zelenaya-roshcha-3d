@@ -1,0 +1,7 @@
+{
+    "chat.mcp.discovery.enabled": {
+        "copilot": false,
+        "cursor-global": true,
+        "cursor-workspace": true
+    }
+}

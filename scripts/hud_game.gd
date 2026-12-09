@@ -273,6 +273,10 @@ func _build_menus() -> void:
     b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     b.pressed.connect(_on_play_pressed)
     v.add_child(b)
+    var qb := _make_button("ВЫЙТИ", 360)
+    qb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    qb.pressed.connect(_on_quit_pressed)
+    v.add_child(qb)
     var note := _make_label("5 волн • 25 метателей • одно большое пасхальное яйцо", 14, Color(0.8, 0.86, 0.75, 0.7))
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     v.add_child(note)
@@ -297,6 +301,9 @@ func _build_menus() -> void:
     var mb := _make_button("В меню")
     mb.pressed.connect(_on_menu_pressed)
     pv.add_child(mb)
+    var qp := _make_button("Выйти из игры")
+    qp.pressed.connect(_on_quit_pressed)
+    pv.add_child(qp)
 
     _end = _make_overlay_panel()
     var ev := VBoxContainer.new()
@@ -318,6 +325,9 @@ func _build_menus() -> void:
     var emb := _make_button("В меню")
     emb.pressed.connect(_on_menu_pressed)
     ev.add_child(emb)
+    var eq := _make_button("Выйти из игры")
+    eq.pressed.connect(_on_quit_pressed)
+    ev.add_child(eq)
 
     _menu.visible = false
     _pause.visible = false
@@ -384,6 +394,9 @@ func _on_restart_pressed() -> void:
     _menu.visible = false
     _show_play_hud(true)
     game.start_game()
+
+func _on_quit_pressed() -> void:
+    get_tree().quit()
 
 func _on_menu_pressed() -> void:
     _pause.visible = false
