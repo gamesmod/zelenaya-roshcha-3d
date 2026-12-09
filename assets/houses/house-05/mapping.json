@@ -56,15 +56,17 @@
       "yard trees, forest edge north/northeast"
     ],
     "prop_keys": [
-      "models/shared/bench-wood-park",
-      "models/shared/trash-bin-metal",
-      "models/shared/phone-booth-street",
+      "models/shared/cabinet-street-junction",
+      "models/shared/satellite-dish-small",
+      "models/shared/tree-silver-birch",
+      "models/shared/tree-young-spruce",
       "models/shared/fence-wood-picket",
       "models/shared/fence-chainlink",
-      "models/shared/gate-wood-yard",
-      "models/shared/well-village"
+      "models/shared/firewood-stack"
     ],
-    "props_status": "downloaded_cc0_2026-12-09",
+    "props_registry": "data/props.geojson",
+    "props_note": "Только evidence (pano/sat/passport); без выдуманных колодца/телефона у дома 5",
+    "props_status": "wired_mlc_2026-12-09",
     "props_license_doc": "licenses/external-props.md"
   },
   "materials": {

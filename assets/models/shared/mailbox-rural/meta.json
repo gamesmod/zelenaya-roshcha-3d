@@ -24,5 +24,5 @@
     "lod1": 178,
     "lod2": 48
   },
-  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB. | Godot-runtime: meshopt+quantize сняты (gltf-transform copy+dequantize); KTX/BasisU оставлен."
 }
