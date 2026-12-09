@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bliaz677roshcha"]
+
+[ext_resource type="Script" path="res://scripts/liaz677.gd" id="1_liaz"]
+
+[node name="LiAZ677" type="Node3D"]
+script = ExtResource("1_liaz")
