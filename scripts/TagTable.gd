@@ -116,6 +116,17 @@ static func building_color(tags: Dictionary) -> Color:
     var idx := absi(key.hash()) % BUILDING_PALETTE.size()
     return BUILDING_PALETTE[idx]
 
+static func roof_color(tags: Dictionary, fallback: Color) -> Color:
+    if tags.has("roof:colour"):
+        var parsed := parse_color(str(tags["roof:colour"]))
+        if parsed.a > 0.0:
+            return parsed
+    if tags.has("roof:color"):
+        var parsed2 := parse_color(str(tags["roof:color"]))
+        if parsed2.a > 0.0:
+            return parsed2
+    return fallback
+
 static func building_type(tags: Dictionary) -> String:
     return str(tags.get("building", "yes"))
 

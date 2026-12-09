@@ -14,8 +14,6 @@
       <tag k="building:material" v="brick" />
       <tag k="roof:colour" v="#3F7F5F" />
       <tag k="roof:material" v="metal" />
-      <tag k="addr:housenumber" v="5" />
-      <tag k="addr:place" v="посёлок Зелёная Роща" />
     </way>
     <way id="738456823" version="2" timestamp="2020-05-30T10:18:52Z" changeset="85977478" uid="11267839" user="KimiRimi">
       <nd ref="6914827970" />
@@ -138,8 +136,6 @@
       <tag k="building:material" v="brick" />
       <tag k="roof:colour" v="#3F7F5F" />
       <tag k="roof:material" v="metal" />
-      <tag k="addr:housenumber" v="13" />
-      <tag k="addr:place" v="посёлок Зелёная Роща" />
     </way>
     <way id="738456826" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
       <nd ref="6914827982" />
@@ -154,8 +150,6 @@
       <tag k="building:material" v="brick" />
       <tag k="roof:colour" v="#5A4A42" />
       <tag k="roof:material" v="metal" />
-      <tag k="addr:housenumber" v="16" />
-      <tag k="addr:place" v="посёлок Зелёная Роща" />
     </way>
     <way id="738456820" version="1" timestamp="2019-10-25T07:34:47Z" changeset="76190108" uid="186042" user="Paravoz">
       <nd ref="6914827957" />

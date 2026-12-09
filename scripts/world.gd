@@ -453,7 +453,8 @@ func _collect_buildings() -> void:
         # поэтому цвет стен и крыши выбирается детерминированно по id.
         if not tags.has("building:colour") and not tags.has("building:color"):
             b["color"] = _palette_color(id)
-        b["roof_color"] = _roof_color(id)
+        # Цвет крыши из OSM (roof:colour), если панорамы его подтвердили.
+        b["roof_color"] = TagTable.roof_color(tags, _roof_color(id))
         if not passport.is_empty():
             # Домовой паспорт ГИС ЖКХ точнее OSM: этажность и высота по факту.
             var floors := float(passport.get("floors", 0.0))

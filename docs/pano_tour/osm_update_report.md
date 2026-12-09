@@ -1,18 +1,18 @@
 # Обновление высот и тегов OSM по панорамному туру
 
-Сборка: 28.11.2026 11:24. Панорамы: © Яндекс. Данные OSM: © OpenStreetMap contributors, ODbL 1.0. Паспорта: ГИС ЖКХ.
+Сборка: 09.12.2026 20:03. Панорамы: © Яндекс. Данные OSM: © OpenStreetMap contributors, ODbL 1.0. Паспорта: ГИС ЖКХ.
 
 ## Параметры запуска
 
 - Порог уверенности: **medium**.
 - Паспортный запас: **включён**.
-- Изменённых зданий: **20**; правок тегов: **124**.
+- Изменённых зданий: **20**; правок тегов: **118**.
 
 ## Изменения
 
 | Way | Адрес | Источник | Точка | Дистанция | Было → стало | Уверенность | Примечание |
 |---|---|---|---|---|---|---|---|
-| 738456821 | 5 | панорама | [43](points/43.jpg) | 5 м | `building:levels`: — → **3**<br>`height`: — → **9**<br>`building:colour`: — → **#D9C9A5**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal**<br>`addr:housenumber`: — → **5**<br>`addr:place`: — → **посёлок Зелёная Роща** | high | 3-эт. кирпичный дом, зелёная металлическая крыша; панорамная текстура house5_facade.png |
+| 738456821 | 5 | панорама | [43](points/43.jpg) | 5 м | `building:levels`: — → **3**<br>`height`: — → **9**<br>`building:colour`: — → **#D9C9A5**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal** | high | 3-эт. кирпичный дом, зелёная металлическая крыша; панорамная текстура house5_facade.png |
 | 738456823 | 9 | панорама | [40](points/40.jpg) | 9 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick** | high | 4 жилых этажа + подвал, серый силикатный кирпич, оранжевые ромбы; паспорт 4 этажа совпадает |
 | 738456830 | 17 | панорама | [15](points/15.jpg) | 28 м | `building:levels`: — → **4**<br>`height`: — → **12**<br>`building:colour`: — → **#C97F7F**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal** | high | 4 жилых этажа, розово-кирпичный, зелёная крыша, арочный вход и пандус; паспорт 4 этажа |
 | 738456827 | 18 | панорама | [16](points/16.jpg) | 3 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **13**<br>`building:colour`: — → **#C97F7F**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal** | high | панорама: 4 жилых этажа + цоколь, розовый кирпич, зелёная крыша; паспорт 3 этажа — занижен |
@@ -20,8 +20,8 @@
 | 738456829 | 19 | панорама | [28](points/28.jpg) | 28 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **12**<br>`building:colour`: — → **#C97F7F**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal** | high | 4 жилых этажа + подвал, розово-кирпичный, зелёная крыша; паспорт 4 этажа + подвал |
 | 1380232724 | 27 | панорама | [22](points/22.jpg) | 72 м | `building:levels`: — → **2**<br>`height`: — → **6**<br>`building:colour`: — → **#D9C9A5**<br>`building:material`: — → **brick** | high | 2-эт. бежевый кирпичный дом с оранжевыми наличниками; паспорт 2 этажа |
 | 1380232727 | 32 | панорама | [22](points/22.jpg) | 89 м | `building:levels`: 2 → **3**<br>`height`: — → **9**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick** | medium | фасад показывает 3 ряда окон; в OSM стоит 2 этажа — нужна проверка по месту |
-| 738456825 | 13 | панорама | [41](points/41.jpg) | 57 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal**<br>`addr:housenumber`: — → **13**<br>`addr:place`: — → **посёлок Зелёная Роща** | high | чёрная надпись «13» на стене; 4 жилых этажа + цоколь, серый силикат, оранжевые ромбы, зелёная крыша; паспорт 13 (4 эт. + подвал, 2 подъезда) совпадает |
-| 738456826 | 16 | панорама | [32](points/32.jpg) | 53 м | `building:levels`: — → **4**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#5A4A42**<br>`roof:material`: — → **metal**<br>`addr:housenumber`: — → **16**<br>`addr:place`: — → **посёлок Зелёная Роща** | high | синяя табличка «16» и объявление «подъезд №2 кв 17–32»: 16 квартир на подъезд → 4 этажа; 3 подъезда, серый силикат, оранжевые ромбы; паспорта дома 16 нет |
+| 738456825 | 13 | панорама | [41](points/41.jpg) | 57 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#3F7F5F**<br>`roof:material`: — → **metal** | high | чёрная надпись «13» на стене; 4 жилых этажа + цоколь, серый силикат, оранжевые ромбы, зелёная крыша; паспорт 13 (4 эт. + подвал, 2 подъезда) совпадает |
+| 738456826 | 16 | панорама | [32](points/32.jpg) | 53 м | `building:levels`: — → **4**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#5A4A42**<br>`roof:material`: — → **metal** | high | синяя табличка «16» и объявление «подъезд №2 кв 17–32»: 16 квартир на подъезд → 4 этажа; 3 подъезда, серый силикат, оранжевые ромбы; паспорта дома 16 нет |
 | 738456820 | — | панорама | [55](points/55.jpg) | 59 м | `building:levels`: — → **4**<br>`building:levels:underground`: — → **1**<br>`height`: — → **12**<br>`building:colour`: — → **#B9B9B1**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#4A4A4A**<br>`roof:material`: — → **metal** | medium | 4 жилых этажа + цоколь (5 рядов окон), 2 подъезда, серый силикат, оранжевые наличники/ромбы, тёмно-серая крыша; прямого номера нет — вероятно дом 12 или 15 |
 | 738456824 | — | панорама | [45](points/45.jpg) | 14 м | `building:levels`: — → **2**<br>`height`: — → **6**<br>`building:colour`: — → **#D9C9A5**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#6B7F6B**<br>`roof:material`: — → **metal** | medium | 2-эт. общественное/торговое здание: большие витрины, зелёные панели, металлический козырёк, парковка; табличка не читается, в паспортах МКД нет |
 | 108120488 | 5А | панорама | [48](points/48.jpg) | 30 м | `building:levels`: — → **2**<br>`height`: — → **6**<br>`building:colour`: — → **#D9C9A5**<br>`building:material`: — → **brick**<br>`roof:colour`: — → **#5A5A5A**<br>`roof:material`: — → **metal** | medium | 2-эт. магазин: бежевый кирпич с оранжевыми полосами, оранжевая дверь, зелёная вывеска «8–21», каменное крыльцо |
@@ -54,17 +54,3 @@
 - `data/area_updated.osm` — обновлённая выгрузка.
 - `data/area_updates.osmChange` — изменения для JOSM.
 - `docs/pano_tour/osm_updates.csv` — таблица правок.
-
-## Результат загрузки в OSM
-
-Changeset [193068055](https://www.openstreetmap.org/changeset/193068055) пользователя `gamesmod` содержит 20 изменённых ways; создан 9 декабря 2026 года в 16:14:46 UTC и закрыт через секунду. [1]
-
-Скачанный серверный diff совпадает с `data/area_updates_current.osmChange` по всем 20 ways, наборам тегов и ссылкам на узлы. Версии каждого way увеличились на единицу; геометрия не менялась. [2] В way 738456821 сохранено `addr:place=посёлок Зелёная Роща`; в way 738456826 включено `addr:housenumber=16` по подтверждению пользователя, что номер — физическая табличка.
-
-В changeset отсутствуют теги `comment` и `source`. Он уже закрыт, а OSM API отклоняет изменение тегов закрытого changeset с HTTP 409; метаданные задним числом не добавлялись. [3] Исходный `data/area.osm` не изменялся.
-
-## Источники
-
-[1]: https://api.openstreetmap.org/api/0.6/changeset/193068055 "OSM API changeset 193068055"
-[2]: https://api.openstreetmap.org/api/0.6/changeset/193068055/download "OSM API diff for changeset 193068055"
-[3]: https://wiki.openstreetmap.org/wiki/API_v0.6 "OpenStreetMap API v0.6 changeset documentation"
