@@ -40,6 +40,7 @@ func build(world_node: Node3D) -> void:
     add_child(_colliders)
     _build_ground_collider()
     _build_trees()
+    _build_parked_liaz()
     _build_bushes()
     _build_fences()
     _build_entrances()
@@ -240,6 +241,84 @@ func _can_place_tree(p: Vector2) -> bool:
     for tp in _tree_points:
         if tp.distance_to(p) < 4.0:
             return false
+    return true
+
+## ЛиАЗ-677 у обочины главной улицы. На остановку не привязан.
+## Карта не расширяется: точка проходит _in_bounds и полигон мира.
+func _build_parked_liaz() -> void:
+    var spot := _liaz_parking_spot()
+    if spot.is_empty():
+        push_warning("ЛиАЗ: вдоль дорог нет свободной обочины внутри границы")
+        return
+    var center: Vector2 = spot["center"]
+    var fwd: Vector2 = spot["forward"]
+    var bus: Node3D = preload("res://scripts/liaz677.gd").new()
+    bus.name = "LiAZ677"
+    add_child(bus)
+    var world_fwd := Vector3(fwd.x, 0.0, -fwd.y)
+    bus.park(_v3(center, 0.02), world_fwd)
+    print("Detail: ЛиАЗ-677 на обочине, деревенские xy (%.1f, %.1f)" % [center.x, center.y])
+
+## Ищет точку, где кузов 10.5×2.5 м не пересекает дома, воду и стволы.
+## Двери (левый борт) смотрят от оси дороги — в сторону обочины.
+func _liaz_parking_spot() -> Dictionary:
+    var polys: Array[PackedVector2Array] = []
+    if _main_street.size() >= 2:
+        polys.append(_main_street)
+    for road in _roads:
+        if road != _main_street:
+            polys.append(road)
+    var spawn := Vector2(30.0, 63.0)
+    var best := {}
+    var best_score := INF
+    for poly in polys:
+        for i in range(poly.size() - 1):
+            var a: Vector2 = poly[i]
+            var b: Vector2 = poly[i + 1]
+            var ab := b - a
+            var seg_len := ab.length()
+            if seg_len < 16.0:
+                continue
+            var dir := ab / seg_len
+            var steps := int(seg_len / 8.0)
+            for s in range(1, steps):
+                var along := a + dir * (float(s) * 8.0)
+                var flips: Array[float] = [1.0, -1.0]
+                for flip in flips:
+                    var nose := dir * flip
+                    # Левая нормаль носа — борт с дверями.
+                    var door_side := Vector2(-nose.y, nose.x)
+                    var center := along + door_side * 6.8
+                    if center.distance_to(spawn) < 16.0:
+                        continue
+                    if not _liaz_footprint_free(center, nose):
+                        continue
+                    var score := center.distance_to(spawn)
+                    if poly == _main_street:
+                        score -= 25.0
+                    if door_side.dot((spawn - center).normalized()) > 0.0:
+                        score -= 12.0
+                    if score < best_score:
+                        best_score = score
+                        best = {"center": center, "forward": nose}
+    return best
+
+func _liaz_footprint_free(center: Vector2, nose: Vector2) -> bool:
+    var side := Vector2(-nose.y, nose.x)
+    var along: Array[float] = [-5.0, -2.5, 0.0, 2.5, 5.0]
+    var across: Array[float] = [-1.35, 0.0, 1.35]
+    for lz in along:
+        for lx in across:
+            var q: Vector2 = center + nose * lz + side * lx
+            if not _in_bounds(q):
+                return false
+            if _inside_building(q, 1.4):
+                return false
+            if _inside_water(q):
+                return false
+            for tp in _tree_points:
+                if tp.distance_to(q) < 1.7:
+                    return false
     return true
 
 func _build_ground_collider() -> void:
