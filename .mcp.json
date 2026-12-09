@@ -6,10 +6,12 @@
 				"/c",
 				"npx",
 				"-y",
-				"@npgamedev/godot-mcp-server@latest"
+				"@npgamedev/godot-mcp-server@1.1.2"
 			],
 			"env": {
-				"GODOT_MCP_CONFIG_VERSION": "1"
+				"GODOT_MCP_CONFIG_VERSION": "1",
+				"GODOT_MCP_PROJECT_PATH": "W:/DEV/git/GitHub/gamesmod/zelenaya-roshcha-3d",
+				"npm_config_prefer_offline": "true"
 			}
 		}
 	}

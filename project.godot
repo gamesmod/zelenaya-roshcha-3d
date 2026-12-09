@@ -19,8 +19,6 @@ config/description="3D-визуализация посёлка Зелёная Р
 config/version="0.0.1"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/bg_color=Color(0.047, 0.11, 0.086, 1)
-boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
@@ -39,7 +37,7 @@ window/size/window_height_override=720
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_mcp_toolkit/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_mcp_toolkit/plugin.cfg", "res://addons/tilemap_layer_3d_cpp/plugin.cfg")
 
 [input]
 
