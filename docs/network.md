@@ -22,6 +22,9 @@
 - Референс-репозиторий и проверка лицензии: `https://github.com/RodZill4/godot-openstreetmap` — код не копируется.
 - Шаблоны экспорта Godot 4.3.3: `https://github.com/godotengine/godot/releases/...`, `https://objects.githubusercontent.com/...` — только этап сборки.
 
+- Скачивание CC0 персонажей/моделей: `https://mint.gg/free-3d-models/…` (GLB samples; CC0).
+- OpenGameArt (CC0/CC-BY assets): `https://opengameart.org/…` — только этап сборки ассетов.
+
 ## Не использовать
 
 Nominatim, Google, Bing, Mapbox, OpenTopoMap и любые другие тайловые серверы — только перечисленные выше адреса.

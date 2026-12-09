@@ -43,6 +43,16 @@
 | `models/shared/satellite-dish-small/` | CC0-1.0 | tevy Small Rooftop Satellite Dish; lod0–2; 2026-12-09 |
 | `models/shared/mailbox-rural/` | CC0-1.0 | tevy Rural Mailbox; lod0–2; 2026-12-09 |
 | `og-terminal.png` | project | Уже в репозитории |
+| `models/characters/folk/russian-woman-in-sarafan.glb` | CC0 1.0 | Mint — Russian Woman in Sarafan; 2026-12-09 |
+| `models/characters/folk/man-in-winter-coat.glb` | CC0 1.0 | Mint — Man in Winter Coat; 2026-12-09 |
+| `models/characters/folk/mongolian-man-in-deel.glb` | CC0 1.0 | Mint — Mongolian Man in Deel (fur-hat/coat **stand-in**, not RU village); 2026-12-09 |
+| `models/characters/nineties/athlete-in-tracksuit.glb` | CC0 1.0 | Mint — Athlete in Tracksuit; 2026-12-09 |
+| `models/characters/nineties/woman-in-tracksuit.glb` | CC0 1.0 | Mint — Woman in Tracksuit; 2026-12-09 |
+| `models/characters/nineties/cartoon-skier-character.glb` | CC0 1.0 | Mint — Cartoon Skier (petushok-like hat + skis); 2026-12-09 |
+| `models/characters/nineties/man-in-winter-jacket.glb` | CC0 1.0 | Mint — Man in Winter Jacket + beanie; 2026-12-09 |
+| `models/characters/nineties/pom-pom-beanie.glb` | CC0 1.0 | Mint — Pom Pom Beanie prop; 2026-12-09 |
+| `models/characters/nineties/cross-country-skis.glb` | CC0 1.0 | Mint — Cross Country Skis prop; 2026-12-09 |
 
 Детали props: `external-props.md`.  
+Персонажи: `models/characters/LICENSE.md` (+ `external-characters.md`).  
 Правило: не коммитить новый сторонний файл без строки здесь.
