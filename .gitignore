@@ -71,6 +71,13 @@ godot_log.txt
 *_log.txt
 headless_*.txt
 
+# OSM OAuth writeback secrets (never commit)
+.osm_token
+.osm_oauth_app.json
+.osm_pkce_verifier
+.env
+.env.local
+
 # Godot imports for the published site
 site/**/*.import
 

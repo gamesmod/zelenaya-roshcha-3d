@@ -1,0 +1,120 @@
+# OSM writeback (OAuth 2.0)
+
+Запись проверенных тегов зданий в OpenStreetMap Editing API 0.6.
+Скрипт: `scripts/osm_writeback.py`. Подготовка osmChange:
+`scripts/osm_update_heights.py`.
+
+**Library rule:** project store `docs/osm-primary-source-rule.md` —
+primary = рунет кадастр/паспорта; local JSON = cache; secondary =
+OSM / Yandex / Google / other public cartography; cadastral wins on conflict.
+
+Токены и client secret **никогда** не коммитить и не печатать в лог.
+
+---
+
+## Register OAuth application (owner, one-time)
+
+We cannot register the app from the agent without your OSM login. Do this in a
+browser:
+
+1. Log in at https://www.openstreetmap.org/login
+2. Open https://www.openstreetmap.org/oauth2/applications/new
+3. **Name:** e.g. `zelenaya-roshcha-writeback`
+4. **Redirect URI:** `urn:ietf:wg:oauth:2.0:oob`
+5. **Confidential application:** optional (PKCE works without a secret)
+6. **Scopes:** enable **`write_api`** and **`read_prefs`**
+7. Register and copy **client id** (and **client secret** if shown)
+
+Store locally (gitignored), either:
+
+```bash
+export OSM_OAUTH_CLIENT_ID='…'
+export OSM_OAUTH_CLIENT_SECRET='…'   # only if confidential
+export OSM_OAUTH_REDIRECT_URI='urn:ietf:wg:oauth:2.0:oob'
+```
+
+or `.osm_oauth_app.json` in the repo root:
+
+```json
+{
+  "client_id": "…",
+  "client_secret": "…",
+  "redirect_uri": "urn:ietf:wg:oauth:2.0:oob"
+}
+```
+
+---
+
+## Exact browser authorize steps
+
+```bash
+python3 scripts/osm_writeback.py --print-auth-url
+```
+
+Then:
+
+1. Open the printed authorize URL while logged into the editing OSM account.
+2. Confirm scopes `write_api` and `read_prefs`.
+3. Click **Authorize**.
+4. Copy the authorization **code** from the page (`oob` flow).
+5. Exchange (writes `.osm_token`, does **not** print the token):
+
+```bash
+python3 scripts/osm_writeback.py --exchange-code 'PASTE_CODE'
+```
+
+6. Push only after the token file exists:
+
+```bash
+python3 scripts/osm_writeback.py --push --osmchange data/area_updates.osmChange
+```
+
+If `.osm_token` is **missing**, `--push` is refused (exit 2). A plain run
+always dry-runs first and prints the authorize steps when no token is present.
+
+---
+
+## Endpoints
+
+| | Production |
+|---|---|
+| Authorize | `https://www.openstreetmap.org/oauth2/authorize` |
+| Token | `https://www.openstreetmap.org/oauth2/token` |
+| API | `https://api.openstreetmap.org/api/0.6` |
+
+Dev/sandbox uses `https://master.apis.dev.openstreetmap.org` (separate account +
+app registration). Override API with `OSM_API_URL` if needed.
+
+Changeset flow: `PUT /changeset/create` → refresh way versions →
+`POST /changeset/{id}/upload` → `PUT /changeset/{id}/close`.
+
+---
+
+## Gitignored secrets
+
+| Path | Contents |
+|---|---|
+| `.osm_token` | OAuth access token |
+| `.osm_oauth_app.json` | client_id / client_secret / redirect_uri |
+| `.osm_pkce_verifier` | short-lived PKCE verifier |
+
+---
+
+## Keys this project does **not** invent
+
+| Need | Status |
+|---|---|
+| OSM OAuth client id/secret + `.osm_token` | Owner-provided; required for live writeback |
+| `YANDEX_MAPS_API_KEY` | Geocoder / reverse (secondary). See `docs/yandex_maps_connector.md` |
+| `YANDEX_STATIC_API_KEY` | Static map images (secondary) |
+| Yandex panorama + satellite tiles | **No** API key; `Referer: https://yandex.ru/maps/` |
+| Overpass / OSM read | **No** key |
+| Google Maps API | **Not configured** — visual secondary only |
+
+---
+
+## Attribution
+
+© OpenStreetMap contributors, ODbL 1.0. Passports: mkdbase / ГИС ЖКХ / Реформа ЖКХ.
+Panoramas/sat: © Яндекс. Changeset `source` tag cites Runet cadastral primary +
+secondary cartography cache.
