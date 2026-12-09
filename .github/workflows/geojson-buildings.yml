@@ -1,0 +1,47 @@
+name: GeoJSON buildings
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: geojson-buildings-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate core GeoJSON
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate package, schema, boundary, fillable gaps
+        run: python3 scripts/validate_buildings_geojson.py --check-drift
+
+      - name: OSM writeback dry-run (no live push)
+        run: |
+          python3 scripts/osm_writeback.py \
+            --dry-run \
+            --from-geojson data/buildings.geojson \
+            --osmchange data/area_updates.osmChange \
+            --write-changeset-draft data/area_updates.writeback-draft.json \
+            --fail-on-fillable-gaps
+
+      - name: Refuse live push without credentials (sanity)
+        run: |
+          if python3 scripts/osm_writeback.py --push --osmchange data/area_updates.osmChange; then
+            echo "unexpected success without OSM credentials" >&2
+            exit 1
+          else
+            code=$?
+            if [ "$code" -ne 2 ]; then
+              echo "expected exit 2 without credentials, got $code" >&2
+              exit 1
+            fi
+          fi

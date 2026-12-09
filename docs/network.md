@@ -14,6 +14,7 @@
 
 ## Шаг 0 и сборка
 
+- Паспорта МКД (primary Runet): `https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/` и карточки под `…/ul-bez-nazvaniya/…` — `scripts/fetch_passports.py` → кэш `data/houses_passport.json`.
 - Overpass (рабочее зеркало): `https://overpass.openstreetmap.fr/api/interpreter` — 200, срез данных 2026-11-28.
 - Overpass (основной, недоступен из песочницы): `https://overpass-api.de/api/interpreter` — 406.
 - Overpass (не использовать): `https://overpass.osm.ch/api/interpreter` — пустая/устаревшая база.

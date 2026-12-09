@@ -29,6 +29,7 @@ data/pano/tiles0/
 tools/village_dump.txt
 __pycache__/
 *.pyc
+data/area_updates.writeback-draft.json
 
 # Logs and temporary files
 *.log

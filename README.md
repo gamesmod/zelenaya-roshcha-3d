@@ -110,8 +110,43 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Готовые сборки —
 в [releases](https://github.com/gamesmod/zelenaya-roshcha-3d/releases).
 
+## Offline pipeline → 3D (без сети на bake)
+
+Пакет данных: [docs/data-package.md](docs/data-package.md). Core-слой зданий —
+`data/buildings.geojson` (= `data/core.geojson`): высоты, этажи, крыша/стены,
+адрес, `osm_tags` для внешних тулов. Контур — `data/world_boundary.geojson`
+(иначе AABB `[world]`).
+
+**Первичные источники атрибутов МКД — online Runet** (не локальные JSON):
+
+- Паспорта: [mkdbase.ru / п. Зелёная Роща](https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/)
+  (агрегатор ГИС ЖКХ + «Реформа ЖКХ»); карточки под
+  `…/ul-bez-nazvaniya/…`. Кэш: `data/houses_passport.json`
+  (`scripts/fetch_passports.py`).
+- Панорамы Яндекса: `api-maps.yandex.ru` / `pano.maps.yandex.net` → кэш `data/pano/`.
+
+Пересборка core и проверка (CI на каждый PR, без Godot):
+
+```bash
+python3 scripts/sync_buildings_geojson.py --no-overpass
+python3 scripts/validate_buildings_geojson.py --check-drift
+python3 scripts/osm_writeback.py --dry-run --fail-on-fillable-gaps \
+  --from-geojson data/buildings.geojson
+```
+
+Внешний bake (инструменты локально в `vendor/`, сеть на convert **запрещена**):
+
+1. **OSM2World** — `vendor/geodata/zelenaya.osm` → `baked/osm2world/*.glb` (`--lod`).
+2. **GDAL + dem2mesh** — `vendor/dem/zelenaya_utm37n.tif` → terrain PLY/GLB.
+3. **BlenderGIS** — local GeoTIFF DEM + local OSM XML → glTF (без Get Elevation).
+4. **Blosm** — только `source=file` + local `.osm`; terrain/satellite download **не** использовать.
+
+Подробные команды — Project store `docs/offline-osm-3d-tools.md`.
+
 ## Документация
 
+- [docs/data-package.md](docs/data-package.md) — состав офлайн-пакета, schema, primary URLs.
+- [docs/ci.md](docs/ci.md) — Actions: GeoJSON PR + release.
 - [docs/bbox.md](docs/bbox.md) — object_bbox, data_bbox, формула, extent, сверка.
 - [docs/tags.md](docs/tags.md) — теги OSM → слои, ширины, высоты, цвета, адреса.
 - [docs/architecture.md](docs/architecture.md) — автозагрузки, поток данных, чанки, LOD, тайлы.
@@ -119,7 +154,7 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/step0/notes.md](docs/step0/notes.md) — разведка Overpass/Яндекса.
 - [docs/pano.md](docs/pano.md) — панорамы Яндекса: конвейер, 13 точек заказчика, фасад дома 5.
 - [docs/yandex_maps_connector.md](docs/yandex_maps_connector.md) — MCP-коннектор Яндекс.Карт: геокодер, статические карты, спутник, панорамы.
-- [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
+- [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД (кэш Runet).
 - [docs/atmosphere.md](docs/atmosphere.md) — туман, освещение и постобработка в стиле STALKER и Half-Life: пресеты, экранный шейдер, тестовый стенд.
 - [docs/sky_volumetric.md](docs/sky_volumetric.md) — объёмное небо на официальном шейдере Godot: облака, параметры, замеры FPS, запасной режим.
 - [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.

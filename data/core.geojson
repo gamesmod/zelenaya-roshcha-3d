@@ -1,0 +1,2703 @@
+{
+  "type": "FeatureCollection",
+  "name": "zelenaya-roshcha-buildings",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "generated": "2026-12-09T19:19:12Z",
+  "bbox": [
+    38.328535,
+    57.546781,
+    38.342019,
+    57.557589
+  ],
+  "generator": "sync_buildings_geojson.py",
+  "meta": {
+    "osm_buildings_total": 350,
+    "overpass_buildings": 0,
+    "features_in_bbox": 29,
+    "frame": "world_boundary",
+    "gap_counts": {
+      "roof_type": 28,
+      "facade": 28,
+      "height": 11,
+      "levels": 11,
+      "roof_material": 15,
+      "wall_material": 11,
+      "addr": 13,
+      "panorama": 8
+    },
+    "special_cases": [
+      "738456821"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "108120488",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3353201,
+              57.5569486
+            ],
+            [
+              38.3357248,
+              57.5569139
+            ],
+            [
+              38.3356831,
+              57.5567741
+            ],
+            [
+              38.3352784,
+              57.5568089
+            ],
+            [
+              38.3353201,
+              57.5569486
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "108120488",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 6.0,
+        "height": 6.0,
+        "levels": 2.0,
+        "building_levels": 2.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#D9C9A5",
+        "roof_colour": "#5A5A5A",
+        "facade_ref": null,
+        "panorama_ref": "1302422113_653696014_23_1747309624",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "2.0",
+          "building:levels:underground": "0.0",
+          "height": "6.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#D9C9A5",
+          "roof:colour": "#5A5A5A",
+          "addr:housenumber": "5А",
+          "addr:place": "посёлок Зелёная Роща"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": "посёлок Зелёная Роща",
+          "street": null,
+          "housenumber": "5А",
+          "label": "посёлок Зелёная Роща, д. 5А"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "2-эт. магазин: бежевый кирпич с оранжевыми полосами, оранжевая дверь, зелёная вывеска «8–21», каменное крыльцо",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "283645620",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3409315,
+              57.55532
+            ],
+            [
+              38.3411608,
+              57.5552577
+            ],
+            [
+              38.3410442,
+              57.5551341
+            ],
+            [
+              38.3408149,
+              57.5551964
+            ],
+            [
+              38.3409315,
+              57.55532
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "283645620",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302452311_653709554_23_1747309392",
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "283645629",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3418468,
+              57.5556927
+            ],
+            [
+              38.3415025,
+              57.5553277
+            ],
+            [
+              38.3411995,
+              57.55541
+            ],
+            [
+              38.3415437,
+              57.5557749
+            ],
+            [
+              38.3418468,
+              57.5556927
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "283645629",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302455466_653703915_23_1747309398",
+        "osm_tags": {
+          "building": "yes",
+          "addr:housenumber": "40",
+          "addr:street": "Рыбинское шоссе"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": "Рыбинское шоссе",
+          "housenumber": "40",
+          "label": "Рыбинское шоссе, д. 40"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "283645634",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3416845,
+              57.5559241
+            ],
+            [
+              38.3419875,
+              57.5558418
+            ],
+            [
+              38.3418468,
+              57.5556927
+            ],
+            [
+              38.3415437,
+              57.5557749
+            ],
+            [
+              38.3416845,
+              57.5559241
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "283645634",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302456667_653701798_23_1747309402",
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "283645665",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3408149,
+              57.5551964
+            ],
+            [
+              38.3410442,
+              57.5551341
+            ],
+            [
+              38.3412641,
+              57.5550744
+            ],
+            [
+              38.3411046,
+              57.5549054
+            ],
+            [
+              38.3406555,
+              57.5550274
+            ],
+            [
+              38.3408149,
+              57.5551964
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "283645665",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302451522_653711064_23_1747309391",
+        "osm_tags": {
+          "building": "yes",
+          "addr:housenumber": "40Г",
+          "addr:street": "Рыбинское шоссе"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": "Рыбинское шоссе",
+          "housenumber": "40Г",
+          "label": "Рыбинское шоссе, д. 40Г"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "284219611",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3418528,
+              57.5560135
+            ],
+            [
+              38.3420309,
+              57.5559644
+            ],
+            [
+              38.3421022,
+              57.5560388
+            ],
+            [
+              38.341924,
+              57.5560879
+            ],
+            [
+              38.3418528,
+              57.5560135
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "284219611",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302457695_653700052_23_1747309405",
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456820",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3376422,
+              57.5560216
+            ],
+            [
+              38.3376751,
+              57.5561426
+            ],
+            [
+              38.3384127,
+              57.556085
+            ],
+            [
+              38.3383799,
+              57.555964
+            ],
+            [
+              38.3376422,
+              57.5560216
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456820",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#B9B9B1",
+        "roof_colour": "#4A4A4A",
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "1.0",
+          "height": "12.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#B9B9B1",
+          "roof:colour": "#4A4A4A"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "4 жилых этажа + цоколь (5 рядов окон), 2 подъезда, серый силикат, оранжевые наличники/ромбы, тёмно-серая крыша; прямого номера нет — вероятно дом 12 или 15",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456821",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3365238,
+              57.5564979
+            ],
+            [
+              38.3366203,
+              57.556918
+            ],
+            [
+              38.3368741,
+              57.5569013
+            ],
+            [
+              38.3367776,
+              57.5564811
+            ],
+            [
+              38.3365238,
+              57.5564979
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456821",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 9.0,
+        "height": 9.0,
+        "levels": 3.0,
+        "building_levels": 3.0,
+        "levels_underground": 0.0,
+        "roof_type": "mansard",
+        "roof_shape": "mansard",
+        "roof_material": "metal_tile",
+        "roof_material_ru": "железная черепица",
+        "wall_material": "brick",
+        "wall_material_ru": "Кирпич",
+        "building_colour": "#D9C9A5",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": "data/pano/house5_facade.png",
+        "panorama_ref": "1302429661_653696860_23_1747309610",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "3.0",
+          "building:levels:underground": "0.0",
+          "height": "9.0",
+          "roof:shape": "mansard",
+          "roof:material": "metal_tile",
+          "building:material": "brick",
+          "building:colour": "#D9C9A5",
+          "roof:colour": "#3F7F5F",
+          "addr:housenumber": "5",
+          "addr:place": "посёлок Зелёная Роща"
+        },
+        "source": "special_case",
+        "sources": [
+          "special_case",
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": "посёлок Зелёная Роща",
+          "street": null,
+          "housenumber": "5",
+          "label": "посёлок Зелёная Роща, д. 5"
+        },
+        "passport_house": "5",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-5/",
+        "cadastre": "76:16:010101:1121",
+        "confidence": "high",
+        "note": "3-эт. кирпичный дом, зелёная металлическая крыша; панорамная текстура house5_facade.png; caller: мансарда + железная черепица; фасад house5_facade.png",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": false,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": false,
+        "gap_panorama": false,
+        "gaps": [],
+        "unresolved": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456823",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3348849,
+              57.5562633
+            ],
+            [
+              38.3349335,
+              57.5564122
+            ],
+            [
+              38.3356389,
+              57.5563461
+            ],
+            [
+              38.3355904,
+              57.5561971
+            ],
+            [
+              38.3348849,
+              57.5562633
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456823",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": "brick",
+        "wall_material_ru": "Кирпич",
+        "building_colour": "#B9B9B1",
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302420013_653695771_23_1747309627",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "1.0",
+          "height": "12.0",
+          "building:material": "brick",
+          "building:colour": "#B9B9B1",
+          "addr:housenumber": "9"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": null,
+          "housenumber": "9",
+          "label": "д. 9"
+        },
+        "passport_house": "9",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-9/",
+        "cadastre": "76:16:010101:1101",
+        "confidence": "high",
+        "note": "4 жилых этажа + подвал, серый силикатный кирпич, оранжевые ромбы; паспорт 4 этажа совпадает",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "roof_material",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456824",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.33588,
+              57.5562533
+            ],
+            [
+              38.3359254,
+              57.5563896
+            ],
+            [
+              38.336722,
+              57.5563133
+            ],
+            [
+              38.3366767,
+              57.556177
+            ],
+            [
+              38.33588,
+              57.5562533
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456824",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 6.0,
+        "height": 6.0,
+        "levels": 2.0,
+        "building_levels": 2.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#D9C9A5",
+        "roof_colour": "#6B7F6B",
+        "facade_ref": null,
+        "panorama_ref": "1302427398_653696482_23_1747309614",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "2.0",
+          "building:levels:underground": "0.0",
+          "height": "6.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#D9C9A5",
+          "roof:colour": "#6B7F6B"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "2-эт. общественное/торговое здание: большие витрины, зелёные панели, металлический козырёк, парковка; табличка не читается, в паспортах МКД нет",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456825",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3371863,
+              57.5557827
+            ],
+            [
+              38.3372195,
+              57.5559023
+            ],
+            [
+              38.3379759,
+              57.5558419
+            ],
+            [
+              38.3379427,
+              57.5557223
+            ],
+            [
+              38.3371863,
+              57.5557827
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456825",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": "Кирпич",
+        "building_colour": "#B9B9B1",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": null,
+        "panorama_ref": "1302430287_653704437_23_1747309982",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "1.0",
+          "height": "12.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#B9B9B1",
+          "roof:colour": "#3F7F5F",
+          "addr:housenumber": "13",
+          "addr:place": "посёлок Зелёная Роща"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": "посёлок Зелёная Роща",
+          "street": null,
+          "housenumber": "13",
+          "label": "посёлок Зелёная Роща, д. 13"
+        },
+        "passport_house": "13",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-13/",
+        "cadastre": "76:16:010101:1109",
+        "confidence": "high",
+        "note": "чёрная надпись «13» на стене; 4 жилых этажа + цоколь, серый силикат, оранжевые ромбы, зелёная крыша; паспорт 13 (4 эт. + подвал, 2 подъезда) совпадает",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456826",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3366472,
+              57.5555036
+            ],
+            [
+              38.3366899,
+              57.5556314
+            ],
+            [
+              38.3374221,
+              57.5555609
+            ],
+            [
+              38.3373794,
+              57.5554331
+            ],
+            [
+              38.3366472,
+              57.5555036
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456826",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#B9B9B1",
+        "roof_colour": "#5A4A42",
+        "facade_ref": null,
+        "panorama_ref": "1302430287_653704437_23_1747309982",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "0.0",
+          "height": "12.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#B9B9B1",
+          "roof:colour": "#5A4A42",
+          "addr:housenumber": "16",
+          "addr:place": "посёлок Зелёная Роща"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": "посёлок Зелёная Роща",
+          "street": null,
+          "housenumber": "16",
+          "label": "посёлок Зелёная Роща, д. 16"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "high",
+        "note": "синяя табличка «16» и объявление «подъезд №2 кв 17–32»: 16 квартир на подъезд → 4 этажа; 3 подъезда, серый силикат, оранжевые ромбы; паспорта дома 16 нет",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456827",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3355796,
+              57.5555885
+            ],
+            [
+              38.3356239,
+              57.5557204
+            ],
+            [
+              38.3364286,
+              57.5556427
+            ],
+            [
+              38.3363843,
+              57.5555108
+            ],
+            [
+              38.3355796,
+              57.5555885
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456827",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 13.0,
+        "height": 13.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#C97F7F",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": null,
+        "panorama_ref": "1302424242_653706931_23_1747309891",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "1.0",
+          "height": "13.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#C97F7F",
+          "roof:colour": "#3F7F5F",
+          "addr:housenumber": "18"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": null,
+          "housenumber": "18",
+          "label": "д. 18"
+        },
+        "passport_house": "18",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-18/",
+        "cadastre": null,
+        "confidence": "high",
+        "note": "панорама: 4 жилых этажа + цоколь, розовый кирпич, зелёная крыша; паспорт 3 этажа — занижен",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456828",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3345175,
+              57.5556921
+            ],
+            [
+              38.3345538,
+              57.5558024
+            ],
+            [
+              38.3353585,
+              57.5557261
+            ],
+            [
+              38.3353221,
+              57.5556158
+            ],
+            [
+              38.3345175,
+              57.5556921
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456828",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 9.0,
+        "height": 9.0,
+        "levels": 3.0,
+        "building_levels": 3.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": "brick",
+        "wall_material_ru": "Кирпич",
+        "building_colour": "#C97F7F",
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302418916_653703012_23_1747309674",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "3.0",
+          "building:levels:underground": "1.0",
+          "height": "9.0",
+          "building:material": "brick",
+          "building:colour": "#C97F7F",
+          "addr:housenumber": "18А"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": null,
+          "housenumber": "18А",
+          "label": "д. 18А"
+        },
+        "passport_house": "18 лит. A",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-18-liter-a/",
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "3 этажа + подвал, розово-кирпичный с серой плиткой; фасад частично виден",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "roof_material",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456829",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.333399,
+              57.5556288
+            ],
+            [
+              38.3334399,
+              57.5557641
+            ],
+            [
+              38.33425,
+              57.5556936
+            ],
+            [
+              38.334209,
+              57.5555583
+            ],
+            [
+              38.333399,
+              57.5556288
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456829",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 1.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": "Кирпич",
+        "building_colour": "#C97F7F",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": null,
+        "panorama_ref": "1302415944_653702765_23_1747309654",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "4.0",
+          "building:levels:underground": "1.0",
+          "height": "12.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#C97F7F",
+          "roof:colour": "#3F7F5F",
+          "addr:housenumber": "19"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": null,
+          "housenumber": "19",
+          "label": "д. 19"
+        },
+        "passport_house": "19",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-19/",
+        "cadastre": "76:16:010119:182",
+        "confidence": "high",
+        "note": "4 жилых этажа + подвал, розово-кирпичный, зелёная крыша; паспорт 4 этажа + подвал",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738456830",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3358237,
+              57.5551525
+            ],
+            [
+              38.3358603,
+              57.5552661
+            ],
+            [
+              38.3366516,
+              57.5551928
+            ],
+            [
+              38.336615,
+              57.5550791
+            ],
+            [
+              38.3358237,
+              57.5551525
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738456830",
+        "osm_type": "way",
+        "building": "apartments",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 12.0,
+        "height": 12.0,
+        "levels": 4.0,
+        "building_levels": 4.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#C97F7F",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": null,
+        "panorama_ref": "1302427527_653707620_23_1747309875",
+        "osm_tags": {
+          "building": "apartments",
+          "building:levels": "4.0",
+          "building:levels:underground": "0.0",
+          "height": "12.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#C97F7F",
+          "roof:colour": "#3F7F5F",
+          "addr:housenumber": "17"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation",
+          "pano"
+        ],
+        "addr": {
+          "place": null,
+          "street": null,
+          "housenumber": "17",
+          "label": "д. 17"
+        },
+        "passport_house": "17",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-17/",
+        "cadastre": "76:16:010119:241",
+        "confidence": "high",
+        "note": "4 жилых этажа, розово-кирпичный, зелёная крыша, арочный вход и пандус; паспорт 4 этажа",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738463416",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3345255,
+              57.5566648
+            ],
+            [
+              38.3345953,
+              57.5568792
+            ],
+            [
+              38.3347735,
+              57.5568625
+            ],
+            [
+              38.3347038,
+              57.5566481
+            ],
+            [
+              38.3345255,
+              57.5566648
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738463416",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 3.5,
+        "height": 3.5,
+        "levels": 1.0,
+        "building_levels": 1.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#E8E0D0",
+        "roof_colour": "#8B4A3A",
+        "facade_ref": null,
+        "panorama_ref": "1302417243_653695480_23_1747309632",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "1.0",
+          "building:levels:underground": "0.0",
+          "height": "3.5",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#E8E0D0",
+          "roof:colour": "#8B4A3A"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "1-эт. белый кирпичный дом, красные угловые вставки, красная металлическая крыша, чердачный фронтон, палисадник, знак «дети»",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738463418",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3337182,
+              57.5567166
+            ],
+            [
+              38.333737,
+              57.5569324
+            ],
+            [
+              38.3339101,
+              57.5569281
+            ],
+            [
+              38.3338913,
+              57.5567123
+            ],
+            [
+              38.3337182,
+              57.5567166
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738463418",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 4.0,
+        "height": 4.0,
+        "levels": 1.0,
+        "building_levels": 1.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "wood",
+        "wall_material_ru": null,
+        "building_colour": "#D0D0C8",
+        "roof_colour": "#3F7F5F",
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "1.0",
+          "building:levels:underground": "0.0",
+          "height": "4.0",
+          "roof:material": "metal",
+          "building:material": "wood",
+          "building:colour": "#D0D0C8",
+          "roof:colour": "#3F7F5F"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "пара к 417: 1,5-эт. серый дом, зелёная крыша, чердачное окно, красное кирпичное крыльцо",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "738524081",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3410996,
+              57.5565238
+            ],
+            [
+              38.3408318,
+              57.5566056
+            ],
+            [
+              38.341084,
+              57.556843
+            ],
+            [
+              38.3413517,
+              57.5567612
+            ],
+            [
+              38.3410996,
+              57.5565238
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "738524081",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302453459_653698502_23_1747309580",
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232718",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3397532,
+              57.555886
+            ],
+            [
+              38.3398474,
+              57.5558713
+            ],
+            [
+              38.3397244,
+              57.5556448
+            ],
+            [
+              38.3396302,
+              57.5556595
+            ],
+            [
+              38.3397532,
+              57.555886
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232718",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232719",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3401116,
+              57.5557459
+            ],
+            [
+              38.3402774,
+              57.5557089
+            ],
+            [
+              38.340182,
+              57.5555857
+            ],
+            [
+              38.3400162,
+              57.5556226
+            ],
+            [
+              38.3401116,
+              57.5557459
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232719",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302454113_653706305_23_1747309395",
+        "osm_tags": {
+          "building": "yes"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232720",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3393292,
+              57.5560881
+            ],
+            [
+              38.3395453,
+              57.556073
+            ],
+            [
+              38.3395092,
+              57.5559239
+            ],
+            [
+              38.3392931,
+              57.555939
+            ],
+            [
+              38.3393292,
+              57.5560881
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232720",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 6.5,
+        "height": 6.5,
+        "levels": 2.0,
+        "building_levels": 2.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#E8E0D0",
+        "roof_colour": "#8A8A8A",
+        "facade_ref": null,
+        "panorama_ref": "1302446118_653696652_23_1747309589",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "2.0",
+          "building:levels:underground": "0.0",
+          "height": "6.5",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#E8E0D0",
+          "roof:colour": "#8A8A8A"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "2-эт. белый кирпич с красными арочными наличниками и ромбами, серый вальмовый roof, центральный dormer, 4 окна на этаж",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232721",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3388042,
+              57.5561289
+            ],
+            [
+              38.3390203,
+              57.5561138
+            ],
+            [
+              38.3389843,
+              57.5559647
+            ],
+            [
+              38.3387682,
+              57.5559798
+            ],
+            [
+              38.3388042,
+              57.5561289
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232721",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 6.5,
+        "height": 6.5,
+        "levels": 2.0,
+        "building_levels": 2.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#E8E0D0",
+        "roof_colour": "#8A8A8A",
+        "facade_ref": null,
+        "panorama_ref": "1302443054_653695855_23_1747309591",
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "2.0",
+          "building:levels:underground": "0.0",
+          "height": "6.5",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#E8E0D0",
+          "roof:colour": "#8A8A8A"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation",
+          "pano"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "пара к 720: 2-эт. светлый дом, серый вальмовый roof, небольшой dormer, 2 окна на этаж",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232722",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3389745,
+              57.5547469
+            ],
+            [
+              38.3390917,
+              57.5547311
+            ],
+            [
+              38.3390379,
+              57.5546159
+            ],
+            [
+              38.3389207,
+              57.5546316
+            ],
+            [
+              38.3389745,
+              57.5547469
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232722",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": "1302448454_653717220_23_1747309386",
+        "osm_tags": {
+          "building": "yes",
+          "addr:housenumber": "35",
+          "addr:place": "Зелёная Роща"
+        },
+        "source": "osm",
+        "sources": [
+          "osm",
+          "pano"
+        ],
+        "addr": {
+          "place": "Зелёная Роща",
+          "street": null,
+          "housenumber": "35",
+          "label": "Зелёная Роща, д. 35"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": false,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "facade"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232723",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.338516,
+              57.5555056
+            ],
+            [
+              38.3387322,
+              57.5554847
+            ],
+            [
+              38.3387064,
+              57.5554075
+            ],
+            [
+              38.3384902,
+              57.5554283
+            ],
+            [
+              38.338516,
+              57.5555056
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232723",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 4.0,
+        "height": 4.0,
+        "levels": 1.0,
+        "building_levels": 1.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": "metal",
+        "roof_material_ru": "металл",
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#D9C9A5",
+        "roof_colour": "#6B4A3A",
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "1.0",
+          "building:levels:underground": "0.0",
+          "height": "4.0",
+          "roof:material": "metal",
+          "building:material": "brick",
+          "building:colour": "#D9C9A5",
+          "roof:colour": "#6B4A3A"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation"
+        ],
+        "addr": null,
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "1,5-эт. бежевый дом с коричневой крышей и двумя трубами; перед ним зелёный сарай/гараж",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": false,
+        "gap_wall_material": false,
+        "gap_addr": true,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "roof_type",
+          "addr",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232724",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3380013,
+              57.5554993
+            ],
+            [
+              38.3382175,
+              57.5554785
+            ],
+            [
+              38.3381917,
+              57.5554013
+            ],
+            [
+              38.3379755,
+              57.5554221
+            ],
+            [
+              38.3380013,
+              57.5554993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232724",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "apartments",
+        "use": "apartments",
+        "height_m": 6.0,
+        "height": 6.0,
+        "levels": 2.0,
+        "building_levels": 2.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#D9C9A5",
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "2.0",
+          "building:levels:underground": "0.0",
+          "height": "6.0",
+          "building:material": "brick",
+          "building:colour": "#D9C9A5",
+          "addr:housenumber": "27",
+          "addr:place": "Зелёная Роща"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "passport",
+          "observation"
+        ],
+        "addr": {
+          "place": "Зелёная Роща",
+          "street": null,
+          "housenumber": "27",
+          "label": "Зелёная Роща, д. 27"
+        },
+        "passport_house": "27",
+        "passport_url": "https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/ul-bez-nazvaniya/152613-obl-yaroslavskaya-r-n-uglichskij-p-zelenaya-roscha-d-27/",
+        "cadastre": "76:16:010119:230",
+        "confidence": "high",
+        "note": "2-эт. бежевый кирпичный дом с оранжевыми наличниками; паспорт 2 этажа",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "roof_type",
+          "roof_material",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232725",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3387868,
+              57.5550478
+            ],
+            [
+              38.3389469,
+              57.5550324
+            ],
+            [
+              38.3389143,
+              57.5549348
+            ],
+            [
+              38.3387541,
+              57.5549502
+            ],
+            [
+              38.3387868,
+              57.5550478
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232725",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "addr:housenumber": "34",
+          "addr:place": "Зелёная Роща"
+        },
+        "source": "osm",
+        "sources": [
+          "osm"
+        ],
+        "addr": {
+          "place": "Зелёная Роща",
+          "street": null,
+          "housenumber": "34",
+          "label": "Зелёная Роща, д. 34"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232726",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3383158,
+              57.5550947
+            ],
+            [
+              38.3384759,
+              57.5550793
+            ],
+            [
+              38.3384433,
+              57.5549818
+            ],
+            [
+              38.3382832,
+              57.5549972
+            ],
+            [
+              38.3383158,
+              57.5550947
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232726",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": null,
+        "height": null,
+        "levels": null,
+        "building_levels": null,
+        "levels_underground": null,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": null,
+        "wall_material_ru": null,
+        "building_colour": null,
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "addr:housenumber": "33",
+          "addr:place": "Зелёная Роща"
+        },
+        "source": "osm",
+        "sources": [
+          "osm"
+        ],
+        "addr": {
+          "place": "Зелёная Роща",
+          "street": null,
+          "housenumber": "33",
+          "label": "Зелёная Роща, д. 33"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": null,
+        "note": null,
+        "gap_footprint": false,
+        "gap_height": true,
+        "gap_levels": true,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": true,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "height",
+          "levels",
+          "roof_type",
+          "roof_material",
+          "wall_material",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1380232727",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.3378521,
+              57.5551432
+            ],
+            [
+              38.3380122,
+              57.5551278
+            ],
+            [
+              38.3379796,
+              57.5550302
+            ],
+            [
+              38.3378194,
+              57.5550456
+            ],
+            [
+              38.3378521,
+              57.5551432
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "building_id": "1380232727",
+        "osm_type": "way",
+        "building": "yes",
+        "building_use": "residential",
+        "use": "residential",
+        "height_m": 9.0,
+        "height": 9.0,
+        "levels": 3.0,
+        "building_levels": 3.0,
+        "levels_underground": 0.0,
+        "roof_type": null,
+        "roof_shape": null,
+        "roof_material": null,
+        "roof_material_ru": null,
+        "wall_material": "brick",
+        "wall_material_ru": null,
+        "building_colour": "#B9B9B1",
+        "roof_colour": null,
+        "facade_ref": null,
+        "panorama_ref": null,
+        "osm_tags": {
+          "building": "yes",
+          "building:levels": "3.0",
+          "building:levels:underground": "0.0",
+          "height": "9.0",
+          "building:material": "brick",
+          "building:colour": "#B9B9B1",
+          "addr:housenumber": "32",
+          "addr:place": "Зелёная Роща"
+        },
+        "source": "observation",
+        "sources": [
+          "osm",
+          "observation"
+        ],
+        "addr": {
+          "place": "Зелёная Роща",
+          "street": null,
+          "housenumber": "32",
+          "label": "Зелёная Роща, д. 32"
+        },
+        "passport_house": null,
+        "passport_url": null,
+        "cadastre": null,
+        "confidence": "medium",
+        "note": "фасад показывает 3 ряда окон; в OSM стоит 2 этажа — нужна проверка по месту",
+        "gap_footprint": false,
+        "gap_height": false,
+        "gap_levels": false,
+        "gap_roof_type": true,
+        "gap_roof_material": true,
+        "gap_wall_material": false,
+        "gap_addr": false,
+        "gap_facade": true,
+        "gap_panorama": true,
+        "gaps": [
+          "roof_type",
+          "roof_material",
+          "facade",
+          "panorama"
+        ],
+        "unresolved": true
+      }
+    }
+  ]
+}
