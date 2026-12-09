@@ -1,23 +1,36 @@
+# Tag-only release build. Intentionally not triggered on push/PR to main
+# (avoids burning Actions minutes on every agent branch).
 name: Release
 
 on:
   push:
     tags:
       - 'v*'
+  # Manual re-run without pushing a new tag.
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
 
+      # GDScript-only project: standard (non-.NET) editor is enough and smaller.
+      # chickensoft-games/setup-godot caches downloads when cache: true (default).
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          godot-version: "4.3"
-          export-templates: "4.3"
+          version: "4.7.2"
+          use-dotnet: false
+          include-templates: true
+          cache: true
 
       - name: Build Windows
         run: |

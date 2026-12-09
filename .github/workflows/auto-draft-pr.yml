@@ -1,0 +1,85 @@
+# Opens a draft PR when a task branch `cursor/**` is pushed.
+# Does not run on `main`. Idempotent: skips if a PR for the branch already exists.
+name: Auto Draft PR
+
+on:
+  push:
+    branches:
+      - 'cursor/**'
+
+concurrency:
+  group: auto-draft-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-draft:
+    name: Open draft pull request
+    # Hard guard: never open PRs from main (branch filter already excludes it).
+    if: github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/cursor/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create draft PR if none exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if [ "$BRANCH" = "main" ]; then
+            echo "Skip: refusing to open a PR for main"
+            exit 0
+          fi
+
+          if gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq 'length' | grep -qx '0'; then
+            :
+          else
+            echo "Open PR already exists for branch $BRANCH — skip"
+            gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number,url,isDraft
+            exit 0
+          fi
+
+          TITLE="$(git log -1 --pretty=%s | head -c 200)"
+          if [ -z "$TITLE" ]; then
+            TITLE="WIP: ${BRANCH}"
+          fi
+
+          BODY="$(cat <<'EOF'
+          ## Краткое описание / Short summary (RU)
+
+          <!-- 1–3 предложения: что изменилось и зачем -->
+
+          ## Short summary (EN)
+
+          <!-- 1–3 sentences: what changed and why -->
+
+          ## Проверка / Verification
+
+          - [ ] `godot --headless --path .` без ошибок / without errors
+
+          ---
+          _Draft PR opened automatically on push of a `cursor/**` branch. Not opened for `main`._
+          EOF
+          )"
+          # Strip leading indentation from the heredoc for readable PR bodies.
+          BODY="$(printf '%s\n' "$BODY" | sed -e 's/^          //')"
+
+          gh pr create \
+            --repo "$REPO" \
+            --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "$TITLE" \
+            --body "$BODY"
+
+          echo "Draft PR created for $BRANCH"
