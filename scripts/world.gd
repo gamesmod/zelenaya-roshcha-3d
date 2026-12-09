@@ -249,11 +249,10 @@ func _chunk_of(p: Vector2) -> Vector2i:
     var y := clampi(int(floor((p.y - origin.y) / CHUNK)), 0, ny - 1)
     return Vector2i(x, y)
 
-## Рамка мира — прямоугольник [world] project.godot (границы Яндекса, см.
-## docs/bbox.md). Объекты за рамкой не строим: подложка и чанки кончаются на
-## границе, и здания Углича/соседних деревень висели бы в пустоте.
+## Рамка мира — полигон data/world_boundary.geojson (река ∩ панорамы), AABB в
+## [world] для тайлов/чанков. Объекты вне полигона не строим.
 func _in_frame(p: Vector2) -> bool:
-    return absf(p.x) <= WorldConfig.extent_m.x * 0.5 and absf(p.y) <= WorldConfig.extent_m.y * 0.5
+    return WorldConfig.contains_local(p)
 
 func _chunks_for_rect(rect: Rect2) -> Array:
     var out: Array = []
