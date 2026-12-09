@@ -121,11 +121,31 @@ Endpoint метаданных: `https://api-maps.yandex.ru/services/panoramas/1.
 - `--in-place` заменяет `data/area.osm` с резервной копией
   `data/area.osm.bak`; без флага исходник не меняется.
 
+Адреса добавляются только с `--set-addresses` и только для наблюдений с флагом
+`set_addr`. Сейчас так отмечены дома 5, 13 и 16. Дома 13 и 15 имеют четыре
+надземных этажа и цоколь; цоколь хранится отдельно от жилой этажности.
+
 Примеры:
 
 ```
 python scripts/osm_update_heights.py --init-observations
-python scripts/osm_update_heights.py --dry-run
-python scripts/osm_update_heights.py
-python scripts/osm_update_heights.py --in-place
+python scripts/osm_update_heights.py --dry-run --set-addresses
+python scripts/osm_update_heights.py --set-addresses
+python scripts/osm_update_heights.py --in-place --set-addresses
 ```
+
+## Анализ оставшихся зданий
+
+[Отчёт по 17 зданиям](pano_tour/unmatched_buildings.md) содержит сопоставление
+панорам, OSM и паспортов, оценки этажности и заметки для 3D-модели. Выводы о
+корпусе 738456820, здании 8А, домах 33–35 и way 1380232718/19 обозначены
+как гипотезы там, где фасады закрыты деревьями или различимы только на
+спутниковом снимке.
+
+- [Карта зданий и точек панорамного тура](pano_tour/unmatched/map.jpg).
+- [Спутниковый снимок z19 с OSM-контурами](pano_tour/unmatched/sat_z19.jpg).
+- [Отчёт о локальных OSM-правках](pano_tour/osm_update_report.md) и
+  [таблица изменений](pano_tour/osm_updates.csv).
+
+Правки подготовлены в `data/area_updated.osm` и `data/area_updates.osmChange`.
+Исходный `data/area.osm` не заменён, изменения в OpenStreetMap не загружались.

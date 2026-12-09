@@ -54,3 +54,17 @@
 - `data/area_updated.osm` — обновлённая выгрузка.
 - `data/area_updates.osmChange` — изменения для JOSM.
 - `docs/pano_tour/osm_updates.csv` — таблица правок.
+
+## Результат загрузки в OSM
+
+Changeset [193068055](https://www.openstreetmap.org/changeset/193068055) пользователя `gamesmod` содержит 20 изменённых ways; создан 9 декабря 2026 года в 16:14:46 UTC и закрыт через секунду. [1]
+
+Скачанный серверный diff совпадает с `data/area_updates_current.osmChange` по всем 20 ways, наборам тегов и ссылкам на узлы. Версии каждого way увеличились на единицу; геометрия не менялась. [2] В way 738456821 сохранено `addr:place=посёлок Зелёная Роща`; в way 738456826 включено `addr:housenumber=16` по подтверждению пользователя, что номер — физическая табличка.
+
+В changeset отсутствуют теги `comment` и `source`. Он уже закрыт, а OSM API отклоняет изменение тегов закрытого changeset с HTTP 409; метаданные задним числом не добавлялись. [3] Исходный `data/area.osm` не изменялся.
+
+## Источники
+
+[1]: https://api.openstreetmap.org/api/0.6/changeset/193068055 "OSM API changeset 193068055"
+[2]: https://api.openstreetmap.org/api/0.6/changeset/193068055/download "OSM API diff for changeset 193068055"
+[3]: https://wiki.openstreetmap.org/wiki/API_v0.6 "OpenStreetMap API v0.6 changeset documentation"
