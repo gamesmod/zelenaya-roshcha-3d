@@ -22,16 +22,14 @@ browser:
 1. Log in at https://www.openstreetmap.org/login
 2. Open https://www.openstreetmap.org/oauth2/applications/new
 3. **Name:** `zelenaya-roshcha-3d` (GitHub repo name; not the village display name)
-4. **Redirect URI — paste exactly (one line; as registered by Vadim):**
+4. **Redirect URI — paste exactly (as registered by Vadim):**
 
    ```
-   http://127.0.0.1/
+   urn:ietf:wg:oauth:2.0:oob
    ```
 
-   **Do not** use `urn:ietf:wg:oauth:2.0:oob` — the OSM register form rejects it
-   with «должен содержать схему» (URL field only accepts `http`/`https` schemes).
-   **Do not** use `http://localhost/…` — only `http://127.0.0.1/…` is allowed
-   without HTTPS (OSM wiki / website rules).
+   (If a given browser/form rejects `urn:`, fallback `http://127.0.0.1/` is
+   also wiki-allowed — keep authorize/exchange redirect identical to the app.)
 
 5. **Confidential application:** optional (PKCE works without a secret)
 6. **Scopes — check ONLY these two** (uncheck all others):
@@ -49,7 +47,7 @@ Store locally (gitignored), either:
 export OSM_OAUTH_CLIENT_ID='…'
 export OSM_OAUTH_CLIENT_SECRET='…'   # only if confidential
 # Exact value required (as registered on the OSM app):
-export OSM_OAUTH_REDIRECT_URI='http://127.0.0.1/'
+export OSM_OAUTH_REDIRECT_URI='urn:ietf:wg:oauth:2.0:oob'
 ```
 
 or `.osm_oauth_app.json` in the repo root:
@@ -58,7 +56,7 @@ or `.osm_oauth_app.json` in the repo root:
 {
   "client_id": "…",
   "client_secret": "…",
-  "redirect_uri": "http://127.0.0.1/"
+  "redirect_uri": "urn:ietf:wg:oauth:2.0:oob"
 }
 ```
 
@@ -75,8 +73,7 @@ Then:
 1. Open the printed authorize URL while logged into the editing OSM account.
 2. Confirm scopes `write_api` and `read_prefs` only.
 3. Click **Authorize**.
-4. Browser redirects to `http://127.0.0.1/?code=…`
-   (page may fail to load — that is OK). Copy the `code` query parameter.
+4. OSM shows an authorization **code** on the page (oob). Copy that code.
 5. Exchange (writes `.osm_token` **and** `.env` `OSM_OAUTH_TOKEN=…`; does **not** print the token):
 
 ```bash

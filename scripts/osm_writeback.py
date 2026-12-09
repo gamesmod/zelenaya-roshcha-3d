@@ -22,9 +22,7 @@ OAuth endpoints (production)
   Authorize: https://www.openstreetmap.org/oauth2/authorize
   Token:     https://www.openstreetmap.org/oauth2/token
   Scopes:    write_api read_prefs
-  Redirect:  http://127.0.0.1/
-             (as registered on OSM app; form rejects urn:…oob with
-              «должен содержать схему»; no localhost hostname)
+  Redirect:  urn:ietf:wg:oauth:2.0:oob  (as registered on OSM app)
 
 Client id/secret: env OSM_OAUTH_CLIENT_ID / OSM_OAUTH_CLIENT_SECRET
   или gitignored `.osm_oauth_app.json` — регистрирует владелец аккаунта OSM.
@@ -61,13 +59,8 @@ APP_PATH = ROOT / ".osm_oauth_app.json"
 DEFAULT_API = "https://api.openstreetmap.org/api/0.6"
 OAUTH_AUTHORIZE = "https://www.openstreetmap.org/oauth2/authorize"
 OAUTH_TOKEN = "https://www.openstreetmap.org/oauth2/token"
-# OSM website form validates http(s) schemes only — urn:ietf:wg:oauth:2.0:oob
-# is rejected («должен содержать схему»). Use loopback HTTP (wiki-allowed).
-# Vadim registered exactly this redirect on the OSM app:
-DEFAULT_REDIRECT = "http://127.0.0.1/"
-OAUTH_LOOPBACK_HOST = "127.0.0.1"
-OAUTH_LOOPBACK_PORT = 80
-OAUTH_LOOPBACK_PATH = "/"
+# Vadim registered this redirect successfully on the OSM app:
+DEFAULT_REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
 SCOPES = "write_api read_prefs"
 OAUTH_APP_NAME = "zelenaya-roshcha-3d"  # GitHub repo name; not the village display name
 GENERATOR = "zelenaya-roshcha-osm-writeback/0.2"
@@ -213,21 +206,15 @@ def load_oauth_app() -> dict[str, str]:
         or file_cfg.get("redirect_uri")
         or DEFAULT_REDIRECT
     ).strip()
-    # Must be http://127.0.0.1/… (no localhost hostname; no urn:).
-    if redirect_uri.startswith("urn:"):
-        print(
-            "WARNING: OSM register form rejects urn: redirects "
-            f"(«должен содержать схему»). Use {DEFAULT_REDIRECT!r}.",
-            file=sys.stderr,
-        )
-        redirect_uri = DEFAULT_REDIRECT
-    elif not (
-        redirect_uri == "http://127.0.0.1/"
-        or redirect_uri.startswith("http://127.0.0.1/")
-    ):
+    # Prefer the registered app redirect (oob). Allow loopback http://127.0.0.1/…
+    # only if explicitly set to match an alternate registered URI.
+    allowed = redirect_uri == DEFAULT_REDIRECT or redirect_uri.startswith(
+        "http://127.0.0.1/"
+    ) or redirect_uri == "http://127.0.0.1/"
+    if not allowed:
         print(
             f"WARNING: redirect_uri should be {DEFAULT_REDIRECT!r} "
-            "(exact value registered on the OSM app). Using project default.",
+            "(as registered on the OSM app). Using project default.",
             file=sys.stderr,
         )
         redirect_uri = DEFAULT_REDIRECT
@@ -358,9 +345,8 @@ def print_browser_steps(authorize_url: str, app: dict[str, str]) -> None:
     print("2. Confirm scopes: write_api, read_prefs.")
     print("3. Click Authorize.")
     print(
-        "4. Browser goes to "
-        f"{app['redirect_uri']}?code=… "
-        "(page may not load — OK). Copy the code= value from the address bar."
+        "4. OSM shows an authorization code on the page (oob flow). "
+        "Copy that code (not a token)."
     )
     print("5. Exchange (token is written to .osm_token, never printed):")
     print("   python3 scripts/osm_writeback.py --exchange-code 'PASTE_CODE'")
@@ -379,8 +365,6 @@ def print_register_steps() -> None:
     print(f"3. Name: {OAUTH_APP_NAME}  (GitHub repo name)")
     print(f"4. Redirect URI — paste EXACTLY (one line):")
     print(f"     {DEFAULT_REDIRECT}")
-    print("   Do NOT use urn:ietf:wg:oauth:2.0:oob — OSM form rejects it")
-    print("   («должен содержать схему»). Do NOT use localhost hostname.")
     print("5. Confidential application: optional (CLI can use PKCE without secret).")
     print("6. Scopes: check ONLY these two — uncheck everything else:")
     print("     • write_api   (modify the map)")
