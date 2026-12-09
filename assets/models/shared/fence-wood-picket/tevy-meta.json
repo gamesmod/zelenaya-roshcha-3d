@@ -1,0 +1,40 @@
+{
+  "name": "Diagonal Roundpole Fence",
+  "slug": "roundpole-fence",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/roundpole-fence",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "triangles_by_lod": {
+    "lod0": 4806,
+    "lod1": 1860,
+    "lod2": 208
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 637588,
+      "sha256": "1d046d37bdaea1f1794de77ca1ed9365ff7c934f672403f9348d844616906c35",
+      "sha256_expected": "1d046d37bdaea1f1794de77ca1ed9365ff7c934f672403f9348d844616906c35",
+      "match": true
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 206304,
+      "sha256": "dc4f41b38aa04b44f58943b1086e31d52c04bcea64c5448133130c38ed69017b",
+      "sha256_expected": "dc4f41b38aa04b44f58943b1086e31d52c04bcea64c5448133130c38ed69017b",
+      "match": true
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 63188,
+      "sha256": "d29d32872efd00417da1cdbd90d7906fb5cdd6a7ae1b3c35a9d0bed359b60bb4",
+      "sha256_expected": "d29d32872efd00417da1cdbd90d7906fb5cdd6a7ae1b3c35a9d0bed359b60bb4",
+      "match": true
+    }
+  ]
+}

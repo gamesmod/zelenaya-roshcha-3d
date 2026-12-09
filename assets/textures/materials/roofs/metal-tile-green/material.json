@@ -1,0 +1,15 @@
+{
+  "key": "roofs/metal-tile-green",
+  "match": {
+    "osm_roof_material": ["metal"],
+    "osm_roof_colour": ["#3F7F5F"],
+    "visual": "зелёная металлочерепица / металлическая крыша"
+  },
+  "used_by_examples": ["5", "13", "17", "18", "19"],
+  "maps": {
+    "albedo": "albedo.png"
+  },
+  "license": "procedural-internal",
+  "style": "half-life/stalker-realistic",
+  "reuse_rule": "Один ключ на все здания с metal+#3F7F5F; мансарда дома 5 использует этот же ключ"
+}

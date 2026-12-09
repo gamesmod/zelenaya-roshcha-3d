@@ -1,0 +1,14 @@
+# Assets
+
+Структура ассетов для FPS «Зелёная Роща». Полный план: см. store-doc `docs/assets-folder-plan.md` (координаторский store).
+
+- `textures/`, `models/`, `tiles/` — source + `lod0..2` (LOD выбирает код, не отдельные паки).
+- `textures/materials/` — **общие** материалы по ключу (reuse: один тип крыши/стены → один каталог).
+- `houses/house-NN/` — паспортные ссылки и references, без дублей текстур.
+- `panoramas/` — геопривязанный слой точек Яндекса (`lat`/`lon` → `WorldConfig.project`).
+- `licenses/` — атрибуция до коммита новых файлов.
+
+Существующие `og-terminal.png` / `make_og.py` сохранены.
+
+Пилот сейчас: дом 5 (мансарда: зелёные скаты + белые дормеры/сайдинг; силикатный кирпич), точка панорамы №43, sat research `tiles/sources/house5/`, **CC0 rural props** в `models/shared/{bench,bin,phone-booth,fence,gate,well}/` (1k / tevy LOD; см. `licenses/external-props.md`).  
+Пересмотр мансарды / sat / props: store `docs/house5-mansard-pano.md`.

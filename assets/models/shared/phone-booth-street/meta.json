@@ -1,0 +1,26 @@
+{
+  "key": "phone-booth-street",
+  "role": "телефонная будка",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "telephone-booth",
+    "name": "Street Telephone Booth",
+    "url": "https://tevy.dev/models/telephone-booth",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod1": 10245,
+    "lod2": 2907
+  },
+  "notes": "lod0 (~14MB / 31k tris) не взят — только lod1+lod2 (LOD-appropriate)."
+}

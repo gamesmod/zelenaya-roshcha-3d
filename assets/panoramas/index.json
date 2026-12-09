@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source_canon": "data/pano/panoramas.json",
+  "projection": {
+    "method": "WorldConfig.project(lat, lon)",
+    "scene_xyz": "Vector3(local.x, eye_height_m, -local.y)",
+    "do_not_use_directly": ["x_m", "y_m"],
+    "yaw_from": "fposmod(origin[0] + 180.0, 360.0)",
+    "notes": "x_m/y_m — equirectapprox pano_scan.py от LAT0,LON0=(57.556,38.3355), не web_mercator рамки"
+  },
+  "license": "© Яндекс; see assets/licenses/yandex-panoramas.md",
+  "points": [
+    {
+      "num": 43,
+      "oid": "1302429661_653696860_23_1747309610",
+      "lat": 57.5564408783,
+      "lon": 38.3367862951,
+      "imageId": "KdZftqHwigp8",
+      "origin": [99.93, 27.3811],
+      "yaw_deg": 279.93,
+      "scan_x_m": 76.82,
+      "scan_y_m": 49.08,
+      "linked_way": "738456821",
+      "linked_addr": "5",
+      "facade_ref": "panoramas/references/house5_facade.png",
+      "meta": "points/43/meta.json"
+    }
+  ]
+}
