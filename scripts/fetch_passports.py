@@ -198,12 +198,12 @@ def fetch(slug):
         # и ЕГРН показывают надземные этажи, а подвал указан отдельно.
         above = floors_alt
 
+    # Один год: постройка → ввод → те же поля из alt-источника. year_built_alt не храним.
     return {
         "house": addr_from_slug(slug),
         "url": url,
         "address": addr or addr_alt,
-        "year_built": yb or year,
-        "year_built_alt": (yb_alt or year_alt) or None,
+        "year_built": yb or year or yb_alt or year_alt,
         "floors": floors,
         "floors_alt": floors_alt,
         "floors_underground": underground,
