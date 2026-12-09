@@ -1,0 +1,138 @@
+# Сборка и публикация релиза «Зелёная Роща 3D».
+# Запуск: тег v* (например v0.2.0) или Actions → Release → Run workflow.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Создать GitHub Release (нужен tag_name)"
+        type: boolean
+        default: false
+      tag_name:
+        description: "Имя тега/релиза, например v0.2.0-dev.1"
+        type: string
+        required: false
+        default: ""
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    name: Export ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            preset: Windows Desktop
+            out: releases/ZelenayaRoshcha3D.exe
+            artifact: ZelenayaRoshcha3D-windows
+          - os: ubuntu-latest
+            label: Linux
+            preset: Linux
+            out: releases/ZelenayaRoshcha3D.x86_64
+            artifact: ZelenayaRoshcha3D-linux
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot ${{ env.GODOT_VERSION }}
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Strip MCP autoload (addon is gitignored)
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path("project.godot")
+          text = path.read_text(encoding="utf-8")
+          out = []
+          for line in text.splitlines(True):
+              if "MCPRuntimeServer" in line:
+                  continue
+              if "godot_mcp_toolkit/plugin.cfg" in line:
+                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg", ', "")
+                  line = line.replace(', "res://addons/godot_mcp_toolkit/plugin.cfg"', "")
+                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg"', "")
+              out.append(line)
+          path.write_text("".join(out), encoding="utf-8")
+          print("project.godot: MCP autoload/plugin removed for CI")
+          PY
+
+      - name: Import project
+        shell: bash
+        run: |
+          mkdir -p releases
+          godot --headless --path . --import || true
+
+      - name: Export ${{ matrix.preset }}
+        shell: bash
+        run: |
+          mkdir -p releases
+          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}"
+          ls -la releases
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.out }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: export
+    runs-on: ubuntu-latest
+    if: >
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' &&
+       inputs.create_release == true &&
+       inputs.tag_name != '')
+    steps:
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: ZelenayaRoshcha3D-windows
+          path: dist
+
+      - name: Download Linux build
+        uses: actions/download-artifact@v4
+        with:
+          name: ZelenayaRoshcha3D-linux
+          path: dist
+
+      - name: Make Linux binary executable
+        run: chmod +x dist/ZelenayaRoshcha3D.x86_64
+
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          name: Зелёная Роща 3D ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          draft: ${{ github.event_name == 'workflow_dispatch' }}
+          generate_release_notes: true
+          files: |
+            dist/ZelenayaRoshcha3D.exe
+            dist/ZelenayaRoshcha3D.x86_64
+          body: |
+            Сборки: Windows x86_64 (`ZelenayaRoshcha3D.exe`), Linux x86_64 (`ZelenayaRoshcha3D.x86_64`).
+            Godot ${{ env.GODOT_VERSION }}, PCK встроен в бинарник.
+
+            Данные OSM © OpenStreetMap contributors (ODbL 1.0), тайлы © Яндекс.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
