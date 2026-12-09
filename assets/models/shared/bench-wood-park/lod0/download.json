@@ -1,0 +1,32 @@
+{
+  "asset": "painted_wooden_bench",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": [
+    {
+      "path": "painted_wooden_bench_1k.gltf",
+      "bytes": 2835,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf"
+    },
+    {
+      "path": "textures/painted_wooden_bench_diff_1k.jpg",
+      "bytes": 545216,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg"
+    },
+    {
+      "path": "textures/painted_wooden_bench_nor_gl_1k.jpg",
+      "bytes": 830104,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg"
+    },
+    {
+      "path": "textures/painted_wooden_bench_arm_1k.jpg",
+      "bytes": 586040,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg"
+    },
+    {
+      "path": "painted_wooden_bench.bin",
+      "bytes": 25444,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin"
+    }
+  ]
+}

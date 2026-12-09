@@ -9,7 +9,14 @@
 | `textures/materials/walls/brick-silicate-beige/*` | procedural-internal | Плейсхолдер до выбора CC0/CC-BY |
 | `textures/materials/roofs/metal-tile-green/*` | procedural-internal | Плейсхолдер до выбора CC0/CC-BY |
 | `textures/lod0..2/*_albedo.png` | procedural-internal | Ресайзы плейсхолдеров |
-| `models/shared/*` keys (no GLB yet) | — | Shortlist в `external-props.md` |
+| `models/shared/bench-wood-park/` | CC0 | Poly Haven Painted Wooden Bench (Kirill Sannikov), 1k; 2026-12-09 |
+| `models/shared/trash-bin-metal/` | CC0 | Poly Haven Metal Trash Can (GurJas Studios), 1k; 2026-12-09 |
+| `models/shared/fence-chainlink/` | CC0 | Poly Haven Modular Chainlink Fence (James Ray Cock / Amal Kumar), 1k; 2026-12-09 |
+| `models/shared/fence-wood-picket/` | CC0-1.0 | tevy Diagonal Roundpole Fence; lod0–2; 2026-12-09 |
+| `models/shared/gate-wood-yard/` | CC0-1.0 | tevy Wooden Farm Gate; lod0–2; 2026-12-09 |
+| `models/shared/well-village/` | CC0-1.0 | tevy Village Well; lod0–2; 2026-12-09 |
+| `models/shared/phone-booth-street/` | CC0-1.0 | tevy Street Telephone Booth; lod1–2 only; 2026-12-09 |
 | `og-terminal.png` | project | Уже в репозитории |
 
-Правило: не коммитить новый сторонний файл без строки здесь и stub в `licenses/`.
+Детали props: `external-props.md`.  
+Правило: не коммитить новый сторонний файл без строки здесь.

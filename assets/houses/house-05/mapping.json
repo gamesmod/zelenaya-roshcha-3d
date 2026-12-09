@@ -63,7 +63,9 @@
       "models/shared/fence-chainlink",
       "models/shared/gate-wood-yard",
       "models/shared/well-village"
-    ]
+    ],
+    "props_status": "downloaded_cc0_2026-12-09",
+    "props_license_doc": "licenses/external-props.md"
   },
   "materials": {
     "walls": "textures/materials/walls/brick-silicate-beige",

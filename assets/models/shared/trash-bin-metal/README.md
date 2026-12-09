@@ -1,4 +1,14 @@
 # `trash-bin-metal`
 
-Shared prop/material key for House 5 pilot / village reuse.  
-No mesh committed yet — see `../README.md` and `../../licenses/external-props.md`.
+**урна** — скачано 2026-12-09.
+
+| | |
+|---|---|
+| Источник | [metal_trash_can](https://polyhaven.com/a/metal_trash_can) |
+| Лицензия | **CC0** |
+| Формат | `gltf` |
+| Файлы | `lod0/metal_trash_can_1k.gltf` |
+
+1k PBR + rust maps. Ближе к STALKER rust aesthetic.
+
+Атрибуция: `assets/licenses/external-props.md`, индекс — `assets/licenses/INDEX.md`.

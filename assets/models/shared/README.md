@@ -1,21 +1,21 @@
 # Shared models
 
-Переиспользуемые меши. LOD выбирает код (`models/lod0..2` позже); здесь — логические keys.
+Переиспользуемые меши. LOD выбирает код (`models/lod0..2` + файлы внутри key).
 
-## Уже зарезервировано (пилот дома 5)
+## Пилот дома 5 — surrounds
 
-| Key | Назначение | Статус |
-|---|---|---|
-| `window-pvc-white` | окна ПВХ | stub only |
-| `siding-vinyl-white` | щеки дормеров / мансардный эркер | stub only |
-| `dormer-siding-white` | меш дормера мансарды | stub only |
-| `bench-wood-park` | лавка | stub; CC0 shortlist |
-| `trash-bin-metal` | урна | stub; CC0 shortlist |
-| `phone-booth-street` | телефонная будка | stub; CC0 shortlist |
-| `fence-wood-picket` | деревянный штакетник | stub; CC0 shortlist |
-| `fence-chainlink` | сетка-рабица | stub; CC0 shortlist |
-| `gate-wood-yard` | калитка / ворота двора | stub; CC0 shortlist |
-| `well-village` | колодец | stub; CC0 shortlist |
+| Key | Назначение | Статус | License |
+|---|---|---|---|
+| `window-pvc-white` | окна ПВХ | stub only | — |
+| `siding-vinyl-white` | щеки дормеров / мансардный эркер | stub only | — |
+| `dormer-siding-white` | меш дормера мансарды | stub only | — |
+| `bench-wood-park` | лавка | **CC0 glTF 1k** (Poly Haven) | CC0 |
+| `trash-bin-metal` | урна | **CC0 glTF 1k** (Poly Haven) | CC0 |
+| `phone-booth-street` | телефонная будка | **CC0 glb lod1–2** (tevy) | CC0-1.0 |
+| `fence-wood-picket` | жердевой забор | **CC0 glb lod0–2** (tevy) | CC0-1.0 |
+| `fence-chainlink` | сетка-рабица | **CC0 glTF 1k** (Poly Haven) | CC0 |
+| `gate-wood-yard` | калитка / ворота двора | **CC0 glb lod0–2** (tevy) | CC0-1.0 |
+| `well-village` | колодец | **CC0 glb lod0–2** (tevy) | CC0-1.0 |
 
-Кандидаты лицензий: `licenses/external-props.md`.  
-Пока в сцене работают процедурные аналоги из `scripts/village_detail.gd` — **не** качать GLB до approve дерева.
+Атрибуция и URL: `licenses/external-props.md`.  
+Процедурные аналоги в `scripts/village_detail.gd` остаются до wiring в сцену.

@@ -1,0 +1,47 @@
+{
+  "asset": "metal_trash_can",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": [
+    {
+      "path": "metal_trash_can_1k.gltf",
+      "bytes": 15481,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_trash_can/metal_trash_can_1k.gltf"
+    },
+    {
+      "path": "textures/metal_trash_can_diff_1k.jpg",
+      "bytes": 551939,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_diff_1k.jpg"
+    },
+    {
+      "path": "textures/metal_trash_can_rust_diff_1k.jpg",
+      "bytes": 768161,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_diff_1k.jpg"
+    },
+    {
+      "path": "textures/metal_trash_can_arm_1k.jpg",
+      "bytes": 731776,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_arm_1k.jpg"
+    },
+    {
+      "path": "textures/metal_trash_can_rust_nor_gl_1k.jpg",
+      "bytes": 1085844,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_nor_gl_1k.jpg"
+    },
+    {
+      "path": "textures/metal_trash_can_nor_gl_1k.jpg",
+      "bytes": 842945,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_nor_gl_1k.jpg"
+    },
+    {
+      "path": "metal_trash_can.bin",
+      "bytes": 378288,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_trash_can/metal_trash_can.bin"
+    },
+    {
+      "path": "textures/metal_trash_can_rust_arm_1k.jpg",
+      "bytes": 620549,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_arm_1k.jpg"
+    }
+  ]
+}

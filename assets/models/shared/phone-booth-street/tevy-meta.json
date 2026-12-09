@@ -1,0 +1,31 @@
+{
+  "name": "Street Telephone Booth",
+  "slug": "telephone-booth",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/telephone-booth",
+  "created": "2026-11-08",
+  "updated": "2026-11-08",
+  "version": 1,
+  "triangles_by_lod": {
+    "lod1": 10245,
+    "lod2": 2907
+  },
+  "files": [
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 2811664,
+      "sha256": "1a9e1e73d6081077203cba991617a5ed74c1fb3b5ce0c79f0393ff74ac649c97",
+      "sha256_expected": "1a9e1e73d6081077203cba991617a5ed74c1fb3b5ce0c79f0393ff74ac649c97",
+      "match": true
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 807008,
+      "sha256": "d3cf5900d974750387fd8a2bb96f298818cf67dd88de6ad8b01665077812ff0c",
+      "sha256_expected": "d3cf5900d974750387fd8a2bb96f298818cf67dd88de6ad8b01665077812ff0c",
+      "match": true
+    }
+  ]
+}
