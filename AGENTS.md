@@ -287,3 +287,24 @@ repo default merge method already in use.
 - [ ] Writeback dry-run; live push only with existing token
 - [ ] Offline 3D bake uses vendored inputs only
 - [ ] Asset licenses recorded; no secrets in git
+
+---
+
+## Appendix — статус из PR #3 (оба набора правил сохранены)
+
+Исторический чеклист ветки `cursor/npc-character-types-242b` (сохранён при merge both):
+
+- [x] Требования зафиксированы (этот файл).
+- [x] FPS-контроллер от первого лица (`scripts/player.gd`).
+- [x] Ракетка в руках + удар (`scripts/racket.gd`, ЛКМ).
+- [x] NPC-метатели пасхальных яиц (`scripts/thrower.gd`, `scripts/egg.gd`).
+- [x] Отбивание яиц ракеткой: автонаведение на метателя в секторе ±7°, отбитое
+  яйцо летит со скоростью 48 м/с и обезвреживает метателя.
+- [x] Детализация локации (`scripts/village_detail.gd`: деревья, кусты, подъезды,
+  заборы, огороды, сараи, фонари, лавочки, машины, клумбы, трава, пасхальный стол).
+- [x] Объёмное небо на официальном шейдере Godot (атмосфера + облака), см. docs/sky_volumetric.md.
+- [x] HUD, счёт, здоровье, волны (`scripts/hud_game.gd`, `scripts/game.gd`):
+  5 волн, комбо, меню/пауза/финал, русские тексты.
+- [x] Типы NPC (женщины/мужчины/дети/старики): сцены `scenes/characters/`,
+  пасхальные реплики, диалоговые правила яиц, куличи; паспорт дома по табличке (E).
+  См. `docs/character-types.md`.
