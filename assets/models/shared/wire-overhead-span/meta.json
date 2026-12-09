@@ -1,0 +1,28 @@
+{
+  "key": "wire-overhead-span",
+  "role": "пролёт проводов ЛЭП",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "overhead-power-line-span",
+    "name": "Overhead Power Line Span",
+    "url": "https://tevy.dev/models/overhead-power-line-span",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 7572,
+    "lod1": 4488,
+    "lod2": 252
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

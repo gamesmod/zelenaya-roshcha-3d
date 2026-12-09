@@ -1,0 +1,51 @@
+{
+  "name": "Scots Pine",
+  "slug": "scots-pine",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/scots-pine",
+  "created": "2026-10-26",
+  "updated": "2026-10-27",
+  "version": 1,
+  "dimensions": {
+    "x": 10.857,
+    "y": 20.901,
+    "z": 10.966
+  },
+  "triangles_by_lod": {
+    "lod0": 46910,
+    "lod1": 11450,
+    "lod2": 1942
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 4342348,
+      "sha256": "937d65ec30f47b72800e684d9cb1c1b4524bcfbb1bcd65bd4532c1e28dd47f7b",
+      "sha256_expected": "937d65ec30f47b72800e684d9cb1c1b4524bcfbb1bcd65bd4532c1e28dd47f7b",
+      "match": true,
+      "triangles": 46910,
+      "url": "https://tevy.dev/models/scots-pine/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 1901988,
+      "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+      "sha256_expected": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+      "match": true,
+      "triangles": 11450,
+      "url": "https://tevy.dev/models/scots-pine/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "sha256_expected": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "match": true,
+      "triangles": 1942,
+      "url": "https://tevy.dev/models/scots-pine/v1/lod2.glb"
+    }
+  ]
+}

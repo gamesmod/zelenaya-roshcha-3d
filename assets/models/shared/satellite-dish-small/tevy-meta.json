@@ -1,0 +1,51 @@
+{
+  "name": "Small Rooftop Satellite Dish",
+  "slug": "rooftop-satellite-dish-small",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/rooftop-satellite-dish-small",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 1.18,
+    "y": 1.406,
+    "z": 1.3
+  },
+  "triangles_by_lod": {
+    "lod0": 752,
+    "lod1": 420,
+    "lod2": 159
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 69796,
+      "sha256": "22ae98a4d84ace9bb0f66c1a4b0b13889ba030cbee3483ec1c82db64728b14fe",
+      "sha256_expected": "22ae98a4d84ace9bb0f66c1a4b0b13889ba030cbee3483ec1c82db64728b14fe",
+      "match": true,
+      "triangles": 752,
+      "url": "https://tevy.dev/models/rooftop-satellite-dish-small/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 34752,
+      "sha256": "10a1903c665cf2d08448075e7702ed0e1b3f2cd39374220a85b49baa0f4c8ca5",
+      "sha256_expected": "10a1903c665cf2d08448075e7702ed0e1b3f2cd39374220a85b49baa0f4c8ca5",
+      "match": true,
+      "triangles": 420,
+      "url": "https://tevy.dev/models/rooftop-satellite-dish-small/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 15912,
+      "sha256": "ad32e705169e8d4cea9ffc7f878f312d5c4a0a713a48d1ae25c698e32bf9ce6b",
+      "sha256_expected": "ad32e705169e8d4cea9ffc7f878f312d5c4a0a713a48d1ae25c698e32bf9ce6b",
+      "match": true,
+      "triangles": 159,
+      "url": "https://tevy.dev/models/rooftop-satellite-dish-small/v1/lod2.glb"
+    }
+  ]
+}

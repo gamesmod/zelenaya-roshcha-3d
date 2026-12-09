@@ -1,0 +1,51 @@
+{
+  "name": "Silver Birch",
+  "slug": "silver-birch",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/silver-birch",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 10.995,
+    "y": 18.204,
+    "z": 10.474
+  },
+  "triangles_by_lod": {
+    "lod0": 34726,
+    "lod1": 11108,
+    "lod2": 5446
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 4651496,
+      "sha256": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b",
+      "sha256_expected": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b",
+      "match": true,
+      "triangles": 34726,
+      "url": "https://tevy.dev/models/silver-birch/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 1303800,
+      "sha256": "ba9ccd03ba2d0ad21f82eb6fd9934712822946b6c869069a17f3d5580b7ddedc",
+      "sha256_expected": "ba9ccd03ba2d0ad21f82eb6fd9934712822946b6c869069a17f3d5580b7ddedc",
+      "match": true,
+      "triangles": 11108,
+      "url": "https://tevy.dev/models/silver-birch/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 567360,
+      "sha256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+      "sha256_expected": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+      "match": true,
+      "triangles": 5446,
+      "url": "https://tevy.dev/models/silver-birch/v1/lod2.glb"
+    }
+  ]
+}

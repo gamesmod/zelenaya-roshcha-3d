@@ -1,0 +1,28 @@
+{
+  "key": "playground-slide",
+  "role": "горка",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "playground-slide-tower",
+    "name": "Playground Slide Tower",
+    "url": "https://tevy.dev/models/playground-slide-tower",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 3824,
+    "lod1": 1906,
+    "lod2": 1204
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Street Junction Cabinet",
+  "slug": "junction-cabinet",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/junction-cabinet",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 0.7,
+    "y": 2.8,
+    "z": 0.29
+  },
+  "triangles_by_lod": {
+    "lod0": 836,
+    "lod1": 384,
+    "lod2": 296
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 408380,
+      "sha256": "89530f052749c44bcee97e9e29ae31f39ab785b927afb7f7c8831a4f3e002929",
+      "sha256_expected": "89530f052749c44bcee97e9e29ae31f39ab785b927afb7f7c8831a4f3e002929",
+      "match": true,
+      "triangles": 836,
+      "url": "https://tevy.dev/models/junction-cabinet/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 128152,
+      "sha256": "a152e7b1455a391e9460a30691632a506078f28131afaf022e856e71e7b28d50",
+      "sha256_expected": "a152e7b1455a391e9460a30691632a506078f28131afaf022e856e71e7b28d50",
+      "match": true,
+      "triangles": 384,
+      "url": "https://tevy.dev/models/junction-cabinet/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 45880,
+      "sha256": "0b68ae24599a43ac51d7c64a7cfa6917b85b44f3b6a10b1853778fc3084ef3dc",
+      "sha256_expected": "0b68ae24599a43ac51d7c64a7cfa6917b85b44f3b6a10b1853778fc3084ef3dc",
+      "match": true,
+      "triangles": 296,
+      "url": "https://tevy.dev/models/junction-cabinet/v1/lod2.glb"
+    }
+  ]
+}

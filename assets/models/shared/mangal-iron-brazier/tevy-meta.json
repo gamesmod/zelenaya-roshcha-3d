@@ -1,0 +1,51 @@
+{
+  "name": "Standing Iron Brazier",
+  "slug": "standing-iron-brazier",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/standing-iron-brazier",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 0.743,
+    "y": 1.072,
+    "z": 0.771
+  },
+  "triangles_by_lod": {
+    "lod0": 2972,
+    "lod1": 1360,
+    "lod2": 500
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 146424,
+      "sha256": "19d9a1b135dcf2d318a625aa35bc6bd48eba829c4756ddd2ba5797315fb01fbc",
+      "sha256_expected": "19d9a1b135dcf2d318a625aa35bc6bd48eba829c4756ddd2ba5797315fb01fbc",
+      "match": true,
+      "triangles": 2972,
+      "url": "https://tevy.dev/models/standing-iron-brazier/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 54276,
+      "sha256": "5ff04c550f32955f7b6fd055f45c2e896bdc93b68437cd257144fb631fba1bc9",
+      "sha256_expected": "5ff04c550f32955f7b6fd055f45c2e896bdc93b68437cd257144fb631fba1bc9",
+      "match": true,
+      "triangles": 1360,
+      "url": "https://tevy.dev/models/standing-iron-brazier/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 21832,
+      "sha256": "7ec2ef1ce898c80348bd7decb4b3cf1b72e0eb525d2fd630dbe82c648bf6f8d2",
+      "sha256_expected": "7ec2ef1ce898c80348bd7decb4b3cf1b72e0eb525d2fd630dbe82c648bf6f8d2",
+      "match": true,
+      "triangles": 500,
+      "url": "https://tevy.dev/models/standing-iron-brazier/v1/lod2.glb"
+    }
+  ]
+}

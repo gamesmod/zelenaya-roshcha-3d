@@ -1,0 +1,54 @@
+{
+  "asset": "modular_electricity_poles",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": [
+    {
+      "path": "modular_electricity_poles_1k.gltf",
+      "bytes": 149324,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf"
+    },
+    {
+      "path": "textures/modular_electricity_poles_pieces_diff_1k.jpg",
+      "bytes": 802771,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_diff_1k.jpg",
+      "md5": "89d3636e70e2bf7fd8ca25440dbd9f8f"
+    },
+    {
+      "path": "modular_electricity_poles.bin",
+      "bytes": 7215652,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_electricity_poles/modular_electricity_poles.bin",
+      "md5": "c6214884e3bd6ea4a2ea20b795c648f4"
+    },
+    {
+      "path": "textures/modular_electricity_poles_pieces_arm_1k.jpg",
+      "bytes": 1052303,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_arm_1k.jpg",
+      "md5": "f1557e1cfdaa2f191697f582063ead9d"
+    },
+    {
+      "path": "textures/modular_electricity_poles_pieces_nor_gl_1k.jpg",
+      "bytes": 865048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_nor_gl_1k.jpg",
+      "md5": "54b2b71a53740f86fce87be506c1a89f"
+    },
+    {
+      "path": "textures/modular_electricity_poles_arm_1k.jpg",
+      "bytes": 748382,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_arm_1k.jpg",
+      "md5": "8242b81c3bc7216233199e122023dfb3"
+    },
+    {
+      "path": "textures/modular_electricity_poles_diff_1k.jpg",
+      "bytes": 658915,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_diff_1k.jpg",
+      "md5": "34df50003850fdc33507c5d0713af802"
+    },
+    {
+      "path": "textures/modular_electricity_poles_nor_gl_1k.jpg",
+      "bytes": 931236,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_nor_gl_1k.jpg",
+      "md5": "d2f75d2c5f3868c93f8c4c03bbd78144"
+    }
+  ]
+}

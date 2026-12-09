@@ -1,0 +1,51 @@
+{
+  "name": "Burn Barrel",
+  "slug": "burn-barrel",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/burn-barrel",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 1.083,
+    "y": 1.145,
+    "z": 1.1
+  },
+  "triangles_by_lod": {
+    "lod0": 1582,
+    "lod1": 690,
+    "lod2": 663
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 452888,
+      "sha256": "b71f61be9168edc45f57c487de558c258003518956f5d159b1d3c83ebd562570",
+      "sha256_expected": "b71f61be9168edc45f57c487de558c258003518956f5d159b1d3c83ebd562570",
+      "match": true,
+      "triangles": 1582,
+      "url": "https://tevy.dev/models/burn-barrel/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 138692,
+      "sha256": "4ea92ba5c2f5ab1946f34d19f93a9a19f53d2b7ab4a554f2365fd830b9f08d5e",
+      "sha256_expected": "4ea92ba5c2f5ab1946f34d19f93a9a19f53d2b7ab4a554f2365fd830b9f08d5e",
+      "match": true,
+      "triangles": 690,
+      "url": "https://tevy.dev/models/burn-barrel/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 41656,
+      "sha256": "886891ee9ecfe3b2e306a02a5582fbb5ab82e5b69f7ac925aeeffae498c9d3df",
+      "sha256_expected": "886891ee9ecfe3b2e306a02a5582fbb5ab82e5b69f7ac925aeeffae498c9d3df",
+      "match": true,
+      "triangles": 663,
+      "url": "https://tevy.dev/models/burn-barrel/v1/lod2.glb"
+    }
+  ]
+}

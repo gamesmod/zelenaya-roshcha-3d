@@ -1,0 +1,28 @@
+{
+  "key": "burn-barrel-yard",
+  "role": "бочка-мангал / burn barrel",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "burn-barrel",
+    "name": "Burn Barrel",
+    "url": "https://tevy.dev/models/burn-barrel",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 1582,
+    "lod1": 690,
+    "lod2": 663
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

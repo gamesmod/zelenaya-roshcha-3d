@@ -1,0 +1,51 @@
+{
+  "name": "Rural Mailbox",
+  "slug": "mailbox",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/mailbox",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 0.247,
+    "y": 1.694,
+    "z": 0.5
+  },
+  "triangles_by_lod": {
+    "lod0": 612,
+    "lod1": 178,
+    "lod2": 48
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 684924,
+      "sha256": "5bb860eef2f7c22d66af82a557d1acba4e67aec8349b2d9af3955ecd30043410",
+      "sha256_expected": "5bb860eef2f7c22d66af82a557d1acba4e67aec8349b2d9af3955ecd30043410",
+      "match": true,
+      "triangles": 612,
+      "url": "https://tevy.dev/models/mailbox/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 219824,
+      "sha256": "73114accf9bd4508ebaac1aa232c17282a2749d261efb584f3fca8b270ada5c2",
+      "sha256_expected": "73114accf9bd4508ebaac1aa232c17282a2749d261efb584f3fca8b270ada5c2",
+      "match": true,
+      "triangles": 178,
+      "url": "https://tevy.dev/models/mailbox/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 65592,
+      "sha256": "a4670c78dac766be2aa408d937dcc4253e5df017b32f295740ece3df2b7788df",
+      "sha256_expected": "a4670c78dac766be2aa408d937dcc4253e5df017b32f295740ece3df2b7788df",
+      "match": true,
+      "triangles": 48,
+      "url": "https://tevy.dev/models/mailbox/v1/lod2.glb"
+    }
+  ]
+}

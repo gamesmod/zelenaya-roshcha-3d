@@ -16,6 +16,32 @@
 | `models/shared/gate-wood-yard/` | CC0-1.0 | tevy Wooden Farm Gate; lod0–2; 2026-12-09 |
 | `models/shared/well-village/` | CC0-1.0 | tevy Village Well; lod0–2; 2026-12-09 |
 | `models/shared/phone-booth-street/` | CC0-1.0 | tevy Street Telephone Booth; lod1–2 only; 2026-12-09 |
+| `models/shared/swing-two-seat/` | CC0-1.0 | tevy Two-Seat Playground Swing; lod0–2; 2026-12-09 |
+| `models/shared/playground-slide/` | CC0-1.0 | tevy Playground Slide Tower; lod0–2; 2026-12-09 |
+| `models/shared/mangal-iron-brazier/` | CC0-1.0 | tevy Standing Iron Brazier; lod0–2; 2026-12-09 |
+| `models/shared/burn-barrel-yard/` | CC0-1.0 | tevy Burn Barrel; lod0–2; 2026-12-09 |
+| `models/shared/dumpster-yard/` | CC0-1.0 | tevy Wheeled Dumpster; lod0–2; 2026-12-09 |
+| `models/shared/pole-wood-utility/` | CC0-1.0 | tevy Wooden Utility Pole; lod0–2; 2026-12-09 |
+| `models/shared/pole-concrete-utility/` | CC0-1.0 | tevy Concrete Utility Pole; lod0–2; 2026-12-09 |
+| `models/shared/pole-wood-transformer/` | CC0-1.0 | tevy Wooden Utility Pole with Transformer; lod1–2 only; 2026-12-09 |
+| `models/shared/wire-overhead-span/` | CC0-1.0 | tevy Overhead Power Line Span; lod0–2; 2026-12-09 |
+| `models/shared/pole-modular-electricity/` | CC0 | Poly Haven Modular Electricity Poles (James Ray Cock), 1k; 2026-12-09 |
+| `models/shared/lamp-street/` | CC0-1.0 | tevy Street Lamp; lod0–2; 2026-12-09 |
+| `models/shared/cabinet-street-junction/` | CC0-1.0 | tevy Street Junction Cabinet; lod0–2; 2026-12-09 |
+| `models/shared/tree-silver-birch/` | CC0-1.0 | tevy Silver Birch; lod0–2; 2026-12-09 |
+| `models/shared/tree-norway-spruce/` | CC0-1.0 | tevy Norway Spruce; lod0–2; 2026-12-09 |
+| `models/shared/tree-young-spruce/` | CC0-1.0 | tevy Young Norway Spruce; lod0–2; 2026-12-09 |
+| `models/shared/tree-scots-pine/` | CC0-1.0 | tevy Scots Pine; lod0–2; 2026-12-09 |
+| `models/shared/tree-aspen/` | CC0-1.0 | tevy Aspen; lod0–2; 2026-12-09 |
+| `models/shared/tree-rowan/` | CC0-1.0 | tevy Rowan; lod0–2; 2026-12-09 |
+| `models/shared/tree-apple/` | CC0-1.0 | tevy Apple Tree; lod0–2; 2026-12-09 |
+| `models/shared/bush-bilberry/` | CC0-1.0 | tevy Bilberry Bush; lod0–2; 2026-12-09 |
+| `models/shared/bush-hazel/` | CC0-1.0 | tevy Hazel Shrub; lod0–2; 2026-12-09 |
+| `models/shared/bush-juniper/` | CC0-1.0 | tevy Common Juniper; lod0–2; 2026-12-09 |
+| `models/shared/bush-rose-red/` | CC0-1.0 | tevy Red Rose Bush; lod0–2; 2026-12-09 |
+| `models/shared/firewood-stack/` | CC0-1.0 | tevy Firewood Stack; lod0–2; 2026-12-09 |
+| `models/shared/satellite-dish-small/` | CC0-1.0 | tevy Small Rooftop Satellite Dish; lod0–2; 2026-12-09 |
+| `models/shared/mailbox-rural/` | CC0-1.0 | tevy Rural Mailbox; lod0–2; 2026-12-09 |
 | `og-terminal.png` | project | Уже в репозитории |
 
 Детали props: `external-props.md`.  
