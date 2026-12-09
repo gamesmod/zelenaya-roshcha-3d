@@ -216,8 +216,9 @@ def load_oauth_app() -> dict[str, str]:
 
 
 def token_present() -> bool:
-    if os.environ.get("OSM_OAUTH_ACCESS_TOKEN", "").strip():
-        return True
+    for name in ("OSM_OAUTH_TOKEN", "OSM_OAUTH_ACCESS_TOKEN"):
+        if os.environ.get(name, "").strip():
+            return True
     if TOKEN_PATH.is_file():
         raw = TOKEN_PATH.read_text(encoding="utf-8").strip()
         return bool(raw)
@@ -225,9 +226,10 @@ def token_present() -> bool:
 
 
 def load_access_token() -> str | None:
-    env = os.environ.get("OSM_OAUTH_ACCESS_TOKEN", "").strip()
-    if env:
-        return env
+    for name in ("OSM_OAUTH_TOKEN", "OSM_OAUTH_ACCESS_TOKEN"):
+        env = os.environ.get(name, "").strip()
+        if env:
+            return env
     if TOKEN_PATH.is_file():
         raw = TOKEN_PATH.read_text(encoding="utf-8").strip()
         return raw or None
@@ -235,10 +237,31 @@ def load_access_token() -> str | None:
 
 
 def save_access_token(token: str) -> None:
-    """Write token to .osm_token with 0600. Never log the value."""
-    TOKEN_PATH.write_text(token.strip() + "\n", encoding="utf-8")
+    """Write token to .osm_token and .env OSM_OAUTH_TOKEN. Never log the value."""
+    value = token.strip()
+    TOKEN_PATH.write_text(value + "\n", encoding="utf-8")
     try:
         os.chmod(TOKEN_PATH, 0o600)
+    except OSError:
+        pass
+    # Merge into gitignored .env as OSM_OAUTH_TOKEN=… (never print)
+    env_path = ROOT / ".env"
+    lines: list[str] = []
+    if env_path.is_file():
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+    out: list[str] = []
+    seen = False
+    for line in lines:
+        if line.strip().startswith("OSM_OAUTH_TOKEN="):
+            out.append("OSM_OAUTH_TOKEN=" + value)
+            seen = True
+        else:
+            out.append(line)
+    if not seen:
+        out.append("OSM_OAUTH_TOKEN=" + value)
+    env_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    try:
+        os.chmod(env_path, 0o600)
     except OSError:
         pass
 
@@ -403,8 +426,16 @@ def exchange_code(code: str) -> int:
             verifier_path.unlink()
         except OSError:
             pass
-    print(f"Access token stored in {TOKEN_PATH.name} (present=yes; value not printed).")
+    print(
+        f"Access token stored in {TOKEN_PATH.name} and .env OSM_OAUTH_TOKEN "
+        "(present=yes; value not printed)."
+    )
     print("Scopes granted (from response if any):", payload.get("scope") or SCOPES)
+    print(
+        "GitHub Actions secret (run on a machine with repo secret write access; "
+        "never paste the token into chat):"
+    )
+    print("  gh secret set OSM_OAUTH_TOKEN < .osm_token")
     return 0
 
 

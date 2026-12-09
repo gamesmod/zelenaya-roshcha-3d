@@ -77,13 +77,22 @@ Then:
 3. Click **Authorize**.
 4. Browser redirects to `http://127.0.0.1:8765/oauth/callback?code=…`
    (page may fail to load — that is OK). Copy the `code` query parameter.
-5. Exchange (writes `.osm_token`, does **not** print the token):
+5. Exchange (writes `.osm_token` **and** `.env` `OSM_OAUTH_TOKEN=…`; does **not** print the token):
 
 ```bash
 python3 scripts/osm_writeback.py --exchange-code 'PASTE_CODE'
 ```
 
-6. Push only after the token file exists:
+6. Set GitHub Actions secret (owner machine with secret write access — this
+   agent’s `gh` gets HTTP 403):
+
+```bash
+gh secret set OSM_OAUTH_TOKEN < .osm_token
+```
+
+   Never paste the token into chat or commit `.env` / `.osm_token`.
+
+7. Push only after the token file exists:
 
 ```bash
 python3 scripts/osm_writeback.py --push --osmchange data/area_updates.osmChange
