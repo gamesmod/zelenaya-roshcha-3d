@@ -16,7 +16,7 @@ Any agent working on this repository must follow the rules below.
 district, Yaroslavl Oblast). The player walks the village holding a **tennis
 racket** and **returns Easter eggs** thrown by **NPC villagers**.
 
-Current engine: **Godot 4.7.2** (Forward+), language **GDScript**. Target platforms: Windows, Android and Web. Asset sources are engine-independent. Android and Web exports must be validated, not assumed working. Repo root is the
+Current engine: **Godot** (Forward+; release version recorded in `.github/workflows/release.yml`), language **GDScript**. Target platforms: Windows, Android and Web. Asset sources are engine-independent. Android and Web exports must be validated, not assumed working. Repo root is the
 Godot project; entry scene `scenes/main.tscn`.
 
 UI and player-facing strings: **Russian**. Code comments and agent-facing docs
@@ -267,12 +267,15 @@ attribution; gameplay/offline packs should ship with caches already present.
 
 ### 9.1. Единая сборка релиза
 
-- Штатный запуск и сборка требуют стандартный Godot закреплённой версии и соответствующие export templates. MCP, Node.js и агенты — только локальные необязательные инструменты; не включать их autoload и editor plugins в канонический `project.godot`.
+- Штатный запуск и сборка требуют последней стабильной версии Godot, удовлетворяющей требованиям проекта и прошедшей проверку совместимости, и соответствующих export templates. Версию конкретной сборки фиксировать в `.github/workflows/release.yml`; обновлять после проверок, а не автоматически при каждом запуске. MCP, Node.js и агенты — только локальные необязательные инструменты отладки, см. `docs/debug-mcp.md`; не включать их autoload и editor plugins в канонический `project.godot`.
 - Локальная сборка и GitHub Actions используют один `project.godot`, один `export_presets.cfg`, одну версию Godot и одинаковые команды `--headless --import` и `--export-release`; не переписывать конфигурацию специально для CI. Ошибки импорта и экспорта не скрывать. Проверять релизный артефакт на целевой платформе.
 
 ---
 
 ## 10. Verification
+
+- Игровую механику проверять двухуровнево: воспроизводимые headless-тесты Godot/GDScript без MCP (урон, отражение яйца, попадания, диалоги, волны, здоровье, очки и переходы состояний) и интерактивный оконный прогон (управление, физика, анимации, HUD, звук, производительность) с MCP в отдельном отладочном окружении при необходимости. MCP не является обязательной зависимостью тестов или релизной сборки.
+- При изменении игровой механики добавлять регрессионные сценарии с фиксированными входами и проверяемыми ожидаемыми результатами; прогон должен возвращать ненулевой код при провале. Это целевое требование, не утверждение о наличии готового набора тестов.
 
 Minimum before claiming a change works:
 
