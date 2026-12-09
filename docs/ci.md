@@ -7,6 +7,7 @@
 
 | Файл | Когда | Назначение |
 |------|--------|------------|
+<<<<<<< HEAD
 | `.github/workflows/geojson-buildings.yml` | `pull_request`, `workflow_dispatch` | Python-only: schema/boundary/package, drift sync, OSM writeback dry-run |
 | `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` | Экспорт Windows+Linux и GitHub Release |
 
@@ -29,5 +30,19 @@ Live OSM `--push` в CI не выполняется; без credentials скри
 ## Правила
 
 - Release: Godot **4.7.2**, без лишнего Godot на PR.
+=======
+| `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` | Экспорт Windows+Linux и GitHub Release |
+
+**Единственный** активный workflow в `.github/workflows/` — `release.yml`.
+Авто-draft PR Action **не** используется (агенты / Cursor открывают PR сами).
+
+**Не** запускаем тяжёлый Godot CI на каждый push/PR — это главный рычаг экономии
+Actions minutes при многих agent-ветках.
+
+## Правила
+
+- Release: Godot **4.7.2**, `use-dotnet: false`, `cache: true`, concurrency +
+  `cancel-in-progress`.
+>>>>>>> d15b9c2 (ci: drop auto-draft-pr workflow; keep slimmed release only)
 - Codespaces / `.devcontainer` не заводим.
 - Первичные паспорта — online Runet (`mkdbase.ru`); `data/houses_passport.json` — кэш.
