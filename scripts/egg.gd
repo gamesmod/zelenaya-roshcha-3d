@@ -14,6 +14,10 @@ var velocity := Vector3.ZERO
 var gravity := 9.8
 var reflected := false
 var damage := 12.0
+## Детские яйца не бьются о героя и не наносят урон — их можно отбить ракеткой.
+var breaks_on_player := true
+## Тухлые яйца стариков: выше урон и «грязный» вид.
+var is_rotten := false
 var thrower: Node3D = null
 var game: Node = null
 var egg_color := Color("#d8452f")
@@ -26,6 +30,7 @@ var _trail_mat: StandardMaterial3D
 var _egg_mat: StandardMaterial3D
 var _spin_axis := Vector3.UP
 var _spin_speed := 5.0
+var _player_bounce_cool := 0.0
 
 static var _splat_texture: Texture2D = null
 
@@ -101,6 +106,27 @@ func setup(vel: Vector3, col: Color, owner_thrower: Node3D, game_node: Node) -> 
     _spin_axis = Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5).normalized()
     _spin_speed = randf_range(3.0, 8.0)
 
+func configure_combat(dmg: float, breaks: bool, rotten: bool) -> void:
+    damage = dmg
+    breaks_on_player = breaks
+    is_rotten = rotten
+    if _egg_mat == null:
+        return
+    if rotten:
+        _egg_mat.albedo_color = egg_color
+        _egg_mat.roughness = 0.85
+        _egg_mat.emission_enabled = true
+        _egg_mat.emission = Color("#4a5a20")
+        _egg_mat.emission_energy_multiplier = 0.35
+        if _trail_mat:
+            _trail_mat.albedo_color = Color(0.45, 0.55, 0.2, 0.35)
+    elif not breaks:
+        # Детское «небьющееся» яичко — чуть ярче и плотнее.
+        _egg_mat.metallic = 0.15
+        _egg_mat.roughness = 0.22
+        if _trail_mat:
+            _trail_mat.albedo_color = Color(1.0, 0.95, 0.75, 0.32)
+
 func reflect(dir: Vector3) -> void:
     reflected = true
     gravity = 2.5
@@ -122,6 +148,7 @@ func _physics_process(delta: float) -> void:
     if game != null and game.state != "playing":
         return
     _life += delta
+    _player_bounce_cool = maxf(0.0, _player_bounce_cool - delta)
     if _life > 9.0:
         queue_free()
         return
@@ -158,6 +185,17 @@ func _on_hit(hit: Dictionary) -> void:
     var point: Vector3 = hit.get("position", global_position)
     var normal: Vector3 = hit.get("normal", Vector3.UP)
     if col != null and col.is_in_group("player") and not reflected:
+        if not breaks_on_player:
+            # Детское яйцо: отскакивает от героя без урона и не разбивается.
+            if _player_bounce_cool > 0.0:
+                global_position = point + normal * 0.1
+                return
+            _player_bounce_cool = 0.12
+            velocity = velocity.bounce(normal) * 0.72 + normal * 1.8
+            if velocity.length() < 2.5:
+                velocity = normal * 3.5 + Vector3.UP * 1.2
+            global_position = point + normal * 0.12
+            return
         if col.has_method("take_egg_hit"):
             col.take_egg_hit(self)
         # На игрока 3D-пятно не лепим: оно закрывает весь экран.

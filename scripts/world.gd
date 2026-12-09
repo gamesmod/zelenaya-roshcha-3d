@@ -493,6 +493,81 @@ func _load_passports() -> void:
             _passports[key] = row
     stats["passports"] = _passports.size()
 
+func get_passport_card(housenumber: String, building_id: int = 0, tags: Dictionary = {}) -> Dictionary:
+    ## Карточка для UI: паспорт ГИС + поля OSM/панорам (крыша, материал, ссылки).
+    var key := _passport_key(housenumber)
+    var pp: Dictionary = _passports.get(key, {}).duplicate(true)
+    var card := {
+        "building_id": building_id,
+        "housenumber": housenumber,
+        "height": TagTable.building_height(tags) if not tags.is_empty() else 0.0,
+        "roof_type": str(tags.get("roof:shape", "")),
+        "material": str(tags.get("building:material", pp.get("walls", ""))),
+        "facade_ref": "",
+        "panorama_ref": "",
+        "source": "ГИС ЖКХ / mkdbase.ru",
+    }
+    if not pp.is_empty():
+        for k in pp.keys():
+            card[k] = pp[k]
+        if str(pp.get("walls", "")) != "" and str(card.get("material", "")) == "":
+            card["material"] = str(pp["walls"])
+        var floors := float(pp.get("floors_above", pp.get("floors", 0.0)))
+        if floors >= 1.0:
+            card["height"] = clampf(floors * TagTable.FLOOR_HEIGHT, 2.5, 40.0)
+        if str(pp.get("url", "")) != "":
+            card["source"] = "ГИС ЖКХ / mkdbase.ru"
+    var obs := _observation_for(housenumber, building_id)
+    if not obs.is_empty():
+        var otags: Dictionary = obs.get("tags", {})
+        if str(card.get("roof_type", "")) == "" and otags.has("roof:shape"):
+            card["roof_type"] = str(otags["roof:shape"])
+        if str(card.get("material", "")) == "" and otags.has("building:material"):
+            card["material"] = str(otags["building:material"])
+        elif otags.has("building:material") and str(card.get("material", "")) == str(pp.get("walls", "")):
+            card["material"] = str(otags["building:material"])
+        if otags.has("roof:material") and str(card.get("roof_type", "")) == "":
+            card["roof_type"] = str(otags["roof:material"])
+        if float(obs.get("height", 0.0)) > 0.0:
+            card["height"] = float(obs["height"])
+        var view := str(obs.get("view", ""))
+        if view != "":
+            card["panorama_ref"] = view
+        if housenumber == "5" or str(obs.get("addr", "")) == "5":
+            card["facade_ref"] = "res://data/pano/house5_facade.png"
+        var note := str(obs.get("note", ""))
+        if note.find("house5_facade") >= 0:
+            card["facade_ref"] = "res://data/pano/house5_facade.png"
+        card["source"] = str(obs.get("source", card.get("source", "")))
+        if card["source"] == "" or card["source"] == "ГИС ЖКХ / mkdbase.ru":
+            card["source"] = "ГИС ЖКХ + панорамы Яндекса"
+    if building_id != 0:
+        card["building_id"] = building_id
+    return card
+
+func _observation_for(housenumber: String, building_id: int) -> Dictionary:
+    var path := "res://data/pano/building_observations.json"
+    if not FileAccess.file_exists(path):
+        return {}
+    var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if typeof(data) != TYPE_DICTIONARY:
+        return {}
+    var rows = data.get("observations", [])
+    if typeof(rows) != TYPE_ARRAY:
+        return {}
+    var source := str(data.get("source", ""))
+    var want := _passport_key(housenumber)
+    for row in rows:
+        if typeof(row) != TYPE_DICTIONARY:
+            continue
+        var addr_key := _passport_key(str(row.get("addr", "")))
+        var way_id := int(str(row.get("way", "0")))
+        if (want != "" and addr_key == want) or (building_id != 0 and way_id == building_id):
+            var out: Dictionary = row.duplicate(true)
+            out["source"] = source
+            return out
+    return {}
+
 func _load_village_polygon() -> PackedVector2Array:
     for id in reader.ways:
         var tags := reader.way_tags(id)

@@ -111,7 +111,9 @@ func _gather() -> void:
                 bcenter /= float(bpoly.size())
                 bcenter -= _origin
                 if bcenter.distance_to(Vector2.ZERO) < 420.0:
-                    _raw_buildings.append({"poly": _shift_poly(bpoly), "tags": tags, "center": bcenter})
+                    _raw_buildings.append({
+                        "poly": _shift_poly(bpoly), "tags": tags, "center": bcenter, "id": id,
+                    })
     for id in world.reader.relations:
         var rtags: Dictionary = world.reader.relation_tags(id)
         if not rtags.has("building"):
@@ -680,7 +682,7 @@ func _build_entrances() -> void:
             _st_box(frame_st, xf * Vector3(0, 1.25, 0.06), Vector3(1.95, 2.5, 0.12), xf.basis, frame_col)
             _st_box(door_st, xf * Vector3(0, 1.1, 0.12), Vector3(1.5, 2.2, 0.10), xf.basis, door_col)
             _st_box(door_st, xf * Vector3(0.52, 1.05, 0.19), Vector3(0.06, 0.06, 0.05), xf.basis, Color("#c9b26a"))
-            # Табличка с номером дома — на среднем подъезде.
+            # Табличка с номером дома — на среднем подъезде (интерактивный паспорт).
             if number != "" and not label_placed:
                 label_placed = true
                 _st_box(plate_st, xf * Vector3(0, 3.0, 0.08), Vector3(0.95, 0.62, 0.06), xf.basis, plate_col)
@@ -695,6 +697,8 @@ func _build_entrances() -> void:
                 label.no_depth_test = false
                 label.position = origin + basis * Vector3(0, 3.0, 0.2)
                 add_child(label)
+                var bid := int(b.get("id", 0))
+                _spawn_address_sign(origin + basis * Vector3(0, 3.0, 0.12), basis, number, tags, bid)
                 label_count += 1
             door_count += 1
     var mats := [
@@ -720,6 +724,23 @@ func _build_entrances() -> void:
         mi.name = str(entry[2])
         add_child(mi)
     print("Detail: подъездов %d, номеров %d" % [door_count, label_count])
+
+func _spawn_address_sign(pos: Vector3, basis: Basis, number: String, tags: Dictionary, building_id: int) -> void:
+    ## Интерактивная табличка: луч игрока + клавиша E → паспорт в HUD.
+    var sign := preload("res://scripts/address_sign.gd").new()
+    var card: Dictionary = {}
+    if world != null and world.has_method("get_passport_card"):
+        card = world.get_passport_card(number, building_id, tags)
+    else:
+        card = {"housenumber": number, "building_id": building_id}
+    sign.setup(number, card)
+    var col := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(1.1, 0.8, 0.35)
+    col.shape = box
+    sign.add_child(col)
+    add_child(sign)
+    sign.global_transform = Transform3D(basis, pos)
 
 # ---------------------------------------------------------------- огороды и сараи
 

@@ -38,10 +38,17 @@ in this repo: Russian or clear bilingual technical Russian/English.
 7. Game systems already expected: waves, score/combo/health HUD, pause/menu/end
    screens (`scripts/game.gd`, `scripts/hud_game.gd`, `scripts/player.gd`,
    `scripts/racket.gd`, `scripts/thrower.gd`, `scripts/egg.gd`).
-8. Optional gameplay extensions (when present in tree): typed villagers
-   (woman/man/child/elderly), Easter greetings on throw, **kulich** pickups that
-   heal, house **passport** overlay via entrance signs — keep tone festive, no
-   profanity.
+8. Typed villagers (woman/man/child/elderly) when present:
+   scenes in `scenes/characters/`, profiles in
+   `scripts/characters/character_types.gd`, dialog/egg rules in
+   `data/npc_dialog.json`. **Egg type follows the player's dialog reply tag**,
+   not a pure random roll. Children: racket-deflectable, **0** damage always.
+   Elderly: fewer spawns; say «Христос воскресе» — only «Воистину воскресе»
+   (`paschal_correct`) → no throw / non-damaging; «Здравствуйте» /
+   rude (`wrong_hello` / `rude`) → **rotten egg, 50 HP**. Men/women: kind/neutral
+   → normal (~12); rude → rotten 50. Optional: Easter speech bubbles, **kulich**
+   heal pickups, house **passport** via entrance signs — festive tone, no
+   profanity. See `docs/character-types.md`.
 
 Do not replace the Easter egg / racket fantasy with unrelated combat genres.
 
