@@ -259,7 +259,22 @@ scripts exist; do not require Godot for pure data PRs.
 
 ---
 
-## 11. Pull request merge policy
+## 11. Model cost (all tasks)
+
+**Standing owner rule** for agent model and reasoning selection:
+
+- **Every task** — simple or complex — uses the **lowest** suitable reasoning
+  level and the **cheapest** model that can plausibly complete it. Maximize
+  resource savings; no “premium by default” for hard work.
+- **Escalate** reasoning or model tier only when a cheaper attempt **fails**
+  (blocked, wrong outcome, repeated CI failure) or the **owner explicitly
+  requests** a stronger model.
+- This rule **replaces** any prior “simple tasks only” guidance; cost discipline
+  applies to **all** tasks without exception.
+
+---
+
+## 12. Pull request merge policy
 
 **Standing owner rule** for `gamesmod/zelenaya-roshcha-3d`:
 
