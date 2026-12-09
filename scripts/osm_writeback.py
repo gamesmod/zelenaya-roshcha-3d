@@ -59,6 +59,7 @@ APP_PATH = ROOT / ".osm_oauth_app.json"
 DEFAULT_API = "https://api.openstreetmap.org/api/0.6"
 OAUTH_AUTHORIZE = "https://www.openstreetmap.org/oauth2/authorize"
 OAUTH_TOKEN = "https://www.openstreetmap.org/oauth2/token"
+# Exact OAuth redirect — full URI including the "urn:" scheme. Never truncate.
 DEFAULT_REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
 SCOPES = "write_api read_prefs"
 OAUTH_APP_NAME = "zelenaya-roshcha-3d"  # GitHub repo name; not the village display name
@@ -185,6 +186,14 @@ def load_oauth_app() -> dict[str, str]:
         or file_cfg.get("redirect_uri")
         or DEFAULT_REDIRECT
     ).strip()
+    # Must be the full URI including "urn:" — reject truncated forms.
+    if redirect_uri != DEFAULT_REDIRECT:
+        print(
+            f"WARNING: redirect_uri must be exactly {DEFAULT_REDIRECT!r} "
+            f"(including urn: scheme). Got a non-matching value; using canonical.",
+            file=sys.stderr,
+        )
+        redirect_uri = DEFAULT_REDIRECT
     return {
         "client_id": client_id,
         "client_secret": client_secret,
@@ -307,7 +316,7 @@ def print_register_steps() -> None:
     print("1. Log in: https://www.openstreetmap.org/login")
     print("2. Open: https://www.openstreetmap.org/oauth2/applications/new")
     print(f"3. Name: {OAUTH_APP_NAME}  (GitHub repo name)")
-    print(f"4. Redirect URI: {DEFAULT_REDIRECT}")
+    print(f"4. Redirect URI (exact, incl. urn: scheme): {DEFAULT_REDIRECT}")
     print("5. Confidential application: optional (CLI can use PKCE without secret).")
     print(f"6. Enable scopes: {SCOPES.replace(' ', ' AND ')}.")
     print("7. Register → put client id (and secret if shown) into gitignored .env:")

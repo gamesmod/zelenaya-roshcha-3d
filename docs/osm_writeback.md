@@ -22,7 +22,8 @@ browser:
 1. Log in at https://www.openstreetmap.org/login
 2. Open https://www.openstreetmap.org/oauth2/applications/new
 3. **Name:** `zelenaya-roshcha-3d` (GitHub repo name; not the village display name)
-4. **Redirect URI:** `urn:ietf:wg:oauth:2.0:oob`
+4. **Redirect URI (exact, including `urn:` scheme — never truncate):**  
+   `urn:ietf:wg:oauth:2.0:oob`
 5. **Confidential application:** optional (PKCE works without a secret)
 6. **Scopes:** enable **`write_api`** and **`read_prefs`**
 7. Register and copy **client id** (and **client secret** if shown)
@@ -36,6 +37,7 @@ Store locally (gitignored), either:
 ```bash
 export OSM_OAUTH_CLIENT_ID='…'
 export OSM_OAUTH_CLIENT_SECRET='…'   # only if confidential
+# Exact value required (do not drop the urn: scheme):
 export OSM_OAUTH_REDIRECT_URI='urn:ietf:wg:oauth:2.0:oob'
 ```
 
