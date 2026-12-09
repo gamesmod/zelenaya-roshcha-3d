@@ -109,11 +109,12 @@ environment/defaults/default_clear_color=Color(0.18, 0.22, 0.25, 1)
 
 [world]
 
-bbox/min_lat=57.546781
-bbox/min_lon=38.328535
-bbox/max_lat=57.557589
+bbox/min_lat=57.553974
+bbox/min_lon=38.333319
+bbox/max_lat=57.557513
 bbox/max_lon=38.342019
-bbox/center_lat=57.552185
-bbox/center_lon=38.335277
+bbox/center_lat=57.555744
+bbox/center_lon=38.337669
 bbox/padding_m=0.0
 origin/mode="web_mercator"
+boundary/geojson="res://data/world_boundary.geojson"

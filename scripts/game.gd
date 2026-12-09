@@ -7,6 +7,8 @@ signal thrower_count_changed(alive: int, total: int)
 signal score_changed(score: int, combo: int)
 signal message(text: String, color: Color)
 signal game_finished(victory: bool, score: int)
+signal npc_dialog_opened(thrower: Node3D, prompt: Dictionary)
+signal npc_dialog_closed()
 
 const WAVES := [
     {"count": 3, "interval": 3.8, "aim": 1.0},
@@ -44,14 +46,27 @@ var world: Node3D = null
 var hud: CanvasLayer = null
 var sfx: Node = null
 var throwers_root: Node3D = null
+var kulichi_root: Node3D = null
 
 var _token := 0
 var _damaged_this_wave := false
+var active_dialog_thrower: Node3D = null
+
+## Точки для куличей в координатах посёлка (рядом с улицами / спавнами).
+const KULICH_SPOTS := [
+    Vector2(30, 63), Vector2(15, 64), Vector2(5, 50), Vector2(-10, 68),
+    Vector2(40, 20), Vector2(60, 30), Vector2(0, 40), Vector2(84, 90),
+    Vector2(-49, -32), Vector2(7, -44), Vector2(58, -70), Vector2(100, 20),
+    Vector2(-65, 48), Vector2(23, 88), Vector2(149, -90), Vector2(38, 38),
+]
 
 func _ready() -> void:
     throwers_root = Node3D.new()
     throwers_root.name = "Throwers"
     add_child(throwers_root)
+    kulichi_root = Node3D.new()
+    kulichi_root.name = "Kulichi"
+    add_child(kulichi_root)
 
 func start_game() -> void:
     _token += 1
@@ -67,6 +82,7 @@ func start_game() -> void:
     player.set_mouse_captured(true)
     state_changed.emit(state)
     score_changed.emit(score, combo)
+    _spawn_kulichi()
     var token := _token
     await get_tree().create_timer(0.8).timeout
     if token != _token or state != "playing":
@@ -74,12 +90,36 @@ func start_game() -> void:
     _spawn_wave()
 
 func _clear_field() -> void:
+    if active_dialog_thrower != null:
+        active_dialog_thrower = null
+        npc_dialog_closed.emit()
     for n in get_tree().get_nodes_in_group("throwers"):
         n.queue_free()
     for n in get_tree().get_nodes_in_group("eggs"):
         n.queue_free()
     for n in get_tree().get_nodes_in_group("splats"):
         n.queue_free()
+    for n in get_tree().get_nodes_in_group("kulichi"):
+        n.queue_free()
+
+func _spawn_kulichi() -> void:
+    ## Разбрасывает пасхальные куличи по посёлку — подбор лечит героя.
+    var spots := KULICH_SPOTS.duplicate()
+    spots.shuffle()
+    var count := mini(10, spots.size())
+    for i in range(count):
+        var local := WorldConfig.village_point(spots[i])
+        var k := preload("res://scripts/kulich.gd").new()
+        kulichi_root.add_child(k)
+        k.global_position = Vector3(local.x, 0.05, local.z)
+        k.setup(self)
+
+func on_kulich_collected(amount: float) -> void:
+    if state != "playing":
+        return
+    score += 15
+    score_changed.emit(score, combo)
+    message.emit("Кулич! +%.0f здоровья" % amount, Color("#f0d080"))
 
 func _spawn_wave() -> void:
     if wave_index >= WAVES.size():
@@ -91,8 +131,24 @@ func _spawn_wave() -> void:
     alive = 0
     total_in_wave = points.size()
     _damaged_this_wave = false
-    for p in points:
-        var t := preload("res://scripts/thrower.gd").new()
+    # Взвешенный микс типов: стариков меньше (см. data/npc_dialog.json spawn_weights).
+    var kinds: Array[int] = []
+    for i in range(points.size()):
+        kinds.append(CharacterTypes.pick_weighted_kind())
+    # Гарантируем хотя бы один не-elderly при count>=2, если все выпали старики.
+    if points.size() >= 2:
+        var all_elderly := true
+        for k in kinds:
+            if int(k) != CharacterTypes.Kind.ELDERLY:
+                all_elderly = false
+                break
+        if all_elderly:
+            kinds[0] = CharacterTypes.Kind.MAN
+    for i in range(points.size()):
+        var p: Vector3 = points[i]
+        var kind: int = kinds[i]
+        var packed := CharacterTypes.scene_for(kind)
+        var t: Node3D = packed.instantiate() if packed != null else preload("res://scripts/thrower.gd").new()
         throwers_root.add_child(t)
         t.global_position = Vector3(p.x, 0.06, p.z)
         t.setup(self, player, float(cfg["interval"]), float(cfg["aim"]))
@@ -106,6 +162,45 @@ func _spawn_wave() -> void:
     message.emit("Волна %d из %d — %s" % [wave_index + 1, WAVES.size(), title], Color("#ffd54a"))
     if sfx:
         sfx.play("wave", -4.0)
+
+func request_npc_dialog(thrower: Node3D, prompt: Dictionary) -> bool:
+    ## Один диалог за раз: открывает HUD и отпускает мышь для выбора реплики.
+    if state != "playing":
+        return false
+    if active_dialog_thrower != null and is_instance_valid(active_dialog_thrower) \
+            and active_dialog_thrower != thrower:
+        return false
+    active_dialog_thrower = thrower
+    if player != null:
+        player.set_mouse_captured(false)
+    npc_dialog_opened.emit(thrower, prompt)
+    return true
+
+func submit_npc_dialog_reply(tag: String) -> void:
+    var t := active_dialog_thrower
+    active_dialog_thrower = null
+    npc_dialog_closed.emit()
+    if state == "playing" and player != null:
+        player.set_mouse_captured(true)
+    if t != null and is_instance_valid(t) and t.has_method("apply_player_reply"):
+        t.apply_player_reply(tag)
+
+func on_npc_dialog_reply(thrower: Node3D, tag: String, egg_rule: Dictionary) -> void:
+    var title := str(thrower.character_id) if "character_id" in thrower else "npc"
+    var dmg := float(egg_rule.get("damage", 0.0))
+    var rotten := bool(egg_rule.get("rotten", false))
+    var will_throw := bool(egg_rule.get("throw", true))
+    if not will_throw:
+        message.emit("Ответ принят — житель не кидает яйцо", Color("#8ee06a"))
+    elif rotten:
+        message.emit("Тухлое яйцо! Урон %.0f (%s, %s)" % [dmg, title, tag], Color("#c9a84a"))
+    elif dmg <= 0.0:
+        message.emit("Безопасное яичко (%s)" % title, Color("#9ad0ff"))
+    else:
+        message.emit("Обычное яйцо — урон %.0f" % dmg, Color("#ffd54a"))
+
+func is_dialog_open() -> bool:
+    return active_dialog_thrower != null and is_instance_valid(active_dialog_thrower)
 
 func _pick_spawns(count: int) -> Array:
     var origin := player.global_position

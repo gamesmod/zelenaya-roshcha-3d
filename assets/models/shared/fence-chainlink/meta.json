@@ -1,0 +1,22 @@
+{
+  "key": "fence-chainlink",
+  "role": "рабица",
+  "status": "downloaded",
+  "source": {
+    "site": "Poly Haven",
+    "asset": "modular_chainlink_fence",
+    "url": "https://polyhaven.com/a/modular_chainlink_fence",
+    "authors": [
+      "James Ray Cock",
+      "Amal Kumar (Fence Wire Material)"
+    ]
+  },
+  "license": "CC0",
+  "downloaded": "2026-12-09",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": {
+    "lod0": "lod0/modular_chainlink_fence_1k.gltf"
+  },
+  "notes": "1k textures; mesh bin ~3MB (модульный). Runtime LOD mesh later."
+}

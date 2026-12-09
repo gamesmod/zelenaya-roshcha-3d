@@ -1,0 +1,51 @@
+{
+  "name": "Apple Tree",
+  "slug": "apple-tree",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/apple-tree",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 5.88,
+    "y": 5.132,
+    "z": 5.707
+  },
+  "triangles_by_lod": {
+    "lod0": 42582,
+    "lod1": 18156,
+    "lod2": 4398
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 3004044,
+      "sha256": "ff3495c993bdc682981760ad5cce0d3794c3d324015895553d60e1a405407adc",
+      "sha256_expected": "ff3495c993bdc682981760ad5cce0d3794c3d324015895553d60e1a405407adc",
+      "match": true,
+      "triangles": 42582,
+      "url": "https://tevy.dev/models/apple-tree/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 1200976,
+      "sha256": "876b9f6bd373dcbf7beb0bb9ce5aa28c6763908ecd012d1e9d495828c6ec67ec",
+      "sha256_expected": "876b9f6bd373dcbf7beb0bb9ce5aa28c6763908ecd012d1e9d495828c6ec67ec",
+      "match": true,
+      "triangles": 18156,
+      "url": "https://tevy.dev/models/apple-tree/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 482968,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "sha256_expected": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "match": true,
+      "triangles": 4398,
+      "url": "https://tevy.dev/models/apple-tree/v1/lod2.glb"
+    }
+  ]
+}

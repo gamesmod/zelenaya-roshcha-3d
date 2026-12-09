@@ -1,0 +1,51 @@
+{
+  "name": "Concrete Utility Pole",
+  "slug": "concrete-utility-pole",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/concrete-utility-pole",
+  "created": "2026-11-06",
+  "updated": "2026-11-06",
+  "version": 1,
+  "dimensions": {
+    "x": 4.802,
+    "y": 12.1,
+    "z": 6.606
+  },
+  "triangles_by_lod": {
+    "lod0": 28988,
+    "lod1": 12025,
+    "lod2": 2006
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 728960,
+      "sha256": "e26859ebf5a0ffac234ae57474f399bda12706e7b07baf62dced7ec600bacbf6",
+      "sha256_expected": "e26859ebf5a0ffac234ae57474f399bda12706e7b07baf62dced7ec600bacbf6",
+      "match": true,
+      "triangles": 28988,
+      "url": "https://tevy.dev/models/concrete-utility-pole/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 291520,
+      "sha256": "5bc21f76e99f76e07fb95762554c66fc2e2bf5f0a67e63aa82716e364d512679",
+      "sha256_expected": "5bc21f76e99f76e07fb95762554c66fc2e2bf5f0a67e63aa82716e364d512679",
+      "match": true,
+      "triangles": 12025,
+      "url": "https://tevy.dev/models/concrete-utility-pole/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 84868,
+      "sha256": "07789d4e12f934cc8aef52e4f974671d46db527bda55083a95286b69abde89d3",
+      "sha256_expected": "07789d4e12f934cc8aef52e4f974671d46db527bda55083a95286b69abde89d3",
+      "match": true,
+      "triangles": 2006,
+      "url": "https://tevy.dev/models/concrete-utility-pole/v1/lod2.glb"
+    }
+  ]
+}

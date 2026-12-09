@@ -1,0 +1,21 @@
+{
+  "key": "bench-wood-park",
+  "role": "лавка",
+  "status": "downloaded",
+  "source": {
+    "site": "Poly Haven",
+    "asset": "painted_wooden_bench",
+    "url": "https://polyhaven.com/a/painted_wooden_bench",
+    "authors": [
+      "Kirill Sannikov"
+    ]
+  },
+  "license": "CC0",
+  "downloaded": "2026-12-09",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": {
+    "lod0": "lod0/painted_wooden_bench_1k.gltf"
+  },
+  "notes": "Только 1k текстуры (не 2k/4k). Изношенное дерево — стиль HL/rural."
+}

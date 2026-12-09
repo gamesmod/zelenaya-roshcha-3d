@@ -1,0 +1,51 @@
+{
+  "name": "Wheeled Dumpster",
+  "slug": "dumpster",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/dumpster",
+  "created": "2026-10-27",
+  "updated": "2026-10-27",
+  "version": 1,
+  "dimensions": {
+    "x": 1.43,
+    "y": 1.269,
+    "z": 1.07
+  },
+  "triangles_by_lod": {
+    "lod0": 9452,
+    "lod1": 4976,
+    "lod2": 1264
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 1123820,
+      "sha256": "2bdee4105efbd450501d71118b54c347361d5b1cdcc3095f3cc88f2d6e473b41",
+      "sha256_expected": "2bdee4105efbd450501d71118b54c347361d5b1cdcc3095f3cc88f2d6e473b41",
+      "match": true,
+      "triangles": 9452,
+      "url": "https://tevy.dev/models/dumpster/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 393464,
+      "sha256": "2ca2ad5da9a5d18ceade53f8f597443c7be40689101fd54e987a4520cf581f6e",
+      "sha256_expected": "2ca2ad5da9a5d18ceade53f8f597443c7be40689101fd54e987a4520cf581f6e",
+      "match": true,
+      "triangles": 4976,
+      "url": "https://tevy.dev/models/dumpster/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 125148,
+      "sha256": "b6d1dd95b56e9d0ff950b1cd38ae57000bd4041a69a89105eec38355a45bebaf",
+      "sha256_expected": "b6d1dd95b56e9d0ff950b1cd38ae57000bd4041a69a89105eec38355a45bebaf",
+      "match": true,
+      "triangles": 1264,
+      "url": "https://tevy.dev/models/dumpster/v1/lod2.glb"
+    }
+  ]
+}

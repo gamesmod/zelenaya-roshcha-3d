@@ -1,7 +1,10 @@
 extends Node3D
-## Детализация посёлка: деревья, заборы, фонари, скамейки, колодец,
-## детская площадка, дровяники, клумбы, трава, машины, вывеска и
-## пасхальный стол. Всё строится процедурно и с коллизиями.
+## Детализация посёлка: деревья/заборы/фонари по OSM-геометрии +
+## high-detail props из data/props.geojson (только OSM/паспорт/панорама).
+## Выдуманные объекты (пасхальный стол и т.п.) не размещаются.
+
+const PROPS_GEOJSON := "res://data/props.geojson"
+const SharedProp := preload("res://scripts/shared_prop.gd")
 
 var world: Node3D = null
 var _rng := RandomNumberGenerator.new()
@@ -43,16 +46,13 @@ func build(world_node: Node3D) -> void:
     _build_lamps()
     _build_mailboxes()
     _build_benches()
-    _build_well()
-    _build_playground()
+    _build_registry_props()
     _build_woodpiles()
     _build_gardens()
     _build_sheds()
     _build_flowerbeds()
     _build_grass()
-    _build_cars()
     _build_signs()
-    _build_easter_table()
     print("Detail: детализация готова | деревьев %d" % _tree_points.size())
 
 func _make_materials() -> void:
@@ -89,8 +89,8 @@ func _make_materials() -> void:
 
 func _gather() -> void:
     _village = world._village_poly
-    # Начало «координат посёлка» — центр старой рамки: в них заданы зашитые
-    # точки деталей (стол, колодец, клумбы) и точки спавна игры.
+    # Начало «координат посёлка» — центр старой рамки: в них заданы точки
+    # спавна игры и клумбы вдоль реальных дорог; evidence-props — из GeoJSON.
     _origin = WorldConfig.project(WorldConfig.VILLAGE_ORIGIN_LAT, WorldConfig.VILLAGE_ORIGIN_LON)
     for key in world.chunks:
         var chunk: Dictionary = world.chunks[key]
@@ -111,7 +111,9 @@ func _gather() -> void:
                 bcenter /= float(bpoly.size())
                 bcenter -= _origin
                 if bcenter.distance_to(Vector2.ZERO) < 420.0:
-                    _raw_buildings.append({"poly": _shift_poly(bpoly), "tags": tags, "center": bcenter})
+                    _raw_buildings.append({
+                        "poly": _shift_poly(bpoly), "tags": tags, "center": bcenter, "id": id,
+                    })
     for id in world.reader.relations:
         var rtags: Dictionary = world.reader.relation_tags(id)
         if not rtags.has("building"):
@@ -220,8 +222,10 @@ func _inside_water(p: Vector2) -> bool:
 func _in_bounds(p: Vector2) -> bool:
     if absf(p.x) >= 318.0 or absf(p.y) >= 218.0:
         return false
-    # Детали не выходят за рамку мира (границы Яндекса).
+    # Детали не выходят за полигон мира (река ∩ панорамы).
     var q := p + _origin
+    if WorldConfig.has_boundary:
+        return WorldConfig.contains_local(q)
     return absf(q.x) <= WorldConfig.extent_m.x * 0.5 - 2.0 and absf(q.y) <= WorldConfig.extent_m.y * 0.5 - 2.0
 
 func _can_place_tree(p: Vector2) -> bool:
@@ -679,7 +683,7 @@ func _build_entrances() -> void:
             # Рама остаётся общей сеткой, створка — отдельный узел: её открывает E.
             _st_box(frame_st, xf * Vector3(0, 1.25, 0.06), Vector3(1.95, 2.5, 0.12), xf.basis, frame_col)
             _spawn_door(xf)
-            # Табличка с номером дома — на среднем подъезде.
+            # Табличка с номером дома — на среднем подъезде (интерактивный паспорт).
             if number != "" and not label_placed:
                 label_placed = true
                 _st_box(plate_st, xf * Vector3(0, 3.0, 0.08), Vector3(0.95, 0.62, 0.06), xf.basis, plate_col)
@@ -694,6 +698,8 @@ func _build_entrances() -> void:
                 label.no_depth_test = false
                 label.position = origin + basis * Vector3(0, 3.0, 0.2)
                 add_child(label)
+                var bid := int(b.get("id", 0))
+                _spawn_address_sign(origin + basis * Vector3(0, 3.0, 0.12), basis, number, tags, bid)
                 label_count += 1
             door_count += 1
     var mats := [
@@ -762,6 +768,23 @@ func _spawn_door(xf: Transform3D) -> void:
     hinge.add_child(body)
     hinge.set_meta("interact_kind", "door")
     hinge.set_meta("door_open", false)
+
+func _spawn_address_sign(pos: Vector3, basis: Basis, number: String, tags: Dictionary, building_id: int) -> void:
+    ## Интерактивная табличка: луч игрока + клавиша E → паспорт в HUD.
+    var sign := preload("res://scripts/address_sign.gd").new()
+    var card: Dictionary = {}
+    if world != null and world.has_method("get_passport_card"):
+        card = world.get_passport_card(number, building_id, tags)
+    else:
+        card = {"housenumber": number, "building_id": building_id}
+    sign.setup(number, card)
+    var col := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(1.1, 0.8, 0.35)
+    col.shape = box
+    sign.add_child(col)
+    add_child(sign)
+    sign.global_transform = Transform3D(basis, pos)
 
 # ---------------------------------------------------------------- огороды и сараи
 
@@ -883,6 +906,11 @@ func _build_lamps() -> void:
         total += seg
 
 func _add_lamp(p: Vector2, angle: float) -> void:
+    # High-detail lamp-street вдоль реальной главной улицы (OSM highway).
+    var mlc: Node3D = SharedProp.place(self, "lamp-street", _v3(p), angle, Vector3.ONE, 0)
+    if mlc != null:
+        _add_static_cylinder(_v3(p, 2.2), 0.12, 4.4)
+        return
     var node := Node3D.new()
     node.position = _v3(p)
     node.rotation.y = angle
@@ -955,6 +983,9 @@ func _build_benches() -> void:
         total += seg
 
 func _add_trash_bin(p: Vector2) -> void:
+    var mlc: Node3D = SharedProp.place(self, "trash-bin-metal", _v3(p), _rng.randf_range(0.0, TAU), Vector3.ONE, 0)
+    if mlc != null:
+        return
     var body := MeshInstance3D.new()
     var cm := CylinderMesh.new()
     cm.top_radius = 0.24
@@ -1006,6 +1037,9 @@ func _build_mailboxes() -> void:
         total += seg
 
 func _add_mailbox(p: Vector2, angle: float) -> void:
+    var mlc: Node3D = SharedProp.place(self, "mailbox-rural", _v3(p), angle, Vector3.ONE, 0)
+    if mlc != null:
+        return
     var node := Node3D.new()
     node.position = _v3(p)
     node.rotation.y = angle
@@ -1045,6 +1079,10 @@ func _add_mailbox(p: Vector2, angle: float) -> void:
     node.add_child(slot)
 
 func _add_bench(p: Vector2, angle: float) -> void:
+    var mlc: Node3D = SharedProp.place(self, "bench-wood-park", _v3(p), angle, Vector3.ONE, 0)
+    if mlc != null:
+        _add_static_box(_v3(p, 0.5), Vector3(1.9, 1.0, 0.55), angle)
+        return
     var node := Node3D.new()
     node.position = _v3(p)
     node.rotation.y = angle
@@ -1081,200 +1119,93 @@ func _add_bench(p: Vector2, angle: float) -> void:
     node.add_child(back)
     _add_static_box(_v3(p, 0.5), Vector3(1.9, 1.0, 0.55), angle)
 
-# ---------------------------------------------------------------- колодец
+# ---------------------------------------------------------------- реестр props (OSM / паспорт / панорама)
 
-func _build_well() -> void:
-    var p := Vector2(-8, 58)
-    var node := Node3D.new()
-    node.position = _v3(p)
-    add_child(node)
-    var base := MeshInstance3D.new()
-    var cm := CylinderMesh.new()
-    cm.top_radius = 1.05
-    cm.bottom_radius = 1.15
-    cm.height = 0.95
-    cm.radial_segments = 14
-    base.mesh = cm
-    base.material_override = _stone_mat
-    base.position.y = 0.475
-    node.add_child(base)
-    var water := MeshInstance3D.new()
-    var wm := CylinderMesh.new()
-    wm.top_radius = 0.86
-    wm.bottom_radius = 0.86
-    wm.height = 0.05
-    wm.radial_segments = 14
-    water.mesh = wm
-    var wmat := StandardMaterial3D.new()
-    wmat.albedo_color = Color("#3a6f86")
-    wmat.roughness = 0.1
-    water.material_override = wmat
-    water.position.y = 0.9
-    node.add_child(water)
-    var post_mat := StandardMaterial3D.new()
-    post_mat.albedo_color = Color("#6b4c32")
-    post_mat.roughness = 0.9
-    for sx in [-0.9, 0.9]:
-        var post := MeshInstance3D.new()
-        var pm := BoxMesh.new()
-        pm.size = Vector3(0.12, 2.4, 0.12)
-        post.mesh = pm
-        post.material_override = post_mat
-        post.position = Vector3(sx, 1.2, 0)
-        node.add_child(post)
-    var roof := MeshInstance3D.new()
-    var rm := BoxMesh.new()
-    rm.size = Vector3(2.3, 0.1, 1.1)
-    roof.mesh = rm
-    roof.material_override = post_mat
-    roof.position = Vector3(0, 2.5, 0)
-    roof.rotation_degrees.z = 8
-    node.add_child(roof)
-    var roof2 := MeshInstance3D.new()
-    var rm2 := BoxMesh.new()
-    rm2.size = Vector3(2.3, 0.1, 1.1)
-    roof2.mesh = rm2
-    roof2.material_override = post_mat
-    roof2.position = Vector3(0, 2.5, 0)
-    roof2.rotation_degrees.z = -8
-    node.add_child(roof2)
-    var bucket := MeshInstance3D.new()
-    var bkm := CylinderMesh.new()
-    bkm.top_radius = 0.22
-    bkm.bottom_radius = 0.18
-    bkm.height = 0.3
-    bkm.radial_segments = 10
-    bucket.mesh = bkm
-    var bmat := StandardMaterial3D.new()
-    bmat.albedo_color = Color("#6a4c30")
-    bucket.material_override = bmat
-    bucket.position = Vector3(0, 1.45, 0)
-    node.add_child(bucket)
-    _add_static_cylinder(_v3(p, 0.5), 1.1, 1.0)
+func _build_registry_props() -> void:
+    if not FileAccess.file_exists(PROPS_GEOJSON):
+        push_warning("Detail: нет %s — evidence-props пропущены" % PROPS_GEOJSON)
+        return
+    var f := FileAccess.open(PROPS_GEOJSON, FileAccess.READ)
+    if f == null:
+        return
+    var parsed: Variant = JSON.parse_string(f.get_as_text())
+    if typeof(parsed) != TYPE_DICTIONARY:
+        return
+    var features: Array = parsed.get("features", [])
+    var placed := 0
+    for feat_v in features:
+        if typeof(feat_v) != TYPE_DICTIONARY:
+            continue
+        var feat: Dictionary = feat_v
+        var geom: Dictionary = feat.get("geometry", {})
+        var props: Dictionary = feat.get("properties", {})
+        var key := str(props.get("prop_key", ""))
+        if key.is_empty():
+            continue
+        # Только подтверждённые источники — не special_case / invented.
+        var sources: Array = props.get("sources", [])
+        var src := str(props.get("source", ""))
+        var ok := false
+        for s in sources:
+            var tok := str(s)
+            if tok in ["osm", "passport", "passport_cache", "yandex_pano", "yandex_sat", "observation", "gis_jkh", "mkdbase"]:
+                ok = true
+                break
+        if not ok and src in ["osm", "passport", "yandex_pano", "yandex_sat", "observation"]:
+            ok = true
+        if not ok:
+            print("Detail: пропуск prop без реального источника: ", props.get("prop_id", key))
+            continue
+        var coords: Array = geom.get("coordinates", [])
+        if coords.size() < 2:
+            continue
+        var lon := float(coords[0])
+        var lat := float(coords[1])
+        var scene_xy: Vector2 = WorldConfig.project(lat, lon)
+        var village_xy := scene_xy - _origin
+        if not _in_bounds(village_xy):
+            print("Detail: prop вне рамки детализации: ", props.get("prop_id", key))
+            continue
+        var yaw := deg_to_rad(float(props.get("yaw_deg", 0.0)))
+        var sc := float(props.get("scale", 1.0))
+        var height := float(props.get("height_m", 0.0))
+        var pos := _v3(village_xy, height)
+        var inst: Node3D = SharedProp.place(self, key, pos, yaw, Vector3(sc, sc, sc), 0)
+        if inst == null:
+            continue
+        placed += 1
+        # Грубая коллизия для крупных объектов площадки / шкафа.
+        if key in ["swing-two-seat", "playground-slide", "cabinet-street-junction", "well-village"]:
+            _add_static_box(pos + Vector3(0, 0.8, 0), Vector3(1.6, 1.6, 1.6), yaw)
+        elif key.begins_with("tree-"):
+            _tree_points.append(village_xy)
+            _add_static_cylinder(pos + Vector3(0, 1.3, 0), 0.32, 2.6)
+    print("Detail: registry props (MLC) %d" % placed)
 
-# ---------------------------------------------------------------- площадка
-
-func _build_playground() -> void:
-    var p := Vector2(-58, 38)
-    var node := Node3D.new()
-    node.position = _v3(p)
-    add_child(node)
-    var sand := StandardMaterial3D.new()
-    sand.albedo_color = Color("#d8c48f")
-    sand.roughness = 1.0
-    var wood := StandardMaterial3D.new()
-    wood.albedo_color = Color("#8a6238")
-    wood.roughness = 0.9
-    # Песочница.
-    var sb := MeshInstance3D.new()
-    var sbm := BoxMesh.new()
-    sbm.size = Vector3(3.6, 0.25, 3.6)
-    sb.mesh = sbm
-    sb.material_override = sand
-    sb.position.y = 0.12
-    node.add_child(sb)
-    for sx in [-1.85, 1.85]:
-        var side := MeshInstance3D.new()
-        var sm := BoxMesh.new()
-        sm.size = Vector3(0.1, 0.32, 3.8)
-        side.mesh = sm
-        side.material_override = wood
-        side.position = Vector3(sx, 0.16, 0)
-        node.add_child(side)
-    for sz in [-1.85, 1.85]:
-        var side2 := MeshInstance3D.new()
-        var sm2 := BoxMesh.new()
-        sm2.size = Vector3(3.8, 0.32, 0.1)
-        side2.mesh = sm2
-        side2.material_override = wood
-        side2.position = Vector3(0, 0.16, sz)
-        node.add_child(side2)
-    _add_static_box(_v3(p, 0.2), Vector3(3.8, 0.4, 3.8))
-    # Качели.
-    var sp := p + Vector2(4.2, 0)
-    for sx in [-1.4, 1.4]:
-        for sz in [-1.0, 1.0]:
-            var leg := MeshInstance3D.new()
-            var lm := CylinderMesh.new()
-            lm.top_radius = 0.06
-            lm.bottom_radius = 0.07
-            lm.height = 3.2
-            lm.radial_segments = 6
-            leg.mesh = lm
-            leg.material_override = _metal_mat
-            leg.position = Vector3(sp.x + sx, 1.55, -sp.y + sz)
-            leg.rotation_degrees.x = 12.0 * signf(float(sz))
-            add_child(leg)
-    var bar := MeshInstance3D.new()
-    var bm := CylinderMesh.new()
-    bm.top_radius = 0.07
-    bm.bottom_radius = 0.07
-    bm.height = 3.1
-    bm.radial_segments = 8
-    bar.mesh = bm
-    bar.material_override = _metal_mat
-    bar.position = Vector3(sp.x, 3.1, -sp.y)
-    bar.rotation_degrees.z = 90
-    add_child(bar)
-    for sx2 in [-0.6, 0.6]:
-        for sz2 in [-0.28, 0.28]:
-            var rope := MeshInstance3D.new()
-            var rm := CylinderMesh.new()
-            rm.top_radius = 0.015
-            rm.bottom_radius = 0.015
-            rm.height = 2.3
-            rm.radial_segments = 4
-            rope.mesh = rm
-            rope.material_override = _metal_mat
-            rope.position = Vector3(sp.x + sx2, 1.95, -sp.y + sz2)
-            add_child(rope)
-        var seat := MeshInstance3D.new()
-        var sm3 := BoxMesh.new()
-        sm3.size = Vector3(0.55, 0.06, 0.24)
-        seat.mesh = sm3
-        seat.material_override = wood
-        seat.position = Vector3(sp.x + sx2, 0.8, -sp.y)
-        add_child(seat)
-    _add_static_cylinder(Vector3(sp.x - 1.4, 1.5, -sp.y), 0.12, 3.0)
-    _add_static_cylinder(Vector3(sp.x + 1.4, 1.5, -sp.y), 0.12, 3.0)
-    # Горка.
-    var slide := MeshInstance3D.new()
-    var slm := BoxMesh.new()
-    slm.size = Vector3(0.7, 0.08, 3.2)
-    slide.mesh = slm
-    var slide_mat := StandardMaterial3D.new()
-    slide_mat.albedo_color = Color("#d04a3a")
-    slide_mat.roughness = 0.4
-    slide.material_override = slide_mat
-    slide.position = Vector3(p.x - 4.0, 0.9, -p.y + 1.0)
-    slide.rotation_degrees.x = 32
-    add_child(slide)
-    var ladder := MeshInstance3D.new()
-    var lm2 := BoxMesh.new()
-    lm2.size = Vector3(0.7, 0.08, 0.08)
-    ladder.mesh = lm2
-    ladder.material_override = _metal_mat
-    ladder.position = Vector3(p.x - 4.0, 1.2, -p.y - 0.8)
-    add_child(ladder)
-
-# ---------------------------------------------------------------- дровяники
+# ---------------------------------------------------------------- дровяники (у огородов — sat/pano allotments)
 
 func _build_woodpiles() -> void:
-    var spots := [
-        Vector2(12, 78), Vector2(-40, 120), Vector2(-75, 62),
-        Vector2(-12, -20), Vector2(70, -12), Vector2(105, -52),
-    ]
-    var log_mat := StandardMaterial3D.new()
-    log_mat.albedo_color = Color("#7a5a3c")
-    log_mat.roughness = 1.0
-    var end_mat := StandardMaterial3D.new()
-    end_mat.albedo_color = Color("#c9a978")
-    end_mat.roughness = 1.0
+    # Только рядом с garden spots (огороды видны на sat/pano у МКД), не случайные точки.
+    var spots: Array[Vector2] = []
+    for g in _garden_spots:
+        var p := g + Vector2(_rng.randf_range(-2.5, 2.5), _rng.randf_range(-2.5, 2.5))
+        if _in_bounds(p) and not _inside_building(p, 1.5) and not _near_road(p, 2.0):
+            spots.append(p)
+        if spots.size() >= 6:
+            break
     for p in spots:
+        var yaw := _rng.randf_range(0.0, TAU)
+        var mlc: Node3D = SharedProp.place(self, "firewood-stack", _v3(p), yaw, Vector3.ONE, 0)
+        if mlc != null:
+            _add_static_box(_v3(p, 0.6), Vector3(1.6, 1.2, 2.7), yaw)
+            continue
         var node := Node3D.new()
         node.position = _v3(p)
-        node.rotation.y = _rng.randf_range(0.0, TAU)
+        node.rotation.y = yaw
         add_child(node)
+        var log_mat := StandardMaterial3D.new()
+        log_mat.albedo_color = Color("#7a5a3c")
+        log_mat.roughness = 1.0
         for row in range(3):
             for col in range(4):
                 var log := MeshInstance3D.new()
@@ -1288,26 +1219,13 @@ func _build_woodpiles() -> void:
                 log.position = Vector3(-0.6 + col * 0.38, 0.2 + row * 0.36, 0)
                 log.rotation_degrees.z = 90
                 node.add_child(log)
-                var cap := MeshInstance3D.new()
-                var cm := CylinderMesh.new()
-                cm.top_radius = 0.17
-                cm.bottom_radius = 0.17
-                cm.height = 0.02
-                cm.radial_segments = 7
-                cap.mesh = cm
-                cap.material_override = end_mat
-                cap.position = Vector3(-0.6 + col * 0.38, 0.2 + row * 0.36, -1.31)
-                cap.rotation_degrees.x = 90
-                node.add_child(cap)
-        _add_static_box(_v3(p, 0.6), Vector3(1.6, 1.2, 2.7), node.rotation.y)
+        _add_static_box(_v3(p, 0.6), Vector3(1.6, 1.2, 2.7), yaw)
 
 # ---------------------------------------------------------------- клумбы
 
 func _build_flowerbeds() -> void:
-    var beds := [
-        Vector2(18, 76), Vector2(-12, 66), Vector2(48, 50),
-        Vector2(-52, 42), Vector2(-2, 28), Vector2(62, -2),
-    ]
+    # Клумбы только вдоль реальной главной улицы (OSM), без зашитых точек.
+    var beds: Array[Vector2] = []
     if _main_street.size() >= 2:
         var total := 0.0
         var next := 14.0
@@ -1424,64 +1342,7 @@ func _build_grass() -> void:
     add_child(mmi)
     print("Detail: трава %d" % placed)
 
-# ---------------------------------------------------------------- машины
-
-func _build_cars() -> void:
-    var spots := [
-        [Vector2(6, 84), 0.2], [Vector2(-32, 70), -0.1], [Vector2(70, 98), 0.15],
-        [Vector2(-46, -36), 1.4], [Vector2(88, -18), 1.5],
-    ]
-    var colors := [Color("#d8d5cc"), Color("#3f5f8a"), Color("#8a3f3a"), Color("#4a4f55"), Color("#6a7a4a")]
-    var tire := StandardMaterial3D.new()
-    tire.albedo_color = Color("#1c1c1c")
-    tire.roughness = 0.9
-    var glass := StandardMaterial3D.new()
-    glass.albedo_color = Color("#2a3a44")
-    glass.metallic = 0.4
-    glass.roughness = 0.2
-    for i in range(spots.size()):
-        var p: Vector2 = spots[i][0]
-        var ang: float = spots[i][1]
-        if _inside_building(p, 1.5):
-            continue
-        var node := Node3D.new()
-        node.position = _v3(p)
-        node.rotation.y = ang
-        add_child(node)
-        var body_mat := StandardMaterial3D.new()
-        body_mat.albedo_color = colors[i % colors.size()]
-        body_mat.roughness = 0.35
-        body_mat.metallic = 0.2
-        var body := MeshInstance3D.new()
-        var bm := BoxMesh.new()
-        bm.size = Vector3(1.75, 0.6, 3.9)
-        body.mesh = bm
-        body.material_override = body_mat
-        body.position.y = 0.62
-        node.add_child(body)
-        var cabin := MeshInstance3D.new()
-        var cm := BoxMesh.new()
-        cm.size = Vector3(1.6, 0.55, 1.9)
-        cabin.mesh = cm
-        cabin.material_override = glass
-        cabin.position = Vector3(0, 1.12, 0.1)
-        node.add_child(cabin)
-        for sx in [-0.88, 0.88]:
-            for sz in [-1.25, 1.25]:
-                var wheel := MeshInstance3D.new()
-                var wm := CylinderMesh.new()
-                wm.top_radius = 0.32
-                wm.bottom_radius = 0.32
-                wm.height = 0.2
-                wm.radial_segments = 12
-                wheel.mesh = wm
-                wheel.material_override = tire
-                wheel.position = Vector3(sx, 0.32, sz)
-                wheel.rotation_degrees.z = 90
-                node.add_child(wheel)
-        _add_static_box(_v3(p, 0.8), Vector3(1.8, 1.6, 4.0), ang)
-
-# ---------------------------------------------------------------- вывеска
+# ---------------------------------------------------------------- вывеска (название места — реальное; без выдуманных слоганов)
 
 func _build_signs() -> void:
     var p := Vector2(300, 32)
@@ -1518,78 +1379,7 @@ func _build_signs() -> void:
     label.modulate = Color("#f5edd6")
     label.outline_size = 10
     label.outline_modulate = Color("#1e2b20")
-    label.position = Vector3(0, 2.62, -0.08)
+    label.position = Vector3(0, 2.55, -0.08)
     label.rotation_degrees.y = 180
     node.add_child(label)
-    var sub := Label3D.new()
-    sub.text = "пасхальный отпор"
-    sub.font = load("res://fonts/DejaVuSans.ttf")
-    sub.font_size = 40
-    sub.pixel_size = 0.008
-    sub.modulate = Color("#ffd54a")
-    sub.outline_size = 8
-    sub.outline_modulate = Color("#1e2b20")
-    sub.position = Vector3(0, 2.22, -0.08)
-    sub.rotation_degrees.y = 180
-    node.add_child(sub)
     _add_static_box(_v3(p, 1.5), Vector3(4.6, 3.0, 0.2), deg_to_rad(90))
-
-# ---------------------------------------------------------------- пасхальный стол
-
-func _build_easter_table() -> void:
-    var p := Vector2(-4, 54)
-    var node := Node3D.new()
-    node.position = _v3(p)
-    print("Detail: пасхальный стол в ", node.position)
-    add_child(node)
-    var wood := StandardMaterial3D.new()
-    wood.albedo_color = Color("#7a5a3c")
-    wood.roughness = 0.9
-    var cloth := StandardMaterial3D.new()
-    cloth.albedo_color = Color("#f0e6d2")
-    cloth.roughness = 0.9
-    var top := MeshInstance3D.new()
-    var tm := BoxMesh.new()
-    tm.size = Vector3(2.4, 0.08, 1.1)
-    top.mesh = tm
-    top.material_override = cloth
-    top.position.y = 0.82
-    node.add_child(top)
-    for sx in [-1.0, 1.0]:
-        for sz in [-0.4, 0.4]:
-            var leg := MeshInstance3D.new()
-            var lm := BoxMesh.new()
-            lm.size = Vector3(0.08, 0.82, 0.08)
-            leg.mesh = lm
-            leg.material_override = wood
-            leg.position = Vector3(sx, 0.41, sz)
-            node.add_child(leg)
-    var colors := [Color("#d8452f"), Color("#2f6fd0"), Color("#e0b53a")]
-    for i in range(3):
-        var egg := MeshInstance3D.new()
-        var em := SphereMesh.new()
-        em.radius = 0.16
-        em.height = 0.24
-        em.radial_segments = 12
-        em.rings = 7
-        egg.mesh = em
-        var emat := StandardMaterial3D.new()
-        emat.albedo_color = colors[i]
-        emat.roughness = 0.35
-        egg.material_override = emat
-        egg.position = Vector3(-0.7 + i * 0.7, 1.0, 0)
-        egg.scale = Vector3(1.0, 1.3, 1.0)
-        node.add_child(egg)
-        var band := MeshInstance3D.new()
-        var bm := TorusMesh.new()
-        bm.inner_radius = 0.13
-        bm.outer_radius = 0.165
-        bm.rings = 16
-        bm.ring_segments = 6
-        band.mesh = bm
-        var band_mat := StandardMaterial3D.new()
-        band_mat.albedo_color = Color("#f5eddc")
-        band.material_override = band_mat
-        band.position = Vector3(-0.7 + i * 0.7, 1.0, 0)
-        node.add_child(band)
-    _add_static_box(_v3(p, 0.4), Vector3(2.4, 0.8, 1.1))

@@ -1,0 +1,28 @@
+{
+  "key": "well-village",
+  "role": "колодец",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "village-well",
+    "name": "Village Well",
+    "url": "https://tevy.dev/models/village-well",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 13892,
+    "lod1": 3752,
+    "lod2": 808
+  },
+  "notes": ""
+}

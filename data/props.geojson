@@ -1,0 +1,151 @@
+{
+  "type": "FeatureCollection",
+  "name": "zelenaya_roshcha_props",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "notes": "Реестр props локации: только объекты с подтверждением OSM / паспорт / панорама. Без выдуманных (пасхальный стол и т.п.).",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33665, 57.55645]
+      },
+      "properties": {
+        "prop_id": "h5-cabinet-se",
+        "prop_key": "cabinet-street-junction",
+        "role": "уличный электрошкаф",
+        "source": "yandex_pano",
+        "sources": ["yandex_pano", "observation"],
+        "passport_house": "5",
+        "osm_way": "738456821",
+        "pano_point": 43,
+        "evidence": "pano43 43_270/300/330 — синий шкаф у южного/ЮЗ угла дома 5 у дороги",
+        "yaw_deg": 90,
+        "scale": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33680, 57.55655]
+      },
+      "properties": {
+        "prop_id": "h5-dish-1",
+        "prop_key": "satellite-dish-small",
+        "role": "спутниковая тарелка",
+        "source": "yandex_pano",
+        "sources": ["yandex_pano", "observation"],
+        "passport_house": "5",
+        "osm_way": "738456821",
+        "pano_point": 43,
+        "evidence": "pano43 / house5_facade — тарелки на фасаде дома 5",
+        "yaw_deg": 180,
+        "height_m": 6.2,
+        "scale": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33685, 57.55670]
+      },
+      "properties": {
+        "prop_id": "h5-dish-2",
+        "prop_key": "satellite-dish-small",
+        "role": "спутниковая тарелка",
+        "source": "yandex_pano",
+        "sources": ["yandex_pano", "observation"],
+        "passport_house": "5",
+        "osm_way": "738456821",
+        "pano_point": 43,
+        "evidence": "pano43 / house5_facade — вторая тарелка на фасаде дома 5",
+        "yaw_deg": 200,
+        "height_m": 7.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33215, 57.55610]
+      },
+      "properties": {
+        "prop_id": "play-8a-swing",
+        "prop_key": "swing-two-seat",
+        "role": "качели",
+        "source": "observation",
+        "sources": ["observation", "yandex_sat"],
+        "passport_house": "8А",
+        "osm_way": "738456822",
+        "evidence": "obs/sat: детская площадка у дома 8А (не у дома 5)",
+        "yaw_deg": 15,
+        "scale": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33205, 57.55605]
+      },
+      "properties": {
+        "prop_id": "play-8a-slide",
+        "prop_key": "playground-slide",
+        "role": "горка",
+        "source": "observation",
+        "sources": ["observation", "yandex_sat"],
+        "passport_house": "8А",
+        "osm_way": "738456822",
+        "evidence": "obs/sat: детская площадка у дома 8А",
+        "yaw_deg": -20,
+        "scale": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33650, 57.55660]
+      },
+      "properties": {
+        "prop_id": "h5-yard-birch",
+        "prop_key": "tree-silver-birch",
+        "role": "берёза во дворе",
+        "source": "yandex_sat",
+        "sources": ["yandex_sat", "yandex_pano"],
+        "passport_house": "5",
+        "osm_way": "738456821",
+        "evidence": "sat/pano: деревья западного двора дома 5; берёза у дороги в огородах",
+        "yaw_deg": 40,
+        "scale": 1.05
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [38.33635, 57.55675]
+      },
+      "properties": {
+        "prop_id": "h5-yard-spruce",
+        "prop_key": "tree-young-spruce",
+        "role": "ель во дворе",
+        "source": "yandex_sat",
+        "sources": ["yandex_sat"],
+        "passport_house": "5",
+        "osm_way": "738456821",
+        "evidence": "sat: кроны во дворе З от дома 5",
+        "yaw_deg": 110,
+        "scale": 0.95
+      }
+    }
+  ]
+}

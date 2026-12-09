@@ -1,0 +1,21 @@
+{
+  "key": "trash-bin-metal",
+  "role": "урна",
+  "status": "downloaded",
+  "source": {
+    "site": "Poly Haven",
+    "asset": "metal_trash_can",
+    "url": "https://polyhaven.com/a/metal_trash_can",
+    "authors": [
+      "GurJas Studios"
+    ]
+  },
+  "license": "CC0",
+  "downloaded": "2026-12-09",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": {
+    "lod0": "lod0/metal_trash_can_1k.gltf"
+  },
+  "notes": "1k PBR + rust maps. Ближе к STALKER rust aesthetic."
+}

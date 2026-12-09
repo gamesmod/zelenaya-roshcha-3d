@@ -1,0 +1,47 @@
+{
+  "asset": "modular_chainlink_fence",
+  "resolution": "1k",
+  "format": "gltf",
+  "files": [
+    {
+      "path": "modular_chainlink_fence_1k.gltf",
+      "bytes": 41838,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_chainlink_fence/modular_chainlink_fence_1k.gltf"
+    },
+    {
+      "path": "modular_chainlink_fence.bin",
+      "bytes": 3168016,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_chainlink_fence/modular_chainlink_fence.bin"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_posts_nor_gl_1k.jpg",
+      "bytes": 505743,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_nor_gl_1k.jpg"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_wire_arm_1k.jpg",
+      "bytes": 694743,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_arm_1k.jpg"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_wire_nor_gl_1k.jpg",
+      "bytes": 664165,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_nor_gl_1k.jpg"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_wire_diff_1k.jpg",
+      "bytes": 670536,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_diff_1k.jpg"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_posts_arm_1k.jpg",
+      "bytes": 839858,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_arm_1k.jpg"
+    },
+    {
+      "path": "textures/modular_chainlink_fence_posts_diff_1k.jpg",
+      "bytes": 707116,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_diff_1k.jpg"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Firewood Stack",
+  "slug": "firewood-stack",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/firewood-stack",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 2.337,
+    "y": 1.704,
+    "z": 0.727
+  },
+  "triangles_by_lod": {
+    "lod0": 7454,
+    "lod1": 5182,
+    "lod2": 1238
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 960808,
+      "sha256": "8653c6c53f60670c22bb5b283410d949a79d6cd36251685c7cf922e7fa379fc8",
+      "sha256_expected": "8653c6c53f60670c22bb5b283410d949a79d6cd36251685c7cf922e7fa379fc8",
+      "match": true,
+      "triangles": 7454,
+      "url": "https://tevy.dev/models/firewood-stack/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 357024,
+      "sha256": "d7f10fcaa98dbda019dc0d17ca1ae8156a461d8ea4c32958ae59de9c8924004d",
+      "sha256_expected": "d7f10fcaa98dbda019dc0d17ca1ae8156a461d8ea4c32958ae59de9c8924004d",
+      "match": true,
+      "triangles": 5182,
+      "url": "https://tevy.dev/models/firewood-stack/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 103360,
+      "sha256": "8e5a079ac5793550bd35249f72fc8e45116c98831d709ca6353bb6740ab4e2f3",
+      "sha256_expected": "8e5a079ac5793550bd35249f72fc8e45116c98831d709ca6353bb6740ab4e2f3",
+      "match": true,
+      "triangles": 1238,
+      "url": "https://tevy.dev/models/firewood-stack/v1/lod2.glb"
+    }
+  ]
+}

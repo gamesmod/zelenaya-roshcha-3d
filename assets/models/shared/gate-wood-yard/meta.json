@@ -1,0 +1,28 @@
+{
+  "key": "gate-wood-yard",
+  "role": "калитка/ворота",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "wooden-gate",
+    "name": "Wooden Farm Gate",
+    "url": "https://tevy.dev/models/wooden-gate",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 404,
+    "lod1": 224,
+    "lod2": 154
+  },
+  "notes": ""
+}

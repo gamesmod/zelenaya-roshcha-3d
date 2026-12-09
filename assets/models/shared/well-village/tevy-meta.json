@@ -1,0 +1,40 @@
+{
+  "name": "Village Well",
+  "slug": "village-well",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/village-well",
+  "created": "2026-11-06",
+  "updated": "2026-11-06",
+  "version": 1,
+  "triangles_by_lod": {
+    "lod0": 13892,
+    "lod1": 3752,
+    "lod2": 808
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 790852,
+      "sha256": "b04e39b75e6a847b32de93d97da7149d748fafa9638dc73bd828b5a28a9f35b8",
+      "sha256_expected": "b04e39b75e6a847b32de93d97da7149d748fafa9638dc73bd828b5a28a9f35b8",
+      "match": true
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 276068,
+      "sha256": "ae8751739e4b4388479cc9f3566511624ae3133af712576d236f2c92a3fe9136",
+      "sha256_expected": "ae8751739e4b4388479cc9f3566511624ae3133af712576d236f2c92a3fe9136",
+      "match": true
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 76316,
+      "sha256": "75696cc8ed8daa1da99077804dabe36ca1f0e57775faefea94ba50880da95b30",
+      "sha256_expected": "75696cc8ed8daa1da99077804dabe36ca1f0e57775faefea94ba50880da95b30",
+      "match": true
+    }
+  ]
+}

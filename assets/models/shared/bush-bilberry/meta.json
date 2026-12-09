@@ -1,0 +1,28 @@
+{
+  "key": "bush-bilberry",
+  "role": "черника / куст",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "bilberry-bush",
+    "name": "Bilberry Bush",
+    "url": "https://tevy.dev/models/bilberry-bush",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 9124,
+    "lod1": 2834,
+    "lod2": 88
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

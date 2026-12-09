@@ -5,6 +5,8 @@ extends CharacterBody3D
 signal health_changed(hp: float, max_hp: float)
 signal hit_taken(egg: Node)
 signal reflect_success(egg: Node, perfect: bool)
+signal address_hover_changed(card: Dictionary, active: bool)
+signal address_opened(card: Dictionary)
 
 const WALK_SPEED := 4.4
 const SPRINT_SPEED := 6.9
@@ -15,6 +17,8 @@ const GRAVITY := 16.0
 const MOUSE_SENS := 0.0022
 const SWING_COOLDOWN := 0.42
 const HIT_RADIUS := 2.1
+const INTERACT_DIST := 4.5
+const ADDRESS_SIGN_MASK := 16
 
 var game: Node = null
 var sfx: Node = null
@@ -22,6 +26,7 @@ var health := 100.0
 var max_health := 100.0
 var camera: Camera3D
 var racket: Node3D
+var hovered_sign: Node3D = null
 
 var _pitch := 0.0
 var _yaw := 0.0
@@ -94,7 +99,12 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey:
         var key := event as InputEventKey
         if key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
-            if game.state == "playing":
+            var hud := get_tree().current_scene.get_node_or_null("HUD") if get_tree().current_scene else null
+            if hud != null and hud.has_method("is_dialog_open") and hud.is_dialog_open():
+                return
+            if hud != null and hud.has_method("is_passport_open") and hud.is_passport_open():
+                hud.hide_passport()
+            elif game.state == "playing":
                 game.toggle_pause()
             elif game.state == "paused":
                 game.resume()
@@ -104,8 +114,24 @@ func _unhandled_input(event: InputEvent) -> void:
                 DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
             else:
                 DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+        if game.state == "playing" and key.pressed and not key.echo:
+            var hud2 := get_tree().current_scene.get_node_or_null("HUD") if get_tree().current_scene else null
+            if hud2 != null and hud2.has_method("is_dialog_open") and hud2.is_dialog_open():
+                var num := -1
+                if key.keycode >= KEY_1 and key.keycode <= KEY_3:
+                    num = key.keycode - KEY_1
+                elif key.physical_keycode >= KEY_1 and key.physical_keycode <= KEY_3:
+                    num = key.physical_keycode - KEY_1
+                if num >= 0 and hud2.has_method("choose_dialog_by_index"):
+                    hud2.choose_dialog_by_index(num)
+                return
+            if key.keycode == KEY_E or key.physical_keycode == KEY_E \
+                    or Input.is_action_just_pressed("interact"):
+                _try_open_address_sign()
         return
     if game.state != "playing":
+        return
+    if game.has_method("is_dialog_open") and game.is_dialog_open():
         return
     if event is InputEventMouseMotion:
         var mm := event as InputEventMouseMotion
@@ -134,7 +160,9 @@ func _physics_process(delta: float) -> void:
         return
     if game.state != "playing":
         velocity = Vector3.ZERO
+        _set_hovered_sign(null)
         return
+    _update_address_hover()
     var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var basis := Basis(Vector3.UP, _yaw)
     var wish := basis * Vector3(input.x, 0.0, input.y)
@@ -244,13 +272,18 @@ func take_egg_hit(egg: Node) -> void:
         return
     if _i_frames > 0.0:
         return
+    var dmg := float(egg.damage) if egg != null else 12.0
+    if dmg <= 0.0:
+        return
     _i_frames = 0.75
-    health = maxf(0.0, health - egg.damage)
+    health = maxf(0.0, health - dmg)
     _shake = 1.0
     if sfx:
         sfx.play("damage", -2.0, randf_range(0.9, 1.1))
     health_changed.emit(health, max_health)
     hit_taken.emit(egg)
+    if game.has_method("on_player_hit"):
+        game.on_player_hit(egg)
     if health <= 0.0:
         game.player_died()
 
@@ -260,3 +293,37 @@ func heal(amount: float) -> void:
 
 func is_alive() -> bool:
     return health > 0.0
+
+func _update_address_hover() -> void:
+    if camera == null:
+        _set_hovered_sign(null)
+        return
+    var from := camera.global_position
+    var to := from - camera.global_transform.basis.z * INTERACT_DIST
+    var space := get_world_3d().direct_space_state
+    var query := PhysicsRayQueryParameters3D.create(from, to, ADDRESS_SIGN_MASK)
+    query.collide_with_areas = false
+    var hit := space.intersect_ray(query)
+    if hit.is_empty():
+        _set_hovered_sign(null)
+        return
+    var col: Object = hit.get("collider")
+    if col is Node3D and (col as Node3D).is_in_group("address_signs"):
+        _set_hovered_sign(col as Node3D)
+    else:
+        _set_hovered_sign(null)
+
+func _set_hovered_sign(sign: Node3D) -> void:
+    if hovered_sign == sign:
+        return
+    hovered_sign = sign
+    if sign != null and sign.has_meta("passport_card"):
+        address_hover_changed.emit(sign.get_meta("passport_card"), true)
+    else:
+        address_hover_changed.emit({}, false)
+
+func _try_open_address_sign() -> void:
+    if hovered_sign == null or not hovered_sign.has_meta("passport_card"):
+        return
+    var card: Dictionary = hovered_sign.get_meta("passport_card")
+    address_opened.emit(card)

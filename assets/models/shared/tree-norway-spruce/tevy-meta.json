@@ -1,0 +1,51 @@
+{
+  "name": "Norway Spruce",
+  "slug": "norway-spruce",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/norway-spruce",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 9.99,
+    "y": 20.595,
+    "z": 9.077
+  },
+  "triangles_by_lod": {
+    "lod0": 41432,
+    "lod1": 14282,
+    "lod2": 2520
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 4735960,
+      "sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+      "sha256_expected": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+      "match": true,
+      "triangles": 41432,
+      "url": "https://tevy.dev/models/norway-spruce/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 1837856,
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "sha256_expected": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "match": true,
+      "triangles": 14282,
+      "url": "https://tevy.dev/models/norway-spruce/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 507592,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "sha256_expected": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "match": true,
+      "triangles": 2520,
+      "url": "https://tevy.dev/models/norway-spruce/v1/lod2.glb"
+    }
+  ]
+}
