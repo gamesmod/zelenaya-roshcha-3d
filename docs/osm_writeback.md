@@ -7,6 +7,8 @@
 **Library rule:** project store `docs/osm-primary-source-rule.md` —
 primary = рунет кадастр/паспорта; local JSON = cache; secondary =
 OSM / Yandex / Google / other public cartography; cadastral wins on conflict.
+Canonical building tags only: `docs/osm_building_tags.md` (Map Features /
+Simple 3D — invent none).
 
 Токены и client secret **никогда** не коммитить и не печатать в лог.
 
@@ -112,6 +114,12 @@ Changeset flow: `PUT /changeset/create` → refresh way versions →
 | Google Maps API | **Not configured** — visual secondary only |
 
 ---
+
+## Canonical tags on writeback
+
+Only keys in `CANONICAL_OSM_TAGS` / `docs/osm_building_tags.md` are uploaded.
+Non-canonical project fields (`cadastre`, entrance counts, `facade_ref`) stay
+in GeoJSON and are never invented as OSM keys.
 
 ## Attribution
 

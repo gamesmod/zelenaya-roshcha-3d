@@ -66,15 +66,91 @@ SOURCE_TAG = (
     "Runet cadastral/passport (mkdbase/GIS ZKH) + secondary cartography cache"
 )
 
+# Canonical OSM keys only (Map Features / Simple 3D / Key:*). Invent none.
+# See docs/osm_building_tags.md.
+CANONICAL_OSM_TAGS = frozenset(
+    {
+        "building",
+        "building:use",
+        "building:levels",
+        "building:levels:underground",
+        "building:min_level",
+        "building:flats",
+        "building:material",
+        "building:colour",
+        "height",
+        "min_height",
+        "roof:shape",
+        "roof:material",
+        "roof:colour",
+        "roof:levels",
+        "roof:height",
+        "roof:orientation",
+        "roof:direction",
+        "roof:angle",
+        "addr:housenumber",
+        "addr:housename",
+        "addr:place",
+        "addr:street",
+        "addr:city",
+        "addr:suburb",
+        "addr:postcode",
+        "addr:country",
+        "addr:full",
+        "addr:unit",
+        "addr:floor",
+        "name",
+        "start_date",
+        "architect",
+        "ref",
+        "image",
+        "wikimedia_commons",
+        "source",
+        "note",
+    }
+)
+
+# Friendly GeoJSON property → canonical OSM key
 GEOJSON_TO_OSM = {
+    "building": "building",
+    "building_use": "building:use",
     "levels": "building:levels",
     "levels_underground": "building:levels:underground",
-    "height_m": "height",
-    "roof_type": "roof:shape",
-    "roof_material": "roof:material",
+    "building_min_level": "building:min_level",
+    "flats": "building:flats",
     "wall_material": "building:material",
     "building_colour": "building:colour",
+    "height_m": "height",
+    "min_height_m": "min_height",
+    "roof_type": "roof:shape",
+    "roof_material": "roof:material",
     "roof_colour": "roof:colour",
+    "roof_levels": "roof:levels",
+    "roof_height_m": "roof:height",
+    "roof_orientation": "roof:orientation",
+    "roof_direction": "roof:direction",
+    "roof_angle": "roof:angle",
+    "name": "name",
+    "start_date": "start_date",
+    "architect": "architect",
+    "ref": "ref",
+    "image": "image",
+    "wikimedia_commons": "wikimedia_commons",
+    "note": "note",
+}
+
+ADDR_TO_OSM = {
+    "housenumber": "addr:housenumber",
+    "housename": "addr:housename",
+    "place": "addr:place",
+    "street": "addr:street",
+    "city": "addr:city",
+    "suburb": "addr:suburb",
+    "postcode": "addr:postcode",
+    "country": "addr:country",
+    "full": "addr:full",
+    "unit": "addr:unit",
+    "floor": "addr:floor",
 }
 
 
@@ -329,6 +405,18 @@ def count_osmchange(path: Path) -> dict[str, int]:
     return counts
 
 
+def filter_canonical_tags(tags: dict[str, Any]) -> dict[str, str]:
+    """Keep only wiki-canonical keys; drop invented keys silently."""
+    out: dict[str, str] = {}
+    for k, v in tags.items():
+        if k not in CANONICAL_OSM_TAGS:
+            continue
+        if v is None or v == "":
+            continue
+        out[k] = str(v)
+    return out
+
+
 def plan_from_geojson(path: Path) -> list[dict[str, Any]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     plans: list[dict[str, Any]] = []
@@ -342,23 +430,23 @@ def plan_from_geojson(path: Path) -> list[dict[str, Any]]:
             val = props.get(prop)
             if val is None or val == "":
                 continue
-            gap_name = {
-                "levels": "levels",
-                "height_m": "height",
-                "roof_type": "roof_type",
-                "roof_material": "roof_material",
-                "wall_material": "wall_material",
-            }.get(prop)
-            if gap_name and props.get(f"gap_{gap_name}"):
+            if props.get(f"gap_{prop}") or props.get(
+                f"gap_{osm_key.replace(':', '_')}"
+            ):
                 continue
             tags[osm_key] = str(val)
         addr = props.get("addr") or {}
-        if addr.get("housenumber") and not props.get("gap_addr"):
-            tags["addr:housenumber"] = str(addr["housenumber"])
-            if addr.get("place"):
-                tags["addr:place"] = str(addr["place"])
-            if addr.get("street"):
-                tags["addr:street"] = str(addr["street"])
+        if isinstance(addr, dict) and not props.get("gap_addr"):
+            for field, osm_key in ADDR_TO_OSM.items():
+                val = addr.get(field)
+                if val is None or val == "":
+                    continue
+                tags[osm_key] = str(val)
+        # Passthrough exact osm_tags (allowlist filtered)
+        raw_osm = props.get("osm_tags") or {}
+        if isinstance(raw_osm, dict):
+            tags.update(filter_canonical_tags(raw_osm))
+        tags = filter_canonical_tags(tags)
         if not tags:
             continue
         plans.append(
