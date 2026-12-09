@@ -232,6 +232,17 @@ func _splat(pos: Vector3, normal: Vector3) -> void:
     var basis := Basis.looking_at(-normal, up)
     splat.global_transform = Transform3D(basis, pos + normal * 0.012)
     splat.rotation.z += randf_range(0.0, TAU)
+    splat.set_meta("interact_kind", "pickup")
+    splat.set_meta("interact_label", "яйцо")
+    var body := StaticBody3D.new()
+    body.collision_layer = 16
+    body.collision_mask = 0
+    var shape := CollisionShape3D.new()
+    var sphere := SphereShape3D.new()
+    sphere.radius = 0.28
+    shape.shape = sphere
+    body.add_child(shape)
+    splat.add_child(body)
     var tween := splat.create_tween()
     tween.tween_interval(6.0)
     tween.tween_property(mat, "albedo_color:a", 0.0, 4.0)

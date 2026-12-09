@@ -65,6 +65,8 @@ var _dialog_prompt: Dictionary = {}
 
 func _ready() -> void:
     add_to_group("throwers")
+    set_meta("interact_kind", "talk")
+    set_meta("interact_label", "житель")
     character_kind = CharacterTypes.kind_from_id(character_id)
     _apply_profile(CharacterTypes.profile(character_kind))
     _anchor = global_position
@@ -98,6 +100,16 @@ func _apply_profile(p: Dictionary) -> void:
     egg_breaks_on_player = bool(p.get("egg_breaks_on_player", true))
     egg_is_rotten = bool(p.get("egg_is_rotten", false))
     _dialog_prompt = CharacterTypes.dialog_for(character_kind)
+
+func talk_line() -> String:
+    var lines := [
+        "Не подходи. Яйца у меня не для омлета.",
+        "Отбивай ракеткой, если руки помнят.",
+        "Это наш двор. Пасха ещё не кончилась.",
+    ]
+    var i := int(get_meta("talk_i", 0))
+    set_meta("talk_i", (i + 1) % lines.size())
+    return lines[i]
 
 func setup(game_node: Node, player_node: Node3D, interval: float, aim: float) -> void:
     game = game_node

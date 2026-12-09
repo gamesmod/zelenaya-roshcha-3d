@@ -77,6 +77,10 @@ func _ready() -> void:
     world.build_finished.connect(_on_build_finished)
     world.build_failed.connect(_on_build_failed)
     hud.setup(game, player, world)
+    var interact := preload("res://scripts/interact.gd").new()
+    interact.name = "Interact"
+    interact.setup(player, hud, game)
+    player.add_child(interact)
     print("Main: старт | renderer=%s" % RenderingServer.get_video_adapter_name())
     world.build()
 

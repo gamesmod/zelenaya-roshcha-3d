@@ -1,51 +1,184 @@
-# Tag-only release build. Intentionally not triggered on push/PR to main
-# (avoids burning Actions minutes on every agent branch).
+# Сборка и публикация релиза «Зелёная Роща 3D».
+# Запуск: тег v* (например v0.2.0) или Actions → Release → Run workflow.
 name: Release
 
 on:
   push:
     tags:
-      - 'v*'
-  # Manual re-run without pushing a new tag.
+      - "v*"
   workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Создать GitHub Release (нужен tag_name)"
+        type: boolean
+        default: false
+      tag_name:
+        description: "Имя тега/релиза, например v0.2.0-dev.1"
+        type: string
+        required: false
+        default: ""
 
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  GODOT_VERSION: "4.7.2"
+
+permissions:
+  contents: write
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
+  export:
+    name: Export ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            preset: Windows Desktop
+            out: releases/ZelenayaRoshcha3D.exe
+            artifact: ZelenayaRoshcha3D-windows
+          - os: ubuntu-latest
+            label: Linux
+            preset: Linux
+            out: releases/ZelenayaRoshcha3D.x86_64
+            artifact: ZelenayaRoshcha3D-linux
 
-      # GDScript-only project: standard (non-.NET) editor is enough and smaller.
-      # chickensoft-games/setup-godot caches downloads when cache: true (default).
-      - name: Setup Godot
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot ${{ env.GODOT_VERSION }}
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: "4.7.2"
+          version: ${{ env.GODOT_VERSION }}
           use-dotnet: false
           include-templates: true
-          cache: true
 
-      - name: Build Windows
+      - name: Strip MCP autoload (addon is gitignored)
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path("project.godot")
+          text = path.read_text(encoding="utf-8")
+          out = []
+          for line in text.splitlines(True):
+              if "MCPRuntimeServer" in line:
+                  continue
+              if "godot_mcp_toolkit/plugin.cfg" in line:
+                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg", ', "")
+                  line = line.replace(', "res://addons/godot_mcp_toolkit/plugin.cfg"', "")
+                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg"', "")
+              out.append(line)
+          path.write_text("".join(out), encoding="utf-8")
+          print("project.godot: MCP autoload/plugin removed for CI")
+          PY
+
+      - name: Import project
+        shell: bash
         run: |
           mkdir -p releases
-          godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRoshcha3D.exe
+          godot --headless --path . --import || true
 
-      - name: Build Linux
+      - name: Export ${{ matrix.preset }}
+        shell: bash
         run: |
           mkdir -p releases
-          godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x86_64
+          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}"
+          ls -la releases
 
-      - name: Create GitHub Release
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.out }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: export
+    runs-on: ubuntu-latest
+    if: >
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' &&
+       inputs.create_release == true &&
+       inputs.tag_name != '')
+    steps:
+      - name: Checkout (full history for changelog)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: ZelenayaRoshcha3D-windows
+          path: dist
+
+      - name: Download Linux build
+        uses: actions/download-artifact@v4
+        with:
+          name: ZelenayaRoshcha3D-linux
+          path: dist
+
+      - name: Make Linux binary executable
+        run: chmod +x dist/ZelenayaRoshcha3D.x86_64
+
+      - name: Build release notes
+        id: notes
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          GODOT_VERSION: ${{ env.GODOT_VERSION }}
+        run: |
+          set -euo pipefail
+          PREV="$(git describe --tags --abbrev=0 --match 'v*' "${TAG}^" 2>/dev/null || true)"
+          if [ -z "${PREV}" ]; then
+            PREV="$(git tag -l 'v*' --sort=-v:refname | sed -n '2p' || true)"
+          fi
+          if [ -n "${PREV}" ] && [ "${PREV}" != "${TAG}" ]; then
+            RANGE="${PREV}..${TAG}"
+            RANGE_LABEL="с ${PREV} по ${TAG}"
+          else
+            RANGE="$(git rev-list --max-parents=0 HEAD)..${TAG}"
+            RANGE_LABEL="до ${TAG}"
+          fi
+          {
+            echo "FPS «Пасхальный отпор» в посёлке Зелёная Роща."
+            echo
+            echo "## Что вошло"
+            echo
+            echo "- **E — действие**: луч из камеры; дверь открыть/закрыть, житель — реплика, предмет — подобрать, дом — паспорт"
+            echo "- **HUD**: подсказка по контексту и карточка сведений о доме"
+            echo "- **Метатели и яйца**: взаимодействие с жителями и подбор разбитых яиц"
+            echo "- **Детализация посёлка**: интерактивные створки подъездов"
+            echo "- **Сборка**: Windows и Linux, Godot ${GODOT_VERSION}, PCK встроен в бинарник"
+            echo "- **CI**: GitHub Action экспорта и публикации релиза"
+            echo
+            echo "## Сборки"
+            echo
+            echo "- Windows x86_64 — \`ZelenayaRoshcha3D.exe\`"
+            echo "- Linux x86_64 — \`ZelenayaRoshcha3D.x86_64\`"
+            echo
+            echo "## Коммиты (${RANGE_LABEL})"
+            echo
+            git log --no-merges --pretty=format:'- %s (%h)' "${RANGE}" || echo "- (нет записей)"
+            echo
+            echo
+            echo "Данные OSM © OpenStreetMap contributors (ODbL 1.0), тайлы © Яндекс."
+          } > RELEASE_BODY.md
+          echo "---- RELEASE_BODY.md ----"
+          cat RELEASE_BODY.md
+
+      - name: Create or update release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          name: Зелёная Роща 3D ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          draft: ${{ github.event_name == 'workflow_dispatch' }}
+          generate_release_notes: false
+          body_path: RELEASE_BODY.md
           files: |
-            releases/ZelenayaRoshcha3D.exe
-            releases/ZelenayaRoshcha3D.x86_64
+            dist/ZelenayaRoshcha3D.exe
+            dist/ZelenayaRoshcha3D.x86_64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

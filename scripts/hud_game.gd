@@ -200,13 +200,13 @@ func _build_message() -> void:
     _root.add_child(_message)
 
 func _build_hint() -> void:
-    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар ракеткой   •   E — паспорт дома   •   Shift — бег   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
+    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар   •   E — действие   •   Shift — бег   •   Пробел — прыжок   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
     _hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
     _hint.position = Vector2(-700, -40)
     _hint.custom_minimum_size = Vector2(1400, 24)
     _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _root.add_child(_hint)
-    _interact_hint = _make_label("E — открыть паспорт дома", 20, Color("#ffd54a"), true)
+    _interact_hint = _make_label("E — действие", 20, Color("#ffd54a"), true)
     _interact_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
     _interact_hint.position = Vector2(-280, -78)
     _interact_hint.custom_minimum_size = Vector2(560, 28)
@@ -414,7 +414,7 @@ func _build_menus() -> void:
     var spacer := Control.new()
     spacer.custom_minimum_size = Vector2(0, 8)
     v.add_child(spacer)
-    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nE — паспорт дома     Shift — бег     Esc — пауза\nПодбирайте куличи — они восстанавливают здоровье", 17, Color(0.85, 0.92, 0.82, 0.95))
+    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nE — действие     Shift — бег     Пробел — прыжок     Esc — пауза\nПодбирайте куличи — они восстанавливают здоровье", 17, Color(0.85, 0.92, 0.82, 0.95))
     controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     v.add_child(controls)
     var b := _make_button("ИГРАТЬ", 360)
@@ -538,7 +538,32 @@ func _on_address_hover(card: Dictionary, active: bool) -> void:
         _interact_hint.text = "E — паспорт дома %s" % num if num != "" else "E — открыть паспорт дома"
         _interact_hint.visible = _hint.visible
     else:
-        _interact_hint.visible = false
+        # Не гасим подсказку, если её выставил универсальный Interact (дверь/житель).
+        if _interact_hint.text.begins_with("E — паспорт"):
+            _interact_hint.visible = false
+
+func set_interact_prompt(text: String) -> void:
+    ## Подсказка от scripts/interact.gd (дверь, житель, предмет, дом).
+    if _interact_hint == null:
+        return
+    if text == "":
+        if _interact_hint.visible and not _interact_hint.text.begins_with("E — паспорт"):
+            _interact_hint.visible = false
+        return
+    _interact_hint.text = text
+    _interact_hint.visible = game != null and str(game.state) == "playing"
+
+func show_interact_card(title: String, body: String) -> void:
+    ## Простая карточка для Interact: переиспользуем панель паспорта.
+    if _passport_panel == null:
+        return
+    hide_npc_dialog()
+    _passport_title.text = title
+    _passport_body.text = body
+    _passport_panel.visible = true
+
+func hide_interact_card() -> void:
+    hide_passport()
 
 func _on_address_opened(card: Dictionary) -> void:
     show_passport(card)

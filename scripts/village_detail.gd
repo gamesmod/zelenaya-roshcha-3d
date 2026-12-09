@@ -680,10 +680,9 @@ func _build_entrances() -> void:
             _st_box(canopy_st, xf * Vector3(-1.1, 1.28, 1.05), Vector3(0.09, 2.55, 0.09), xf.basis, Color("#6a4c30"))
             _st_box(canopy_st, xf * Vector3(1.1, 1.28, 1.05), Vector3(0.09, 2.55, 0.09), xf.basis, Color("#6a4c30"))
             _st_box(step_st, xf * Vector3(0, 0.07, 0.62), Vector3(2.5, 0.14, 1.05), xf.basis, step_col)
-            # Рама и дверь.
+            # Рама остаётся общей сеткой, створка — отдельный узел: её открывает E.
             _st_box(frame_st, xf * Vector3(0, 1.25, 0.06), Vector3(1.95, 2.5, 0.12), xf.basis, frame_col)
-            _st_box(door_st, xf * Vector3(0, 1.1, 0.12), Vector3(1.5, 2.2, 0.10), xf.basis, door_col)
-            _st_box(door_st, xf * Vector3(0.52, 1.05, 0.19), Vector3(0.06, 0.06, 0.05), xf.basis, Color("#c9b26a"))
+            _spawn_door(xf)
             # Табличка с номером дома — на среднем подъезде (интерактивный паспорт).
             if number != "" and not label_placed:
                 label_placed = true
@@ -726,6 +725,49 @@ func _build_entrances() -> void:
         mi.name = str(entry[2])
         add_child(mi)
     print("Detail: подъездов %d, номеров %d" % [door_count, label_count])
+
+func _spawn_door(xf: Transform3D) -> void:
+    var root := Node3D.new()
+    root.name = "Door"
+    root.transform = xf
+    add_child(root)
+    var hinge := Node3D.new()
+    hinge.name = "Hinge"
+    hinge.position = Vector3(-0.75, 0.0, 0.12)
+    root.add_child(hinge)
+    var leaf := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = Vector3(1.5, 2.2, 0.10)
+    leaf.mesh = box
+    leaf.position = Vector3(0.75, 1.1, 0.0)
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color("#5a4030")
+    mat.roughness = 0.9
+    leaf.material_override = mat
+    hinge.add_child(leaf)
+    var knob := MeshInstance3D.new()
+    var knob_box := BoxMesh.new()
+    knob_box.size = Vector3(0.06, 0.06, 0.05)
+    knob.mesh = knob_box
+    knob.position = Vector3(1.27, 1.05, 0.07)
+    var knob_mat := StandardMaterial3D.new()
+    knob_mat.albedo_color = Color("#c9b26a")
+    knob_mat.metallic = 0.4
+    knob_mat.roughness = 0.35
+    knob.material_override = knob_mat
+    hinge.add_child(knob)
+    var body := AnimatableBody3D.new()
+    body.collision_layer = 2
+    body.collision_mask = 0
+    body.position = Vector3(0.75, 1.1, 0.0)
+    var shape := CollisionShape3D.new()
+    var sh := BoxShape3D.new()
+    sh.size = Vector3(1.5, 2.2, 0.12)
+    shape.shape = sh
+    body.add_child(shape)
+    hinge.add_child(body)
+    hinge.set_meta("interact_kind", "door")
+    hinge.set_meta("door_open", false)
 
 func _spawn_address_sign(pos: Vector3, basis: Basis, number: String, tags: Dictionary, building_id: int) -> void:
     ## Интерактивная табличка: луч игрока + клавиша E → паспорт в HUD.
