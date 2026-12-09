@@ -41,6 +41,7 @@ data/pano/tiles0/
 tools/village_dump.txt
 __pycache__/
 *.pyc
+data/area_updates.writeback-draft.json
 
 # OSM intermediates (source of truth: data/area.osm + *.osmChange)
 data/area_updated.osm
