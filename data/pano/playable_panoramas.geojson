@@ -1,0 +1,1677 @@
+{
+  "type": "FeatureCollection",
+  "name": "zelenaya-roshcha-playable-panoramas",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "properties": {
+    "description": "Панорамы внутри world_boundary: файл ↔ координаты ↔ OSM building ↔ сторона фасада",
+    "source_canon": "data/pano/panoramas.json",
+    "boundary": "data/world_boundary.geojson",
+    "equirect_dir": "assets/panoramas/equirect",
+    "level": 1,
+    "count": 48,
+    "bytes_total": 156055733,
+    "copied_from_cache": 48,
+    "downloaded": 0,
+    "missing": [],
+    "generated": "2026-12-09T21:57:26Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3399367705,
+          57.5546062287
+        ]
+      },
+      "properties": {
+        "num": 10,
+        "oid": "1302448454_653717220_23_1747309386",
+        "imageId": "UdnX3FJqxoyV",
+        "lon": 38.3399367705,
+        "lat": 57.5546062287,
+        "file": "assets/panoramas/equirect/38.339937_57.554606_1302448454_653717220_23_1747309386.jpg",
+        "bytes": 2830280,
+        "origin": [
+          205.61,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232722",
+        "osm_addr": "35",
+        "facade_side": "E",
+        "facade_bearing_deg": 104.1,
+        "view_bearing_deg": 284.1,
+        "building_dist_m": 52.33,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.340158654700005,
+          57.5548479119
+        ]
+      },
+      "properties": {
+        "num": 11,
+        "oid": "1302449778_653714538_23_1747309388",
+        "imageId": "I9c2o6VUAQCT",
+        "lon": 38.340158654700005,
+        "lat": 57.5548479119,
+        "file": "assets/panoramas/equirect/38.340159_57.554848_1302449778_653714538_23_1747309388.jpg",
+        "bytes": 2901430,
+        "origin": [
+          205.92,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645665",
+        "osm_addr": "40Г",
+        "facade_side": "SW",
+        "facade_bearing_deg": 206.9,
+        "view_bearing_deg": 56.0,
+        "building_dist_m": 35.77,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.340221089,
+          57.554915896400004
+        ]
+      },
+      "properties": {
+        "num": 12,
+        "oid": "1302450150_653713783_23_1747309388",
+        "imageId": "BGQTnMR9VLmu",
+        "lon": 38.340221089,
+        "lat": 57.554915896400004,
+        "file": "assets/panoramas/equirect/38.340221_57.554916_1302450150_653713783_23_1747309388.jpg",
+        "bytes": 2915879,
+        "origin": [
+          206.44,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645665",
+        "osm_addr": "40Г",
+        "facade_side": "SW",
+        "facade_bearing_deg": 206.9,
+        "view_bearing_deg": 64.4,
+        "building_dist_m": 28.76,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3404510674,
+          57.5551609756
+        ]
+      },
+      "properties": {
+        "num": 13,
+        "oid": "1302451522_653711064_23_1747309391",
+        "imageId": "UfrwBb9lXJxZ",
+        "lon": 38.3404510674,
+        "lat": 57.5551609756,
+        "file": "assets/panoramas/equirect/38.340451_57.555161_1302451522_653711064_23_1747309391.jpg",
+        "bytes": 3142535,
+        "origin": [
+          206.94,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645665",
+        "osm_addr": "40Г",
+        "facade_side": "NW",
+        "facade_bearing_deg": 296.8,
+        "view_bearing_deg": 116.8,
+        "building_dist_m": 17.61,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3405833026,
+          57.555297035900004
+        ]
+      },
+      "properties": {
+        "num": 14,
+        "oid": "1302452311_653709554_23_1747309392",
+        "imageId": "9PWX4mgSqdD0",
+        "lon": 38.3405833026,
+        "lat": 57.555297035900004,
+        "file": "assets/panoramas/equirect/38.340583_57.555297_1302452311_653709554_23_1747309392.jpg",
+        "bytes": 2933872,
+        "origin": [
+          208.47,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645620",
+        "osm_addr": null,
+        "facade_side": "NW",
+        "facade_bearing_deg": 296.8,
+        "view_bearing_deg": 116.8,
+        "building_dist_m": 17.4,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3364285255,
+          57.55547129659998
+        ]
+      },
+      "properties": {
+        "num": 15,
+        "oid": "1302427527_653707620_23_1747309875",
+        "imageId": "vZXgdfz5bMqR",
+        "lon": 38.3364285255,
+        "lat": 57.55547129659998,
+        "file": "assets/panoramas/equirect/38.336429_57.555471_1302427527_653707620_23_1747309875.jpg",
+        "bytes": 3764014,
+        "origin": [
+          8.33000000000001,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456830",
+        "osm_addr": "17",
+        "facade_side": "N",
+        "facade_bearing_deg": 9.8,
+        "view_bearing_deg": 189.8,
+        "building_dist_m": 28.28,
+        "observations": [
+          {
+            "way": "738456830",
+            "addr": "17",
+            "view": "015_180.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.335877932399995,
+          57.55553335039997
+        ]
+      },
+      "properties": {
+        "num": 16,
+        "oid": "1302424242_653706931_23_1747309891",
+        "imageId": "LEV6Kkgb3etX",
+        "lon": 38.335877932399995,
+        "lat": 57.55553335039997,
+        "file": "assets/panoramas/equirect/38.335878_57.555533_1302424242_653706931_23_1747309891.jpg",
+        "bytes": 3380254,
+        "origin": [
+          99.96,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456827",
+        "osm_addr": "18",
+        "facade_side": "S",
+        "facade_bearing_deg": 190.2,
+        "view_bearing_deg": 10.2,
+        "building_dist_m": 2.89,
+        "observations": [
+          {
+            "way": "738456827",
+            "addr": "18",
+            "view": "016_000.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33544530839999,
+          57.55557411969998
+        ]
+      },
+      "properties": {
+        "num": 17,
+        "oid": "1302421662_653706479_23_1747309897",
+        "imageId": "XwieYHsPcnNz",
+        "lon": 38.33544530839999,
+        "lat": 57.55557411969998,
+        "file": "assets/panoramas/equirect/38.335445_57.555574_1302421662_653706479_23_1747309897.jpg",
+        "bytes": 3293175,
+        "origin": [
+          97.29,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456827",
+        "osm_addr": "18",
+        "facade_side": "W",
+        "facade_bearing_deg": 280.2,
+        "view_bearing_deg": 78.7,
+        "building_dist_m": 8.18,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3408854309,
+          57.5555897269
+        ]
+      },
+      "properties": {
+        "num": 18,
+        "oid": "1302454113_653706305_23_1747309395",
+        "imageId": "3vQoGcuiW65E",
+        "lon": 38.3408854309,
+        "lat": 57.5555897269,
+        "file": "assets/panoramas/equirect/38.340885_57.555590_1302454113_653706305_23_1747309395.jpg",
+        "bytes": 4274831,
+        "origin": [
+          209.39,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645629",
+        "osm_addr": "40",
+        "facade_side": "NW",
+        "facade_bearing_deg": 296.8,
+        "view_bearing_deg": 116.8,
+        "building_dist_m": 25.77,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3354710029,
+          57.55568156119998
+        ]
+      },
+      "properties": {
+        "num": 19,
+        "oid": "1302421815_653705286_23_1747309921",
+        "imageId": "UOX4o1vYcCup",
+        "lon": 38.3354710029,
+        "lat": 57.55568156119998,
+        "file": "assets/panoramas/equirect/38.335471_57.555682_1302421815_653705286_23_1747309921.jpg",
+        "bytes": 3316093,
+        "origin": [
+          191.41,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456828",
+        "osm_addr": "18А",
+        "facade_side": "E",
+        "facade_bearing_deg": 100.0,
+        "view_bearing_deg": 280.0,
+        "building_dist_m": 7.48,
+        "observations": [
+          {
+            "way": "738456828",
+            "addr": "18А",
+            "view": "019_270.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3364956739,
+          57.55571930760002
+        ]
+      },
+      "properties": {
+        "num": 20,
+        "oid": "1302427927_653704867_23_1747309707",
+        "imageId": "agFNsAdmw38e",
+        "lon": 38.3364956739,
+        "lat": 57.55571930760002,
+        "file": "assets/panoramas/equirect/38.336496_57.555719_1302427927_653704867_23_1747309707.jpg",
+        "bytes": 3833231,
+        "origin": [
+          274.45,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456827",
+        "osm_addr": "18",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.2,
+        "view_bearing_deg": 205.2,
+        "building_dist_m": 9.42,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33673147259999,
+          57.555730901599986
+        ]
+      },
+      "properties": {
+        "num": 21,
+        "oid": "1302429334_653704739_23_1747309993",
+        "imageId": "FURkYGXeWLZA",
+        "lon": 38.33673147259999,
+        "lat": 57.555730901599986,
+        "file": "assets/panoramas/equirect/38.336731_57.555731_1302429334_653704739_23_1747309993.jpg",
+        "bytes": 3903513,
+        "origin": [
+          56,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456826",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 10.2,
+        "view_bearing_deg": 190.2,
+        "building_dist_m": 11.34,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33689121769999,
+          57.55575809900001
+        ]
+      },
+      "properties": {
+        "num": 22,
+        "oid": "1302430287_653704437_23_1747309982",
+        "imageId": "6BSVbLoI8Zri",
+        "lon": 38.33689121769999,
+        "lat": 57.55575809900001,
+        "file": "assets/panoramas/equirect/38.336891_57.555758_1302430287_653704437_23_1747309982.jpg",
+        "bytes": 3379979,
+        "origin": [
+          359.02,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232724",
+        "osm_addr": "27",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.2,
+        "view_bearing_deg": 113.5,
+        "building_dist_m": 72.28,
+        "observations": [
+          {
+            "way": "1380232724",
+            "addr": "27",
+            "view": "022_120.jpg"
+          },
+          {
+            "way": "1380232727",
+            "addr": "32",
+            "view": "022_150.jpg"
+          },
+          {
+            "way": "1380232723",
+            "addr": "",
+            "view": "022_120.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.341112209,
+          57.555805153299985
+        ]
+      },
+      "properties": {
+        "num": 23,
+        "oid": "1302455466_653703915_23_1747309398",
+        "imageId": "6dX0kOJjsnEF",
+        "lon": 38.341112209,
+        "lat": 57.555805153299985,
+        "file": "assets/panoramas/equirect/38.341112_57.555805_1302455466_653703915_23_1747309398.jpg",
+        "bytes": 3742346,
+        "origin": [
+          210.38,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645629",
+        "osm_addr": "40",
+        "facade_side": "NW",
+        "facade_bearing_deg": 296.8,
+        "view_bearing_deg": 116.8,
+        "building_dist_m": 24.51,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33554302299999,
+          57.555806680099984
+        ]
+      },
+      "properties": {
+        "num": 24,
+        "oid": "1302422245_653703898_23_1747309688",
+        "imageId": "8HeuQCMja9mG",
+        "lon": 38.33554302299999,
+        "lat": 57.555806680099984,
+        "file": "assets/panoramas/equirect/38.335543_57.555807_1302422245_653703898_23_1747309688.jpg",
+        "bytes": 3371312,
+        "origin": [
+          283.56,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456827",
+        "osm_addr": "18",
+        "facade_side": "W",
+        "facade_bearing_deg": 280.2,
+        "view_bearing_deg": 153.3,
+        "building_dist_m": 10.75,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3352326693,
+          57.55585279980001
+        ]
+      },
+      "properties": {
+        "num": 25,
+        "oid": "1302420393_653703386_23_1747309681",
+        "imageId": "dZNECReQjni6",
+        "lon": 38.3352326693,
+        "lat": 57.55585279980001,
+        "file": "assets/panoramas/equirect/38.335233_57.555853_1302420393_653703386_23_1747309681.jpg",
+        "bytes": 3306827,
+        "origin": [
+          286.01,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456828",
+        "osm_addr": "18А",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.0,
+        "view_bearing_deg": 190.0,
+        "building_dist_m": 12.58,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33498503189999,
+          57.55588651019999
+        ]
+      },
+      "properties": {
+        "num": 26,
+        "oid": "1302418916_653703012_23_1747309674",
+        "imageId": "w4Q2X0Ru3BkZ",
+        "lon": 38.33498503189999,
+        "lat": 57.55588651019999,
+        "file": "assets/panoramas/equirect/38.334985_57.555887_1302418916_653703012_23_1747309674.jpg",
+        "bytes": 3400930,
+        "origin": [
+          279.3,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456828",
+        "osm_addr": "18А",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.0,
+        "view_bearing_deg": 190.0,
+        "building_dist_m": 13.7,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3347094886,
+          57.5558918009
+        ]
+      },
+      "properties": {
+        "num": 27,
+        "oid": "1302417272_653702953_23_1747309666",
+        "imageId": "ROsUycmNH3GF",
+        "lon": 38.3347094886,
+        "lat": 57.5558918009,
+        "file": "assets/panoramas/equirect/38.334709_57.555892_1302417272_653702953_23_1747309666.jpg",
+        "bytes": 3516506,
+        "origin": [
+          274.07,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456828",
+        "osm_addr": "18А",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.0,
+        "view_bearing_deg": 190.0,
+        "building_dist_m": 11.42,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3344868105,
+          57.555908750699984
+        ]
+      },
+      "properties": {
+        "num": 28,
+        "oid": "1302415944_653702765_23_1747309654",
+        "imageId": "JW8dw0uQz27G",
+        "lon": 38.3344868105,
+        "lat": 57.555908750699984,
+        "file": "assets/panoramas/equirect/38.334487_57.555909_1302415944_653702765_23_1747309654.jpg",
+        "bytes": 3254982,
+        "origin": [
+          19.09,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456829",
+        "osm_addr": "19",
+        "facade_side": "N",
+        "facade_bearing_deg": 9.2,
+        "view_bearing_deg": 210.6,
+        "building_dist_m": 27.81,
+        "observations": [
+          {
+            "way": "738456829",
+            "addr": "19",
+            "view": "028_210.jpg"
+          },
+          {
+            "way": "738456822",
+            "addr": "8А",
+            "view": "028_300.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.34131351580001,
+          57.5559958747
+        ]
+      },
+      "properties": {
+        "num": 29,
+        "oid": "1302456667_653701798_23_1747309402",
+        "imageId": "LrGhUAqsF3EZ",
+        "lon": 38.34131351580001,
+        "lat": 57.5559958747,
+        "file": "assets/panoramas/equirect/38.341314_57.555996_1302456667_653701798_23_1747309402.jpg",
+        "bytes": 2934251,
+        "origin": [
+          211.68,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645634",
+        "osm_addr": null,
+        "facade_side": "NW",
+        "facade_bearing_deg": 296.9,
+        "view_bearing_deg": 116.9,
+        "building_dist_m": 23.38,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3345565204,
+          57.556039230500005
+        ]
+      },
+      "properties": {
+        "num": 30,
+        "oid": "1302416360_653701317_23_1747309651",
+        "imageId": "9ImD1WGQlf8S",
+        "lon": 38.3345565204,
+        "lat": 57.556039230500005,
+        "file": "assets/panoramas/equirect/38.334557_57.556039_1302416360_653701317_23_1747309651.jpg",
+        "bytes": 3398301,
+        "origin": [
+          11.75,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456828",
+        "osm_addr": "18А",
+        "facade_side": "W",
+        "facade_bearing_deg": 280.0,
+        "view_bearing_deg": 180.4,
+        "building_dist_m": 26.36,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3356730123,
+          57.5560874591
+        ]
+      },
+      "properties": {
+        "num": 31,
+        "oid": "1302423020_653700782_23_1747309931",
+        "imageId": "mHs3e28kpEy1",
+        "lon": 38.3356730123,
+        "lat": 57.5560874591,
+        "file": "assets/panoramas/equirect/38.335673_57.556087_1302423020_653700782_23_1747309931.jpg",
+        "bytes": 3645770,
+        "origin": [
+          192.81,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456823",
+        "osm_addr": "9",
+        "facade_side": "E",
+        "facade_bearing_deg": 99.9,
+        "view_bearing_deg": 338.0,
+        "building_dist_m": 13.16,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3369275964,
+          57.55609308350002
+        ]
+      },
+      "properties": {
+        "num": 32,
+        "oid": "1302430504_653700719_23_1747309972",
+        "imageId": "S5A9NlzcVYoC",
+        "lon": 38.3369275964,
+        "lat": 57.55609308350002,
+        "file": "assets/panoramas/equirect/38.336928_57.556093_1302430504_653700719_23_1747309972.jpg",
+        "bytes": 3076327,
+        "origin": [
+          358.44,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456826",
+        "osm_addr": "16",
+        "facade_side": "N",
+        "facade_bearing_deg": 10.2,
+        "view_bearing_deg": 190.2,
+        "building_dist_m": 53.09,
+        "observations": [
+          {
+            "way": "738456826",
+            "addr": "16",
+            "view": "032_180.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.341424622999995,
+          57.556097507099985
+        ]
+      },
+      "properties": {
+        "num": 33,
+        "oid": "1302457330_653700670_23_1747309404",
+        "imageId": "Q78KzP94MsNB",
+        "lon": 38.341424622999995,
+        "lat": 57.556097507099985,
+        "file": "assets/panoramas/equirect/38.341425_57.556098_1302457330_653700670_23_1747309404.jpg",
+        "bytes": 2687442,
+        "origin": [
+          210.25,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "283645634",
+        "osm_addr": null,
+        "facade_side": "NE",
+        "facade_bearing_deg": 26.9,
+        "view_bearing_deg": 141.2,
+        "building_dist_m": 24.77,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3414859043,
+          57.5561532363
+        ]
+      },
+      "properties": {
+        "num": 34,
+        "oid": "1302457695_653700052_23_1747309405",
+        "imageId": "aXsmxMcjVpit",
+        "lon": 38.3414859043,
+        "lat": 57.5561532363,
+        "file": "assets/panoramas/equirect/38.341486_57.556153_1302457695_653700052_23_1747309405.jpg",
+        "bytes": 2546746,
+        "origin": [
+          210.76,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "284219611",
+        "osm_addr": null,
+        "facade_side": "NW",
+        "facade_bearing_deg": 297.2,
+        "view_bearing_deg": 117.2,
+        "building_dist_m": 26.6,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3413239777,
+          57.55620624519998
+        ]
+      },
+      "properties": {
+        "num": 35,
+        "oid": "1302456729_653699463_23_1747309574",
+        "imageId": "6omzx3nXvMSc",
+        "lon": 38.3413239777,
+        "lat": 57.55620624519998,
+        "file": "assets/panoramas/equirect/38.341324_57.556206_1302456729_653699463_23_1747309574.jpg",
+        "bytes": 2565823,
+        "origin": [
+          125.96,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738524081",
+        "osm_addr": null,
+        "facade_side": "SW",
+        "facade_bearing_deg": 209.7,
+        "view_bearing_deg": 339.2,
+        "building_dist_m": 37.8,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.34158267709999,
+          57.55624093689999
+        ]
+      },
+      "properties": {
+        "num": 36,
+        "oid": "1302458272_653699078_23_1747309407",
+        "imageId": "0HwLGBJy6lS7",
+        "lon": 38.34158267709999,
+        "lat": 57.55624093689999,
+        "file": "assets/panoramas/equirect/38.341583_57.556241_1302458272_653699078_23_1747309407.jpg",
+        "bytes": 2430194,
+        "origin": [
+          209.25,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "284219611",
+        "osm_addr": null,
+        "facade_side": "NE",
+        "facade_bearing_deg": 27.2,
+        "view_bearing_deg": 129.9,
+        "building_dist_m": 26.57,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.34077579270001,
+          57.55629288279999
+        ]
+      },
+      "properties": {
+        "num": 37,
+        "oid": "1302453459_653698502_23_1747309580",
+        "imageId": "tBRNrOCDwnVx",
+        "lon": 38.34077579270001,
+        "lat": 57.55629288279999,
+        "file": "assets/panoramas/equirect/38.340776_57.556293_1302453459_653698502_23_1747309580.jpg",
+        "bytes": 2641972,
+        "origin": [
+          101.73,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738524081",
+        "osm_addr": null,
+        "facade_side": "SW",
+        "facade_bearing_deg": 209.7,
+        "view_bearing_deg": 29.7,
+        "building_dist_m": 31.91,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.334627182,
+          57.556318840199985
+        ]
+      },
+      "properties": {
+        "num": 38,
+        "oid": "1302416781_653698214_23_1747309645",
+        "imageId": "Fe73fsROijcZ",
+        "lon": 38.334627182,
+        "lat": 57.556318840199985,
+        "file": "assets/panoramas/equirect/38.334627_57.556319_1302416781_653698214_23_1747309645.jpg",
+        "bytes": 3236594,
+        "origin": [
+          6.66,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456823",
+        "osm_addr": "9",
+        "facade_side": "W",
+        "facade_bearing_deg": 279.9,
+        "view_bearing_deg": 99.9,
+        "building_dist_m": 16.23,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.34170099629999,
+          57.55635039950001
+        ]
+      },
+      "properties": {
+        "num": 39,
+        "oid": "1302458978_653697864_23_1747309410",
+        "imageId": "gGlZ8KB1329f",
+        "lon": 38.34170099629999,
+        "lat": 57.55635039950001,
+        "file": "assets/panoramas/equirect/38.341701_57.556350_1302458978_653697864_23_1747309410.jpg",
+        "bytes": 2456579,
+        "origin": [
+          210.09,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "284219611",
+        "osm_addr": null,
+        "facade_side": "NE",
+        "facade_bearing_deg": 27.2,
+        "view_bearing_deg": 155.5,
+        "building_dist_m": 32.11,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33578665959999,
+          57.55635558270001
+        ]
+      },
+      "properties": {
+        "num": 40,
+        "oid": "1302423698_653697806_23_1747309936",
+        "imageId": "GI3lp7ZoeiSx",
+        "lon": 38.33578665959999,
+        "lat": 57.55635558270001,
+        "file": "assets/panoramas/equirect/38.335787_57.556356_1302423698_653697806_23_1747309936.jpg",
+        "bytes": 3937909,
+        "origin": [
+          192.68,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456823",
+        "osm_addr": "9",
+        "facade_side": "E",
+        "facade_bearing_deg": 99.9,
+        "view_bearing_deg": 263.2,
+        "building_dist_m": 8.89,
+        "observations": [
+          {
+            "way": "738456823",
+            "addr": "9",
+            "view": "040_270.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3369271247,
+          57.556387343700024
+        ]
+      },
+      "properties": {
+        "num": 41,
+        "oid": "1302430501_653697454_23_1602334489",
+        "imageId": "wEz70M1nDlAX",
+        "lon": 38.3369271247,
+        "lat": 57.556387343700024,
+        "file": "assets/panoramas/equirect/38.336927_57.556387_1302430501_653697454_23_1602334489.jpg",
+        "bytes": 3647121,
+        "origin": [
+          9.47999999999999,
+          26.5965
+        ],
+        "timestamp": 1602763200,
+        "osm_building_way": "738456825",
+        "osm_addr": "13",
+        "facade_side": "W",
+        "facade_bearing_deg": 278.5,
+        "view_bearing_deg": 162.1,
+        "building_dist_m": 56.75,
+        "observations": [
+          {
+            "way": "738456825",
+            "addr": "13",
+            "view": "041_150.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.340054909,
+          57.55639050289999
+        ]
+      },
+      "properties": {
+        "num": 42,
+        "oid": "1302449159_653697419_23_1747309586",
+        "imageId": "QoJD6C9VNurT",
+        "lon": 38.340054909,
+        "lat": 57.55639050289999,
+        "file": "assets/panoramas/equirect/38.340055_57.556391_1302449159_653697419_23_1747309586.jpg",
+        "bytes": 2700758,
+        "origin": [
+          105.23,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232720",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 7.4,
+        "view_bearing_deg": 220.7,
+        "building_dist_m": 46.64,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3367862951,
+          57.5564408783
+        ]
+      },
+      "properties": {
+        "num": 43,
+        "oid": "1302429661_653696860_23_1747309610",
+        "imageId": "KdZftqHwigp8",
+        "lon": 38.3367862951,
+        "lat": 57.5564408783,
+        "file": "assets/panoramas/equirect/38.336786_57.556441_1302429661_653696860_23_1747309610.jpg",
+        "bytes": 3713656,
+        "origin": [
+          99.93,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456821",
+        "osm_addr": "5",
+        "facade_side": "E",
+        "facade_bearing_deg": 97.0,
+        "view_bearing_deg": 353.4,
+        "building_dist_m": 4.51,
+        "observations": [
+          {
+            "way": "738456821",
+            "addr": "5",
+            "view": "043_000.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3395452125,
+          57.556459560499995
+        ]
+      },
+      "properties": {
+        "num": 44,
+        "oid": "1302446118_653696652_23_1747309589",
+        "imageId": "2owsbxNAQXzn",
+        "lon": 38.3395452125,
+        "lat": 57.556459560499995,
+        "file": "assets/panoramas/equirect/38.339545_57.556460_1302446118_653696652_23_1747309589.jpg",
+        "bytes": 2894994,
+        "origin": [
+          103.7,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232720",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 7.4,
+        "view_bearing_deg": 187.4,
+        "building_dist_m": 42.67,
+        "observations": [
+          {
+            "way": "1380232720",
+            "addr": "",
+            "view": "044_180.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3364069402,
+          57.556474875999996
+        ]
+      },
+      "properties": {
+        "num": 45,
+        "oid": "1302427398_653696482_23_1747309614",
+        "imageId": "la19ZOf3ybVv",
+        "lon": 38.3364069402,
+        "lat": 57.556474875999996,
+        "file": "assets/panoramas/equirect/38.336407_57.556475_1302427398_653696482_23_1747309614.jpg",
+        "bytes": 4308996,
+        "origin": [
+          98.9,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456824",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 10.1,
+        "view_bearing_deg": 190.1,
+        "building_dist_m": 14.4,
+        "observations": [
+          {
+            "way": "738456824",
+            "addr": "",
+            "view": "045_180.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3370457427,
+          57.5564887975
+        ]
+      },
+      "properties": {
+        "num": 46,
+        "oid": "1302431209_653696328_23_1747309607",
+        "imageId": "6noIhX9jMaNS",
+        "lon": 38.3370457427,
+        "lat": 57.5564887975,
+        "file": "assets/panoramas/equirect/38.337046_57.556489_1302431209_653696328_23_1747309607.jpg",
+        "bytes": 3276998,
+        "origin": [
+          55.29,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456821",
+        "osm_addr": null,
+        "facade_side": "E",
+        "facade_bearing_deg": 97.0,
+        "view_bearing_deg": 277.0,
+        "building_dist_m": 15.79,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3358333751,
+          57.55650624279999
+        ]
+      },
+      "properties": {
+        "num": 47,
+        "oid": "1302423977_653696134_23_1747309621",
+        "imageId": "aNEg9wVLPFeG",
+        "lon": 38.3358333751,
+        "lat": 57.55650624279999,
+        "file": "assets/panoramas/equirect/38.335833_57.556506_1302423977_653696134_23_1747309621.jpg",
+        "bytes": 3324006,
+        "origin": [
+          95.82,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456824",
+        "osm_addr": null,
+        "facade_side": "W",
+        "facade_bearing_deg": 280.1,
+        "view_bearing_deg": 157.1,
+        "building_dist_m": 14.1,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3355209822,
+          57.556517064799976
+        ]
+      },
+      "properties": {
+        "num": 48,
+        "oid": "1302422113_653696014_23_1747309624",
+        "imageId": "bBjweZrSs4dW",
+        "lon": 38.3355209822,
+        "lat": 57.556517064799976,
+        "file": "assets/panoramas/equirect/38.335521_57.556517_1302422113_653696014_23_1747309624.jpg",
+        "bytes": 3567088,
+        "origin": [
+          96.07,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "108120488",
+        "osm_addr": "5А",
+        "facade_side": "S",
+        "facade_bearing_deg": 189.1,
+        "view_bearing_deg": 9.1,
+        "building_dist_m": 29.78,
+        "observations": [
+          {
+            "way": "108120488",
+            "addr": "5А",
+            "view": "048_000.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33903141049999,
+          57.5565314311
+        ]
+      },
+      "properties": {
+        "num": 49,
+        "oid": "1302443054_653695855_23_1747309591",
+        "imageId": "pP1YTXcwjHAO",
+        "lon": 38.33903141049999,
+        "lat": 57.5565314311,
+        "file": "assets/panoramas/equirect/38.339031_57.556531_1302443054_653695855_23_1747309591.jpg",
+        "bytes": 3089486,
+        "origin": [
+          104.8,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232721",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 7.4,
+        "view_bearing_deg": 187.4,
+        "building_dist_m": 46.19,
+        "observations": [
+          {
+            "way": "1380232721",
+            "addr": "",
+            "view": "049_180.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3351689167,
+          57.55653891830001
+        ]
+      },
+      "properties": {
+        "num": 50,
+        "oid": "1302420013_653695771_23_1747309627",
+        "imageId": "o5vq6uUAcJPI",
+        "lon": 38.3351689167,
+        "lat": 57.55653891830001,
+        "file": "assets/panoramas/equirect/38.335169_57.556539_1302420013_653695771_23_1747309627.jpg",
+        "bytes": 3714190,
+        "origin": [
+          97.21,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738463416",
+        "osm_addr": "9",
+        "facade_side": "E",
+        "facade_bearing_deg": 99.9,
+        "view_bearing_deg": 293.6,
+        "building_dist_m": 30.32,
+        "observations": [
+          {
+            "way": "738463416",
+            "addr": "",
+            "view": "050_300.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.334887536,
+          57.556557739599995
+        ]
+      },
+      "properties": {
+        "num": 51,
+        "oid": "1302418334_653695563_23_1747309629",
+        "imageId": "U4JdKikaDS0h",
+        "lon": 38.334887536,
+        "lat": 57.556557739599995,
+        "file": "assets/panoramas/equirect/38.334888_57.556558_1302418334_653695563_23_1747309629.jpg",
+        "bytes": 3624964,
+        "origin": [
+          97.4,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738463416",
+        "osm_addr": null,
+        "facade_side": "E",
+        "facade_bearing_deg": 99.9,
+        "view_bearing_deg": 312.5,
+        "building_dist_m": 14.89,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33470464479999,
+          57.5565651396
+        ]
+      },
+      "properties": {
+        "num": 52,
+        "oid": "1302417243_653695480_23_1747309632",
+        "imageId": "mLOw8aDHNcqu",
+        "lon": 38.33470464479999,
+        "lat": 57.5565651396,
+        "file": "assets/panoramas/equirect/38.334705_57.556565_1302417243_653695480_23_1747309632.jpg",
+        "bytes": 3478184,
+        "origin": [
+          92.53,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738463417",
+        "osm_addr": null,
+        "facade_side": "E",
+        "facade_bearing_deg": 92.3,
+        "view_bearing_deg": 282.3,
+        "building_dist_m": 79.2,
+        "observations": [
+          {
+            "way": "738463417",
+            "addr": "",
+            "view": "052_270.jpg"
+          },
+          {
+            "way": "738463418",
+            "addr": "",
+            "view": "052_300.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33853944639999,
+          57.5565972691
+        ]
+      },
+      "properties": {
+        "num": 53,
+        "oid": "1302440119_653695124_23_1747309594",
+        "imageId": "fPuKl16IUML3",
+        "lon": 38.33853944639999,
+        "lat": 57.5565972691,
+        "file": "assets/panoramas/equirect/38.338539_57.556597_1302440119_653695124_23_1747309594.jpg",
+        "bytes": 2974238,
+        "origin": [
+          104.33,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "1380232721",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 7.4,
+        "view_bearing_deg": 163.1,
+        "building_dist_m": 54.48,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.34198321529999,
+          57.556607839200005
+        ]
+      },
+      "properties": {
+        "num": 54,
+        "oid": "1302460662_653695007_23_1747309414",
+        "imageId": "cL5VZNSC9vH3",
+        "lon": 38.34198321529999,
+        "lat": 57.556607839200005,
+        "file": "assets/panoramas/equirect/38.341983_57.556608_1302460662_653695007_23_1747309414.jpg",
+        "bytes": 2684940,
+        "origin": [
+          210.61,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738524081",
+        "osm_addr": null,
+        "facade_side": "NE",
+        "facade_bearing_deg": 29.7,
+        "view_bearing_deg": 294.4,
+        "building_dist_m": 41.4,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.33743472209999,
+          57.556655709199994
+        ]
+      },
+      "properties": {
+        "num": 55,
+        "oid": "1302433529_653694475_23_1747309604",
+        "imageId": "ywxZqtsMfL4K",
+        "lon": 38.33743472209999,
+        "lat": 57.556655709199994,
+        "file": "assets/panoramas/equirect/38.337435_57.556656_1302433529_653694475_23_1747309604.jpg",
+        "bytes": 3216653,
+        "origin": [
+          55.11,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456820",
+        "osm_addr": null,
+        "facade_side": "W",
+        "facade_bearing_deg": 278.3,
+        "view_bearing_deg": 165.9,
+        "building_dist_m": 58.9,
+        "observations": [
+          {
+            "way": "738456820",
+            "addr": "",
+            "view": "055_150.jpg"
+          }
+        ],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.338065831,
+          57.556660221099996
+        ]
+      },
+      "properties": {
+        "num": 56,
+        "oid": "1302437294_653694425_23_1747309597",
+        "imageId": "k4npq9x3eJHi",
+        "lon": 38.338065831,
+        "lat": 57.556660221099996,
+        "file": "assets/panoramas/equirect/38.338066_57.556660_1302437294_653694425_23_1747309597.jpg",
+        "bytes": 2967368,
+        "origin": [
+          103.6,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456820",
+        "osm_addr": null,
+        "facade_side": "N",
+        "facade_bearing_deg": 8.3,
+        "view_bearing_deg": 188.3,
+        "building_dist_m": 60.38,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.3377228329,
+          57.55670258839998
+        ]
+      },
+      "properties": {
+        "num": 57,
+        "oid": "1302435248_653693955_23_1747309601",
+        "imageId": "NdHk62sSXVAG",
+        "lon": 38.3377228329,
+        "lat": 57.55670258839998,
+        "file": "assets/panoramas/equirect/38.337723_57.556703_1302435248_653693955_23_1747309601.jpg",
+        "bytes": 2852196,
+        "origin": [
+          96.87,
+          27.3811
+        ],
+        "timestamp": 1747310400,
+        "osm_building_way": "738456821",
+        "osm_addr": null,
+        "facade_side": "E",
+        "facade_bearing_deg": 97.0,
+        "view_bearing_deg": 277.0,
+        "building_dist_m": 53.01,
+        "observations": [],
+        "license": "© Яндекс; see assets/licenses/yandex-panoramas.md"
+      }
+    }
+  ]
+}
