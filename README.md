@@ -123,6 +123,8 @@ python3 scripts/osm_writeback.py --dry-run --fail-on-fillable-gaps \
 
 ## Документация
 
+- [docs/asset-generation.md](docs/asset-generation.md) — обязательные паспорта, справочник ассетов, визуальная сверка, персонажи, голоса и выбор доступных провайдеров.
+
 - [AGENTS.md](AGENTS.md) — portable project rules для Cursor / Codex / OpenCode.
 - [docs/data-package.md](docs/data-package.md) — состав офлайн-пакета, schema, primary URLs.
 - [docs/ci.md](docs/ci.md) — Actions: GeoJSON PR + release.
