@@ -1,5 +1,7 @@
 # Character samples — licenses & sources
 
+Исторический каталог и результаты поиска; не является перечнем разрешённых типов лицензий. Для новых ресурсов применяется §8 корневого AGENTS.md. Фактические условия указанных лицензий сохраняются.
+
 Downloaded **2026-12-09**. Two costume sets for village NPCs (Зелёная Роща).
 
 All Mint samples below: **CC0 1.0 Universal** (public domain dedication; commercial OK; attribution not required).  
@@ -44,8 +46,8 @@ Static GLB (no rig). Godot 4 can import as-is; rig later if needed.
 
 | Source | Why |
 |---|---|
-| **S.T.A.L.K.E.R. / GSC Game World** game or mod character models | Proprietary GSC assets; mods redistributing them are **not** free/CC. Forbidden for this project. |
-| Paid marketplace dumps without clear CC0/CC-BY grant | Skip |
+| **S.T.A.L.K.E.R. / GSC Game World** game or mod character models | Proprietary GSC assets; mods redistributing them are **not** free/CC. Для использования требуется разрешение правообладателя; доступность мода сама по себе не подтверждает права. |
+| Paid marketplace dumps without documented authorization | Skip |
 | Branded Adidas / trademark logo meshes | Prefer generic sportivkas (Mint samples above are unbranded stripes) |
 
 ## Other catalog finds (not landed in git)
@@ -53,7 +55,7 @@ Static GLB (no rig). Godot 4 can import as-is; rig later if needed.
 | Asset | License | URL | Notes |
 |---|---|---|---|
 | OpenGameArt — Old Lady (CDmir) | CC0 | https://opengameart.org/content/old-lady | Rigged `.blend` (~14 MB). Copy in Agent Store `media/characters/folk/opengameart-old-lady/` only |
-| Sketchfab — Farmers pack Low-Poly (KIFIR) | **CC-BY-NC** | https://sketchfab.com/3d-models/farmers-pack-low-poly-3c259264e6fe46a4bb33fecce4ece039 | Non-commercial OK for this project; download needs Sketchfab account — not pulled |
+| Sketchfab — Farmers pack Low-Poly (KIFIR) | **CC-BY-NC** | https://sketchfab.com/3d-models/farmers-pack-low-poly-3c259264e6fe46a4bb33fecce4ece039 | Non-commercial use only under applicable terms; download needs Sketchfab account — not pulled |
 | Sketchfab — IVSPU traditional costume LOD study | unclear / research | https://sketchfab.com/3d-models/3d-levels-of-detail-a-traditional-costume-38d3f99194884654a07c5d234be9ec1f | Russian costume scan LOD; license not clearly CC0/CC-BY on page — skipped |
 | Poly Haven people category | — | https://polyhaven.com/models?c=people | No human characters found (props only) |
 | Kenney Animated Characters | CC0 | https://kenney.nl | Too cartoon / not costume-matching; listed as fallback base |
