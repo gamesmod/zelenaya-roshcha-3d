@@ -54,31 +54,11 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Strip MCP autoload (addon is gitignored)
-        shell: bash
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          path = Path("project.godot")
-          text = path.read_text(encoding="utf-8")
-          out = []
-          for line in text.splitlines(True):
-              if "MCPRuntimeServer" in line:
-                  continue
-              if "godot_mcp_toolkit/plugin.cfg" in line:
-                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg", ', "")
-                  line = line.replace(', "res://addons/godot_mcp_toolkit/plugin.cfg"', "")
-                  line = line.replace('"res://addons/godot_mcp_toolkit/plugin.cfg"', "")
-              out.append(line)
-          path.write_text("".join(out), encoding="utf-8")
-          print("project.godot: MCP autoload/plugin removed for CI")
-          PY
-
       - name: Import project
         shell: bash
         run: |
           mkdir -p releases
-          godot --headless --path . --import || true
+          godot --headless --path . --import
 
       - name: Export ${{ matrix.preset }}
         shell: bash
