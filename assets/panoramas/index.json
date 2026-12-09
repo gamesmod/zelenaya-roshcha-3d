@@ -1,29 +1,739 @@
 {
-  "version": 1,
+  "version": 2,
   "source_canon": "data/pano/panoramas.json",
+  "manifest": "data/pano/playable_panoramas.geojson",
+  "equirect_dir": "assets/panoramas/equirect",
   "projection": {
     "method": "WorldConfig.project(lat, lon)",
     "scene_xyz": "Vector3(local.x, eye_height_m, -local.y)",
-    "do_not_use_directly": ["x_m", "y_m"],
-    "yaw_from": "fposmod(origin[0] + 180.0, 360.0)",
-    "notes": "x_m/y_m — equirectapprox pano_scan.py от LAT0,LON0=(57.556,38.3355), не web_mercator рамки"
+    "do_not_use_directly": [
+      "x_m",
+      "y_m"
+    ],
+    "yaw_from": "fposmod(origin[0] + 180.0, 360.0)"
   },
   "license": "© Яндекс; see assets/licenses/yandex-panoramas.md",
+  "count": 48,
   "points": [
+    {
+      "num": 10,
+      "oid": "1302448454_653717220_23_1747309386",
+      "lat": 57.5546062287,
+      "lon": 38.3399367705,
+      "imageId": "UdnX3FJqxoyV",
+      "origin": [
+        205.61,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.339937_57.554606_1302448454_653717220_23_1747309386.jpg",
+      "osm_building_way": "1380232722",
+      "osm_addr": "35",
+      "facade_side": "E"
+    },
+    {
+      "num": 11,
+      "oid": "1302449778_653714538_23_1747309388",
+      "lat": 57.5548479119,
+      "lon": 38.340158654700005,
+      "imageId": "I9c2o6VUAQCT",
+      "origin": [
+        205.92,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340159_57.554848_1302449778_653714538_23_1747309388.jpg",
+      "osm_building_way": "283645665",
+      "osm_addr": "40Г",
+      "facade_side": "SW"
+    },
+    {
+      "num": 12,
+      "oid": "1302450150_653713783_23_1747309388",
+      "lat": 57.554915896400004,
+      "lon": 38.340221089,
+      "imageId": "BGQTnMR9VLmu",
+      "origin": [
+        206.44,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340221_57.554916_1302450150_653713783_23_1747309388.jpg",
+      "osm_building_way": "283645665",
+      "osm_addr": "40Г",
+      "facade_side": "SW"
+    },
+    {
+      "num": 13,
+      "oid": "1302451522_653711064_23_1747309391",
+      "lat": 57.5551609756,
+      "lon": 38.3404510674,
+      "imageId": "UfrwBb9lXJxZ",
+      "origin": [
+        206.94,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340451_57.555161_1302451522_653711064_23_1747309391.jpg",
+      "osm_building_way": "283645665",
+      "osm_addr": "40Г",
+      "facade_side": "NW"
+    },
+    {
+      "num": 14,
+      "oid": "1302452311_653709554_23_1747309392",
+      "lat": 57.555297035900004,
+      "lon": 38.3405833026,
+      "imageId": "9PWX4mgSqdD0",
+      "origin": [
+        208.47,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340583_57.555297_1302452311_653709554_23_1747309392.jpg",
+      "osm_building_way": "283645620",
+      "osm_addr": null,
+      "facade_side": "NW"
+    },
+    {
+      "num": 15,
+      "oid": "1302427527_653707620_23_1747309875",
+      "lat": 57.55547129659998,
+      "lon": 38.3364285255,
+      "imageId": "vZXgdfz5bMqR",
+      "origin": [
+        8.33000000000001,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336429_57.555471_1302427527_653707620_23_1747309875.jpg",
+      "osm_building_way": "738456830",
+      "osm_addr": "17",
+      "facade_side": "N"
+    },
+    {
+      "num": 16,
+      "oid": "1302424242_653706931_23_1747309891",
+      "lat": 57.55553335039997,
+      "lon": 38.335877932399995,
+      "imageId": "LEV6Kkgb3etX",
+      "origin": [
+        99.96,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335878_57.555533_1302424242_653706931_23_1747309891.jpg",
+      "osm_building_way": "738456827",
+      "osm_addr": "18",
+      "facade_side": "S"
+    },
+    {
+      "num": 17,
+      "oid": "1302421662_653706479_23_1747309897",
+      "lat": 57.55557411969998,
+      "lon": 38.33544530839999,
+      "imageId": "XwieYHsPcnNz",
+      "origin": [
+        97.29,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335445_57.555574_1302421662_653706479_23_1747309897.jpg",
+      "osm_building_way": "738456827",
+      "osm_addr": "18",
+      "facade_side": "W"
+    },
+    {
+      "num": 18,
+      "oid": "1302454113_653706305_23_1747309395",
+      "lat": 57.5555897269,
+      "lon": 38.3408854309,
+      "imageId": "3vQoGcuiW65E",
+      "origin": [
+        209.39,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340885_57.555590_1302454113_653706305_23_1747309395.jpg",
+      "osm_building_way": "283645629",
+      "osm_addr": "40",
+      "facade_side": "NW"
+    },
+    {
+      "num": 19,
+      "oid": "1302421815_653705286_23_1747309921",
+      "lat": 57.55568156119998,
+      "lon": 38.3354710029,
+      "imageId": "UOX4o1vYcCup",
+      "origin": [
+        191.41,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335471_57.555682_1302421815_653705286_23_1747309921.jpg",
+      "osm_building_way": "738456828",
+      "osm_addr": "18А",
+      "facade_side": "E"
+    },
+    {
+      "num": 20,
+      "oid": "1302427927_653704867_23_1747309707",
+      "lat": 57.55571930760002,
+      "lon": 38.3364956739,
+      "imageId": "agFNsAdmw38e",
+      "origin": [
+        274.45,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336496_57.555719_1302427927_653704867_23_1747309707.jpg",
+      "osm_building_way": "738456827",
+      "osm_addr": "18",
+      "facade_side": "N"
+    },
+    {
+      "num": 21,
+      "oid": "1302429334_653704739_23_1747309993",
+      "lat": 57.555730901599986,
+      "lon": 38.33673147259999,
+      "imageId": "FURkYGXeWLZA",
+      "origin": [
+        56,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336731_57.555731_1302429334_653704739_23_1747309993.jpg",
+      "osm_building_way": "738456826",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 22,
+      "oid": "1302430287_653704437_23_1747309982",
+      "lat": 57.55575809900001,
+      "lon": 38.33689121769999,
+      "imageId": "6BSVbLoI8Zri",
+      "origin": [
+        359.02,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336891_57.555758_1302430287_653704437_23_1747309982.jpg",
+      "osm_building_way": "1380232724",
+      "osm_addr": "27",
+      "facade_side": "N"
+    },
+    {
+      "num": 23,
+      "oid": "1302455466_653703915_23_1747309398",
+      "lat": 57.555805153299985,
+      "lon": 38.341112209,
+      "imageId": "6dX0kOJjsnEF",
+      "origin": [
+        210.38,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341112_57.555805_1302455466_653703915_23_1747309398.jpg",
+      "osm_building_way": "283645629",
+      "osm_addr": "40",
+      "facade_side": "NW"
+    },
+    {
+      "num": 24,
+      "oid": "1302422245_653703898_23_1747309688",
+      "lat": 57.555806680099984,
+      "lon": 38.33554302299999,
+      "imageId": "8HeuQCMja9mG",
+      "origin": [
+        283.56,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335543_57.555807_1302422245_653703898_23_1747309688.jpg",
+      "osm_building_way": "738456827",
+      "osm_addr": "18",
+      "facade_side": "W"
+    },
+    {
+      "num": 25,
+      "oid": "1302420393_653703386_23_1747309681",
+      "lat": 57.55585279980001,
+      "lon": 38.3352326693,
+      "imageId": "dZNECReQjni6",
+      "origin": [
+        286.01,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335233_57.555853_1302420393_653703386_23_1747309681.jpg",
+      "osm_building_way": "738456828",
+      "osm_addr": "18А",
+      "facade_side": "N"
+    },
+    {
+      "num": 26,
+      "oid": "1302418916_653703012_23_1747309674",
+      "lat": 57.55588651019999,
+      "lon": 38.33498503189999,
+      "imageId": "w4Q2X0Ru3BkZ",
+      "origin": [
+        279.3,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334985_57.555887_1302418916_653703012_23_1747309674.jpg",
+      "osm_building_way": "738456828",
+      "osm_addr": "18А",
+      "facade_side": "N"
+    },
+    {
+      "num": 27,
+      "oid": "1302417272_653702953_23_1747309666",
+      "lat": 57.5558918009,
+      "lon": 38.3347094886,
+      "imageId": "ROsUycmNH3GF",
+      "origin": [
+        274.07,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334709_57.555892_1302417272_653702953_23_1747309666.jpg",
+      "osm_building_way": "738456828",
+      "osm_addr": "18А",
+      "facade_side": "N"
+    },
+    {
+      "num": 28,
+      "oid": "1302415944_653702765_23_1747309654",
+      "lat": 57.555908750699984,
+      "lon": 38.3344868105,
+      "imageId": "JW8dw0uQz27G",
+      "origin": [
+        19.09,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334487_57.555909_1302415944_653702765_23_1747309654.jpg",
+      "osm_building_way": "738456829",
+      "osm_addr": "19",
+      "facade_side": "N"
+    },
+    {
+      "num": 29,
+      "oid": "1302456667_653701798_23_1747309402",
+      "lat": 57.5559958747,
+      "lon": 38.34131351580001,
+      "imageId": "LrGhUAqsF3EZ",
+      "origin": [
+        211.68,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341314_57.555996_1302456667_653701798_23_1747309402.jpg",
+      "osm_building_way": "283645634",
+      "osm_addr": null,
+      "facade_side": "NW"
+    },
+    {
+      "num": 30,
+      "oid": "1302416360_653701317_23_1747309651",
+      "lat": 57.556039230500005,
+      "lon": 38.3345565204,
+      "imageId": "9ImD1WGQlf8S",
+      "origin": [
+        11.75,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334557_57.556039_1302416360_653701317_23_1747309651.jpg",
+      "osm_building_way": "738456828",
+      "osm_addr": "18А",
+      "facade_side": "W"
+    },
+    {
+      "num": 31,
+      "oid": "1302423020_653700782_23_1747309931",
+      "lat": 57.5560874591,
+      "lon": 38.3356730123,
+      "imageId": "mHs3e28kpEy1",
+      "origin": [
+        192.81,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335673_57.556087_1302423020_653700782_23_1747309931.jpg",
+      "osm_building_way": "738456823",
+      "osm_addr": "9",
+      "facade_side": "E"
+    },
+    {
+      "num": 32,
+      "oid": "1302430504_653700719_23_1747309972",
+      "lat": 57.55609308350002,
+      "lon": 38.3369275964,
+      "imageId": "S5A9NlzcVYoC",
+      "origin": [
+        358.44,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336928_57.556093_1302430504_653700719_23_1747309972.jpg",
+      "osm_building_way": "738456826",
+      "osm_addr": "16",
+      "facade_side": "N"
+    },
+    {
+      "num": 33,
+      "oid": "1302457330_653700670_23_1747309404",
+      "lat": 57.556097507099985,
+      "lon": 38.341424622999995,
+      "imageId": "Q78KzP94MsNB",
+      "origin": [
+        210.25,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341425_57.556098_1302457330_653700670_23_1747309404.jpg",
+      "osm_building_way": "283645634",
+      "osm_addr": null,
+      "facade_side": "NE"
+    },
+    {
+      "num": 34,
+      "oid": "1302457695_653700052_23_1747309405",
+      "lat": 57.5561532363,
+      "lon": 38.3414859043,
+      "imageId": "aXsmxMcjVpit",
+      "origin": [
+        210.76,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341486_57.556153_1302457695_653700052_23_1747309405.jpg",
+      "osm_building_way": "284219611",
+      "osm_addr": null,
+      "facade_side": "NW"
+    },
+    {
+      "num": 35,
+      "oid": "1302456729_653699463_23_1747309574",
+      "lat": 57.55620624519998,
+      "lon": 38.3413239777,
+      "imageId": "6omzx3nXvMSc",
+      "origin": [
+        125.96,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341324_57.556206_1302456729_653699463_23_1747309574.jpg",
+      "osm_building_way": "738524081",
+      "osm_addr": null,
+      "facade_side": "SW"
+    },
+    {
+      "num": 36,
+      "oid": "1302458272_653699078_23_1747309407",
+      "lat": 57.55624093689999,
+      "lon": 38.34158267709999,
+      "imageId": "0HwLGBJy6lS7",
+      "origin": [
+        209.25,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341583_57.556241_1302458272_653699078_23_1747309407.jpg",
+      "osm_building_way": "284219611",
+      "osm_addr": null,
+      "facade_side": "NE"
+    },
+    {
+      "num": 37,
+      "oid": "1302453459_653698502_23_1747309580",
+      "lat": 57.55629288279999,
+      "lon": 38.34077579270001,
+      "imageId": "tBRNrOCDwnVx",
+      "origin": [
+        101.73,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340776_57.556293_1302453459_653698502_23_1747309580.jpg",
+      "osm_building_way": "738524081",
+      "osm_addr": null,
+      "facade_side": "SW"
+    },
+    {
+      "num": 38,
+      "oid": "1302416781_653698214_23_1747309645",
+      "lat": 57.556318840199985,
+      "lon": 38.334627182,
+      "imageId": "Fe73fsROijcZ",
+      "origin": [
+        6.66,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334627_57.556319_1302416781_653698214_23_1747309645.jpg",
+      "osm_building_way": "738456823",
+      "osm_addr": "9",
+      "facade_side": "W"
+    },
+    {
+      "num": 39,
+      "oid": "1302458978_653697864_23_1747309410",
+      "lat": 57.55635039950001,
+      "lon": 38.34170099629999,
+      "imageId": "gGlZ8KB1329f",
+      "origin": [
+        210.09,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341701_57.556350_1302458978_653697864_23_1747309410.jpg",
+      "osm_building_way": "284219611",
+      "osm_addr": null,
+      "facade_side": "NE"
+    },
+    {
+      "num": 40,
+      "oid": "1302423698_653697806_23_1747309936",
+      "lat": 57.55635558270001,
+      "lon": 38.33578665959999,
+      "imageId": "GI3lp7ZoeiSx",
+      "origin": [
+        192.68,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335787_57.556356_1302423698_653697806_23_1747309936.jpg",
+      "osm_building_way": "738456823",
+      "osm_addr": "9",
+      "facade_side": "E"
+    },
+    {
+      "num": 41,
+      "oid": "1302430501_653697454_23_1602334489",
+      "lat": 57.556387343700024,
+      "lon": 38.3369271247,
+      "imageId": "wEz70M1nDlAX",
+      "origin": [
+        9.47999999999999,
+        26.5965
+      ],
+      "file": "assets/panoramas/equirect/38.336927_57.556387_1302430501_653697454_23_1602334489.jpg",
+      "osm_building_way": "738456825",
+      "osm_addr": "13",
+      "facade_side": "W"
+    },
+    {
+      "num": 42,
+      "oid": "1302449159_653697419_23_1747309586",
+      "lat": 57.55639050289999,
+      "lon": 38.340054909,
+      "imageId": "QoJD6C9VNurT",
+      "origin": [
+        105.23,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.340055_57.556391_1302449159_653697419_23_1747309586.jpg",
+      "osm_building_way": "1380232720",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
     {
       "num": 43,
       "oid": "1302429661_653696860_23_1747309610",
       "lat": 57.5564408783,
       "lon": 38.3367862951,
       "imageId": "KdZftqHwigp8",
-      "origin": [99.93, 27.3811],
-      "yaw_deg": 279.93,
-      "scan_x_m": 76.82,
-      "scan_y_m": 49.08,
-      "linked_way": "738456821",
-      "linked_addr": "5",
-      "facade_ref": "panoramas/references/house5_facade.png",
-      "meta": "points/43/meta.json"
+      "origin": [
+        99.93,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336786_57.556441_1302429661_653696860_23_1747309610.jpg",
+      "osm_building_way": "738456821",
+      "osm_addr": "5",
+      "facade_side": "E"
+    },
+    {
+      "num": 44,
+      "oid": "1302446118_653696652_23_1747309589",
+      "lat": 57.556459560499995,
+      "lon": 38.3395452125,
+      "imageId": "2owsbxNAQXzn",
+      "origin": [
+        103.7,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.339545_57.556460_1302446118_653696652_23_1747309589.jpg",
+      "osm_building_way": "1380232720",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 45,
+      "oid": "1302427398_653696482_23_1747309614",
+      "lat": 57.556474875999996,
+      "lon": 38.3364069402,
+      "imageId": "la19ZOf3ybVv",
+      "origin": [
+        98.9,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.336407_57.556475_1302427398_653696482_23_1747309614.jpg",
+      "osm_building_way": "738456824",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 46,
+      "oid": "1302431209_653696328_23_1747309607",
+      "lat": 57.5564887975,
+      "lon": 38.3370457427,
+      "imageId": "6noIhX9jMaNS",
+      "origin": [
+        55.29,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.337046_57.556489_1302431209_653696328_23_1747309607.jpg",
+      "osm_building_way": "738456821",
+      "osm_addr": null,
+      "facade_side": "E"
+    },
+    {
+      "num": 47,
+      "oid": "1302423977_653696134_23_1747309621",
+      "lat": 57.55650624279999,
+      "lon": 38.3358333751,
+      "imageId": "aNEg9wVLPFeG",
+      "origin": [
+        95.82,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335833_57.556506_1302423977_653696134_23_1747309621.jpg",
+      "osm_building_way": "738456824",
+      "osm_addr": null,
+      "facade_side": "W"
+    },
+    {
+      "num": 48,
+      "oid": "1302422113_653696014_23_1747309624",
+      "lat": 57.556517064799976,
+      "lon": 38.3355209822,
+      "imageId": "bBjweZrSs4dW",
+      "origin": [
+        96.07,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335521_57.556517_1302422113_653696014_23_1747309624.jpg",
+      "osm_building_way": "108120488",
+      "osm_addr": "5А",
+      "facade_side": "S"
+    },
+    {
+      "num": 49,
+      "oid": "1302443054_653695855_23_1747309591",
+      "lat": 57.5565314311,
+      "lon": 38.33903141049999,
+      "imageId": "pP1YTXcwjHAO",
+      "origin": [
+        104.8,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.339031_57.556531_1302443054_653695855_23_1747309591.jpg",
+      "osm_building_way": "1380232721",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 50,
+      "oid": "1302420013_653695771_23_1747309627",
+      "lat": 57.55653891830001,
+      "lon": 38.3351689167,
+      "imageId": "o5vq6uUAcJPI",
+      "origin": [
+        97.21,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.335169_57.556539_1302420013_653695771_23_1747309627.jpg",
+      "osm_building_way": "738463416",
+      "osm_addr": "9",
+      "facade_side": "E"
+    },
+    {
+      "num": 51,
+      "oid": "1302418334_653695563_23_1747309629",
+      "lat": 57.556557739599995,
+      "lon": 38.334887536,
+      "imageId": "U4JdKikaDS0h",
+      "origin": [
+        97.4,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334888_57.556558_1302418334_653695563_23_1747309629.jpg",
+      "osm_building_way": "738463416",
+      "osm_addr": null,
+      "facade_side": "E"
+    },
+    {
+      "num": 52,
+      "oid": "1302417243_653695480_23_1747309632",
+      "lat": 57.5565651396,
+      "lon": 38.33470464479999,
+      "imageId": "mLOw8aDHNcqu",
+      "origin": [
+        92.53,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.334705_57.556565_1302417243_653695480_23_1747309632.jpg",
+      "osm_building_way": "738463417",
+      "osm_addr": null,
+      "facade_side": "E"
+    },
+    {
+      "num": 53,
+      "oid": "1302440119_653695124_23_1747309594",
+      "lat": 57.5565972691,
+      "lon": 38.33853944639999,
+      "imageId": "fPuKl16IUML3",
+      "origin": [
+        104.33,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.338539_57.556597_1302440119_653695124_23_1747309594.jpg",
+      "osm_building_way": "1380232721",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 54,
+      "oid": "1302460662_653695007_23_1747309414",
+      "lat": 57.556607839200005,
+      "lon": 38.34198321529999,
+      "imageId": "cL5VZNSC9vH3",
+      "origin": [
+        210.61,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.341983_57.556608_1302460662_653695007_23_1747309414.jpg",
+      "osm_building_way": "738524081",
+      "osm_addr": null,
+      "facade_side": "NE"
+    },
+    {
+      "num": 55,
+      "oid": "1302433529_653694475_23_1747309604",
+      "lat": 57.556655709199994,
+      "lon": 38.33743472209999,
+      "imageId": "ywxZqtsMfL4K",
+      "origin": [
+        55.11,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.337435_57.556656_1302433529_653694475_23_1747309604.jpg",
+      "osm_building_way": "738456820",
+      "osm_addr": null,
+      "facade_side": "W"
+    },
+    {
+      "num": 56,
+      "oid": "1302437294_653694425_23_1747309597",
+      "lat": 57.556660221099996,
+      "lon": 38.338065831,
+      "imageId": "k4npq9x3eJHi",
+      "origin": [
+        103.6,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.338066_57.556660_1302437294_653694425_23_1747309597.jpg",
+      "osm_building_way": "738456820",
+      "osm_addr": null,
+      "facade_side": "N"
+    },
+    {
+      "num": 57,
+      "oid": "1302435248_653693955_23_1747309601",
+      "lat": 57.55670258839998,
+      "lon": 38.3377228329,
+      "imageId": "NdHk62sSXVAG",
+      "origin": [
+        96.87,
+        27.3811
+      ],
+      "file": "assets/panoramas/equirect/38.337723_57.556703_1302435248_653693955_23_1747309601.jpg",
+      "osm_building_way": "738456821",
+      "osm_addr": null,
+      "facade_side": "E"
     }
   ]
 }
