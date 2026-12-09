@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "tags": {
+    "paschal_correct": {
+      "tone": "kind",
+      "note": "Правильный пасхальный ответ «Воистину воскресе»"
+    },
+    "kind": {
+      "tone": "kind",
+      "note": "Добрая / нейтрально-приветливая реплика"
+    },
+    "neutral": {
+      "tone": "kind",
+      "note": "Нейтральная реплика (как kind для яиц)"
+    },
+    "wrong_hello": {
+      "tone": "rude",
+      "note": "«Здравствуйте» вместо пасхального ответа — для стариков как грубость"
+    },
+    "rude": {
+      "tone": "rude",
+      "note": "Грубая / провокационная реплика"
+    }
+  },
+  "egg_rules": {
+    "child": {
+      "any": {"damage": 0, "breaks_on_player": false, "rotten": false, "throw": true}
+    },
+    "elderly": {
+      "paschal_correct": {"damage": 0, "breaks_on_player": true, "rotten": false, "throw": false},
+      "kind": {"damage": 0, "breaks_on_player": true, "rotten": false, "throw": false},
+      "neutral": {"damage": 0, "breaks_on_player": true, "rotten": false, "throw": false},
+      "wrong_hello": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true},
+      "rude": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true},
+      "default_rude": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true}
+    },
+    "woman": {
+      "kind": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "neutral": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "paschal_correct": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "wrong_hello": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true},
+      "rude": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true}
+    },
+    "man": {
+      "kind": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "neutral": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "paschal_correct": {"damage": 12, "breaks_on_player": true, "rotten": false, "throw": true},
+      "wrong_hello": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true},
+      "rude": {"damage": 50, "breaks_on_player": true, "rotten": true, "throw": true}
+    }
+  },
+  "dialogs": {
+    "elderly": {
+      "npc_line": "Христос воскресе!",
+      "hint": "Ответьте по-пасхальному",
+      "replies": [
+        {"text": "Воистину воскресе", "tag": "paschal_correct"},
+        {"text": "Здравствуйте", "tag": "wrong_hello"},
+        {"text": "Обойдётесь без яиц!", "tag": "rude"}
+      ]
+    },
+    "woman": {
+      "npc_line": "Светлой Пасхи! Как ответишь?",
+      "hint": "Выберите ответ",
+      "replies": [
+        {"text": "Христос воскресе! Спасибо", "tag": "kind"},
+        {"text": "Доброго дня", "tag": "neutral"},
+        {"text": "Кидайте уже и отстаньте", "tag": "rude"}
+      ]
+    },
+    "man": {
+      "npc_line": "С Пасхой! Ну, что скажешь?",
+      "hint": "Выберите ответ",
+      "replies": [
+        {"text": "Воистину воскресе", "tag": "paschal_correct"},
+        {"text": "Нормально, празднуем", "tag": "neutral"},
+        {"text": "Сам лови!", "tag": "rude"}
+      ]
+    },
+    "child": {
+      "npc_line": "С Пааасхой! Поиграем в яички?",
+      "hint": "Детское яичко не ранит",
+      "replies": [
+        {"text": "Давай, только аккуратно", "tag": "kind"},
+        {"text": "Ну давай", "tag": "neutral"},
+        {"text": "Некогда мне", "tag": "rude"}
+      ]
+    }
+  },
+  "spawn_weights": {
+    "woman": 3,
+    "man": 3,
+    "child": 2,
+    "elderly": 1
+  }
+}
