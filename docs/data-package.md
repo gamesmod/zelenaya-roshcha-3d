@@ -53,7 +53,7 @@ python3 scripts/sync_buildings_geojson.py --no-overpass
 Каждый Feature: `building_id`, `height_m`/`height`, `levels`, `roof_type`/`roof_shape`,
 `roof_material`, `wall_material`, `building`/`building_use`/`use`, `facade_ref`,
 `panorama_ref`, `addr`, `source`/`sources`, `osm_tags`, `gap_*`/`gaps`, `geometry`.
-Полная таблица — store `docs/geojson-building-sync.md` и PR template.
+Полная таблица — `docs/geojson-building-sync.md`.
 
 Атрибуты подобраны так, чтобы OSM2World / BlenderGIS / Blosm читали
 `osm_tags` (`building`, `building:levels`, `height`, `roof:shape`,

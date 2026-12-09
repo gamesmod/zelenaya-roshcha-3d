@@ -14,9 +14,9 @@ References:
 - https://wiki.openstreetmap.org/wiki/Key:start_date
 - https://wiki.openstreetmap.org/wiki/Key:architect
 
-Library: store `docs/osm-primary-source-rule.md`.  
+Policy: `AGENTS.md` §4–§6.  
 Writeback: `scripts/osm_writeback.py`.  
-GeoJSON: store `docs/geojson-building-sync.md`.
+GeoJSON: `docs/geojson-building-sync.md`.
 
 ## Canonical-only checklist (spoken)
 
