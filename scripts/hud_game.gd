@@ -16,6 +16,10 @@ var _wave_label: Label
 var _enemies_label: Label
 var _message: Label
 var _hint: Label
+var _interact_hint: Label
+var _passport_panel: PanelContainer
+var _passport_title: Label
+var _passport_body: RichTextLabel
 var _damage: TextureRect
 var _loading: ColorRect
 var _loading_label: Label
@@ -53,6 +57,10 @@ func setup(game_node: Node, player_node: Node3D, world_node: Node3D) -> void:
     player.health_changed.connect(_on_health_changed)
     player.hit_taken.connect(_on_player_hit)
     player.reflect_success.connect(_on_reflect)
+    if player.has_signal("address_hover_changed"):
+        player.address_hover_changed.connect(_on_address_hover)
+    if player.has_signal("address_opened"):
+        player.address_opened.connect(_on_address_opened)
     _on_health_changed(player.health, player.max_health)
     _on_score_changed(0, 0)
     _show_play_hud(false)
@@ -76,6 +84,7 @@ func _build_ui() -> void:
     _build_wave()
     _build_message()
     _build_hint()
+    _build_passport_panel()
     _build_damage()
     _build_splats()
     _build_menus()
@@ -180,12 +189,56 @@ func _build_message() -> void:
     _root.add_child(_message)
 
 func _build_hint() -> void:
-    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар ракеткой   •   Shift — бег   •   Пробел — прыжок   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
+    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар ракеткой   •   E — паспорт дома   •   Shift — бег   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
     _hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
     _hint.position = Vector2(-700, -40)
     _hint.custom_minimum_size = Vector2(1400, 24)
     _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _root.add_child(_hint)
+    _interact_hint = _make_label("E — открыть паспорт дома", 20, Color("#ffd54a"), true)
+    _interact_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+    _interact_hint.position = Vector2(-280, -78)
+    _interact_hint.custom_minimum_size = Vector2(560, 28)
+    _interact_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _interact_hint.visible = false
+    _root.add_child(_interact_hint)
+
+func _build_passport_panel() -> void:
+    ## Полноэкранная карточка паспорта МКД по табличке у подъезда.
+    _passport_panel = PanelContainer.new()
+    _passport_panel.visible = false
+    _passport_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    _passport_panel.add_theme_stylebox_override("panel", _panel_style(0.94))
+    _passport_panel.set_anchors_preset(Control.PRESET_CENTER)
+    _passport_panel.offset_left = -360
+    _passport_panel.offset_top = -280
+    _passport_panel.offset_right = 360
+    _passport_panel.offset_bottom = 280
+    _root.add_child(_passport_panel)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 10)
+    _passport_panel.add_child(box)
+    var head := HBoxContainer.new()
+    box.add_child(head)
+    _passport_title = _make_label("Паспорт дома", 24, Color("#ffd54a"), true)
+    _passport_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    head.add_child(_passport_title)
+    var close := Button.new()
+    close.text = "Закрыть"
+    close.add_theme_font_override("font", _font)
+    close.pressed.connect(hide_passport)
+    head.add_child(close)
+    _passport_body = RichTextLabel.new()
+    _passport_body.bbcode_enabled = true
+    _passport_body.fit_content = false
+    _passport_body.scroll_active = true
+    _passport_body.custom_minimum_size = Vector2(680, 460)
+    _passport_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _passport_body.add_theme_font_override("normal_font", _font)
+    _passport_body.add_theme_font_override("bold_font", _font_bold)
+    _passport_body.add_theme_font_size_override("normal_font_size", 16)
+    _passport_body.add_theme_color_override("default_color", Color(0.88, 0.93, 0.86))
+    box.add_child(_passport_body)
 
 func _build_damage() -> void:
     var grad := Gradient.new()
@@ -266,7 +319,7 @@ func _build_menus() -> void:
     var spacer := Control.new()
     spacer.custom_minimum_size = Vector2(0, 8)
     v.add_child(spacer)
-    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nShift — бег     Пробел — прыжок     Esc — пауза", 17, Color(0.85, 0.92, 0.82, 0.95))
+    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nE — паспорт дома     Shift — бег     Esc — пауза\nПодбирайте куличи — они восстанавливают здоровье", 17, Color(0.85, 0.92, 0.82, 0.95))
     controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     v.add_child(controls)
     var b := _make_button("ИГРАТЬ", 360)
@@ -377,6 +430,105 @@ func _show_play_hud(on: bool) -> void:
     _wave_label.get_parent().get_parent().visible = on
     _hint.visible = on
     _overlay.visible = on
+    if not on:
+        _interact_hint.visible = false
+        hide_passport()
+
+func _on_address_hover(card: Dictionary, active: bool) -> void:
+    if _interact_hint == null:
+        return
+    if active and not card.is_empty():
+        var num := str(card.get("housenumber", card.get("house", "")))
+        _interact_hint.text = "E — паспорт дома %s" % num if num != "" else "E — открыть паспорт дома"
+        _interact_hint.visible = _hint.visible
+    else:
+        _interact_hint.visible = false
+
+func _on_address_opened(card: Dictionary) -> void:
+    show_passport(card)
+
+func show_passport(card: Dictionary) -> void:
+    if _passport_panel == null:
+        return
+    var num := str(card.get("housenumber", card.get("house", "")))
+    var addr := str(card.get("address", ""))
+    if addr == "":
+        addr = "посёлок Зелёная Роща" + (", д. %s" % num if num != "" else "")
+    _passport_title.text = "Паспорт: %s" % addr
+    var lines: PackedStringArray = []
+    var preferred := [
+        ["building_id", "ID здания (OSM)"],
+        ["house", "Номер дома"],
+        ["housenumber", "Номер"],
+        ["height", "Высота, м"],
+        ["roof_type", "Тип крыши"],
+        ["material", "Материал"],
+        ["walls", "Стены"],
+        ["facade_ref", "Фасад"],
+        ["panorama_ref", "Панорама"],
+        ["source", "Источник"],
+        ["year_built", "Год постройки"],
+        ["floors", "Этажей (ГИС)"],
+        ["floors_above", "Надземных этажей"],
+        ["floors_underground", "Подземных этажей"],
+        ["rooms", "Помещений"],
+        ["entrances", "Подъездов"],
+        ["elevators", "Лифтов"],
+        ["area_total", "Общая площадь, м²"],
+        ["area_living", "Жилая площадь, м²"],
+        ["series", "Серия"],
+        ["heating", "Отопление"],
+        ["wear", "Износ, %"],
+        ["cadastre", "Кадастр"],
+        ["residents", "Жителей"],
+        ["url", "Ссылка"],
+        ["note", "Заметка"],
+    ]
+    var used := {}
+    for pair in preferred:
+        var key: String = pair[0]
+        var title: String = pair[1]
+        if not card.has(key):
+            continue
+        var val = card[key]
+        if val == null:
+            continue
+        var text := str(val).strip_edges()
+        if text == "" or text == "0" or text == "0.0":
+            continue
+        if key == "height":
+            text = "%.1f" % float(val)
+        elif typeof(val) == TYPE_FLOAT and key.begins_with("area"):
+            text = "%.1f" % float(val)
+        lines.append("[b]%s:[/b] %s" % [title, text])
+        used[key] = true
+    for key in card.keys():
+        if used.has(key) or key in ["address", "year_built_alt", "floors_alt", "rooms_alt", "area_total_alt"]:
+            continue
+        var val2 = card[key]
+        if val2 == null:
+            continue
+        var text2 := str(val2).strip_edges()
+        if text2 == "" or text2 == "0" or text2 == "0.0":
+            continue
+        lines.append("[b]%s:[/b] %s" % [str(key), text2])
+        used[key] = true
+    if lines.is_empty():
+        lines.append("Нет данных паспорта для этого дома.")
+    _passport_body.text = "\n".join(lines)
+    _passport_panel.visible = true
+    # Курсор для кнопки «Закрыть»; игра остаётся в playing, яйца на паузе не нужны.
+    if player != null:
+        player.set_mouse_captured(false)
+
+func hide_passport() -> void:
+    if _passport_panel:
+        _passport_panel.visible = false
+    if game != null and game.state == "playing" and player != null:
+        player.set_mouse_captured(true)
+
+func is_passport_open() -> bool:
+    return _passport_panel != null and _passport_panel.visible
 
 func _on_play_pressed() -> void:
     _menu.visible = false

@@ -44,14 +44,26 @@ var world: Node3D = null
 var hud: CanvasLayer = null
 var sfx: Node = null
 var throwers_root: Node3D = null
+var kulichi_root: Node3D = null
 
 var _token := 0
 var _damaged_this_wave := false
+
+## Точки для куличей в координатах посёлка (рядом с улицами / спавнами).
+const KULICH_SPOTS := [
+    Vector2(30, 63), Vector2(15, 64), Vector2(5, 50), Vector2(-10, 68),
+    Vector2(40, 20), Vector2(60, 30), Vector2(0, 40), Vector2(84, 90),
+    Vector2(-49, -32), Vector2(7, -44), Vector2(58, -70), Vector2(100, 20),
+    Vector2(-65, 48), Vector2(23, 88), Vector2(149, -90), Vector2(38, 38),
+]
 
 func _ready() -> void:
     throwers_root = Node3D.new()
     throwers_root.name = "Throwers"
     add_child(throwers_root)
+    kulichi_root = Node3D.new()
+    kulichi_root.name = "Kulichi"
+    add_child(kulichi_root)
 
 func start_game() -> void:
     _token += 1
@@ -67,6 +79,7 @@ func start_game() -> void:
     player.set_mouse_captured(true)
     state_changed.emit(state)
     score_changed.emit(score, combo)
+    _spawn_kulichi()
     var token := _token
     await get_tree().create_timer(0.8).timeout
     if token != _token or state != "playing":
@@ -80,6 +93,27 @@ func _clear_field() -> void:
         n.queue_free()
     for n in get_tree().get_nodes_in_group("splats"):
         n.queue_free()
+    for n in get_tree().get_nodes_in_group("kulichi"):
+        n.queue_free()
+
+func _spawn_kulichi() -> void:
+    ## Разбрасывает пасхальные куличи по посёлку — подбор лечит героя.
+    var spots := KULICH_SPOTS.duplicate()
+    spots.shuffle()
+    var count := mini(10, spots.size())
+    for i in range(count):
+        var local := WorldConfig.village_point(spots[i])
+        var k := preload("res://scripts/kulich.gd").new()
+        kulichi_root.add_child(k)
+        k.global_position = Vector3(local.x, 0.05, local.z)
+        k.setup(self)
+
+func on_kulich_collected(amount: float) -> void:
+    if state != "playing":
+        return
+    score += 15
+    score_changed.emit(score, combo)
+    message.emit("Кулич! +%.0f здоровья" % amount, Color("#f0d080"))
 
 func _spawn_wave() -> void:
     if wave_index >= WAVES.size():
@@ -91,8 +125,16 @@ func _spawn_wave() -> void:
     alive = 0
     total_in_wave = points.size()
     _damaged_this_wave = false
-    for p in points:
-        var t := preload("res://scripts/thrower.gd").new()
+    # Равномерный микс типов, чтобы волны не ломались одним профилем.
+    var kinds: Array[int] = []
+    for i in range(points.size()):
+        kinds.append(i % CharacterTypes.KIND_IDS.size())
+    kinds.shuffle()
+    for i in range(points.size()):
+        var p: Vector3 = points[i]
+        var kind: int = kinds[i]
+        var packed := CharacterTypes.scene_for(kind)
+        var t: Node3D = packed.instantiate() if packed != null else preload("res://scripts/thrower.gd").new()
         throwers_root.add_child(t)
         t.global_position = Vector3(p.x, 0.06, p.z)
         t.setup(self, player, float(cfg["interval"]), float(cfg["aim"]))
