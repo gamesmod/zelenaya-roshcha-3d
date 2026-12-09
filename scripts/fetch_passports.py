@@ -229,10 +229,23 @@ def sort_key(r):
     return (int(m.group(1)), m.group(2)) if m else (999, r["house"])
 
 
+# Поля, которые не кладём в публичный houses_passport.json.
+_SENSITIVE = ("cadastre", "residents", "url", "area_living")
+
+
+def public_row(r: dict) -> dict:
+    out = {k: v for k, v in r.items() if k not in _SENSITIVE}
+    house = str(out.get("house", "")).strip()
+    if house:
+        out["address"] = f"п. Зелёная Роща, д. {house}"
+    return out
+
+
 with concurrent.futures.ThreadPoolExecutor(4) as ex:
     rows = list(ex.map(fetch, SLUGS))
 rows.sort(key=sort_key)
-json.dump(rows, open("data/houses_passport.json", "w", encoding="utf-8"),
+public_rows = [public_row(r) for r in rows]
+json.dump(public_rows, open("data/houses_passport.json", "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 
 
@@ -271,6 +284,7 @@ with open("docs/passports.md", "w", encoding="utf-8") as f:
             "«Реформе ЖКХ» (жилые + нежилые). Высота здания в 3D-модели "
             "считается по надземным этажам (`floors_above`), по 3 м на этаж. "
             "Подробный разбор — в `docs/discrepancies.md`.\n")
-    f.write("\nПолные карточки (кадастровые номера, серии, отопление, число "
-            "проживающих и ссылки на источники) — в `data/houses_passport.json`.\n")
+    f.write("\nСтруктурные карточки для игры (этажность, площади, стены; без "
+            "кадастра, числа проживающих и прямых URL реестра) — в "
+            "`data/houses_passport.json`.\n")
 print("OK", len(rows), "houses")
