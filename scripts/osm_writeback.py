@@ -22,9 +22,9 @@ OAuth endpoints (production)
   Authorize: https://www.openstreetmap.org/oauth2/authorize
   Token:     https://www.openstreetmap.org/oauth2/token
   Scopes:    write_api read_prefs
-  Redirect:  http://127.0.0.1:8765/oauth/callback
-             (OSM register form rejects urn:…oob with «должен содержать схему»;
-              only http://127.0.0.1/… is allowed without HTTPS)
+  Redirect:  http://127.0.0.1/
+             (as registered on OSM app; form rejects urn:…oob with
+              «должен содержать схему»; no localhost hostname)
 
 Client id/secret: env OSM_OAUTH_CLIENT_ID / OSM_OAUTH_CLIENT_SECRET
   или gitignored `.osm_oauth_app.json` — регистрирует владелец аккаунта OSM.
@@ -63,10 +63,11 @@ OAUTH_AUTHORIZE = "https://www.openstreetmap.org/oauth2/authorize"
 OAUTH_TOKEN = "https://www.openstreetmap.org/oauth2/token"
 # OSM website form validates http(s) schemes only — urn:ietf:wg:oauth:2.0:oob
 # is rejected («должен содержать схему»). Use loopback HTTP (wiki-allowed).
-DEFAULT_REDIRECT = "http://127.0.0.1:8765/oauth/callback"
+# Vadim registered exactly this redirect on the OSM app:
+DEFAULT_REDIRECT = "http://127.0.0.1/"
 OAUTH_LOOPBACK_HOST = "127.0.0.1"
-OAUTH_LOOPBACK_PORT = 8765
-OAUTH_LOOPBACK_PATH = "/oauth/callback"
+OAUTH_LOOPBACK_PORT = 80
+OAUTH_LOOPBACK_PATH = "/"
 SCOPES = "write_api read_prefs"
 OAUTH_APP_NAME = "zelenaya-roshcha-3d"  # GitHub repo name; not the village display name
 GENERATOR = "zelenaya-roshcha-osm-writeback/0.2"
@@ -212,7 +213,7 @@ def load_oauth_app() -> dict[str, str]:
         or file_cfg.get("redirect_uri")
         or DEFAULT_REDIRECT
     ).strip()
-    # Prefer exact project redirect. Allow other http://127.0.0.1/… if registered.
+    # Must be http://127.0.0.1/… (no localhost hostname; no urn:).
     if redirect_uri.startswith("urn:"):
         print(
             "WARNING: OSM register form rejects urn: redirects "
@@ -220,11 +221,13 @@ def load_oauth_app() -> dict[str, str]:
             file=sys.stderr,
         )
         redirect_uri = DEFAULT_REDIRECT
-    elif not redirect_uri.startswith("http://127.0.0.1/") and redirect_uri != DEFAULT_REDIRECT:
+    elif not (
+        redirect_uri == "http://127.0.0.1/"
+        or redirect_uri.startswith("http://127.0.0.1/")
+    ):
         print(
             f"WARNING: redirect_uri should be {DEFAULT_REDIRECT!r} "
-            "(or another http://127.0.0.1/… URL registered on the app). "
-            "Using project default.",
+            "(exact value registered on the OSM app). Using project default.",
             file=sys.stderr,
         )
         redirect_uri = DEFAULT_REDIRECT

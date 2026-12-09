@@ -22,10 +22,10 @@ browser:
 1. Log in at https://www.openstreetmap.org/login
 2. Open https://www.openstreetmap.org/oauth2/applications/new
 3. **Name:** `zelenaya-roshcha-3d` (GitHub repo name; not the village display name)
-4. **Redirect URI — paste exactly (one line):**
+4. **Redirect URI — paste exactly (one line; as registered by Vadim):**
 
    ```
-   http://127.0.0.1:8765/oauth/callback
+   http://127.0.0.1/
    ```
 
    **Do not** use `urn:ietf:wg:oauth:2.0:oob` — the OSM register form rejects it
@@ -48,8 +48,8 @@ Store locally (gitignored), either:
 ```bash
 export OSM_OAUTH_CLIENT_ID='…'
 export OSM_OAUTH_CLIENT_SECRET='…'   # only if confidential
-# Exact value required:
-export OSM_OAUTH_REDIRECT_URI='http://127.0.0.1:8765/oauth/callback'
+# Exact value required (as registered on the OSM app):
+export OSM_OAUTH_REDIRECT_URI='http://127.0.0.1/'
 ```
 
 or `.osm_oauth_app.json` in the repo root:
@@ -58,7 +58,7 @@ or `.osm_oauth_app.json` in the repo root:
 {
   "client_id": "…",
   "client_secret": "…",
-  "redirect_uri": "http://127.0.0.1:8765/oauth/callback"
+  "redirect_uri": "http://127.0.0.1/"
 }
 ```
 
@@ -75,7 +75,7 @@ Then:
 1. Open the printed authorize URL while logged into the editing OSM account.
 2. Confirm scopes `write_api` and `read_prefs` only.
 3. Click **Authorize**.
-4. Browser redirects to `http://127.0.0.1:8765/oauth/callback?code=…`
+4. Browser redirects to `http://127.0.0.1/?code=…`
    (page may fail to load — that is OK). Copy the `code` query parameter.
 5. Exchange (writes `.osm_token` **and** `.env` `OSM_OAUTH_TOKEN=…`; does **not** print the token):
 
