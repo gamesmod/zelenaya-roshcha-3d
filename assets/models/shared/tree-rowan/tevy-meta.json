@@ -1,0 +1,51 @@
+{
+  "name": "Rowan",
+  "slug": "rowan",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/rowan",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 6.949,
+    "y": 8.104,
+    "z": 6.354
+  },
+  "triangles_by_lod": {
+    "lod0": 18988,
+    "lod1": 5598,
+    "lod2": 2064
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 1145464,
+      "sha256": "c336865012797f9c59f0455704f6f562fd19d2313334c44e8b923c1892133ca7",
+      "sha256_expected": "c336865012797f9c59f0455704f6f562fd19d2313334c44e8b923c1892133ca7",
+      "match": true,
+      "triangles": 18988,
+      "url": "https://tevy.dev/models/rowan/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 439056,
+      "sha256": "10d82e6161a3e4986936f596965e7de3dd5dc009cb2472dd7792e872997c953a",
+      "sha256_expected": "10d82e6161a3e4986936f596965e7de3dd5dc009cb2472dd7792e872997c953a",
+      "match": true,
+      "triangles": 5598,
+      "url": "https://tevy.dev/models/rowan/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 134604,
+      "sha256": "2c7294a3d3303253f1e73d5f4f4af898f0c49bd3145fe97804f7870a50a2eed4",
+      "sha256_expected": "2c7294a3d3303253f1e73d5f4f4af898f0c49bd3145fe97804f7870a50a2eed4",
+      "match": true,
+      "triangles": 2064,
+      "url": "https://tevy.dev/models/rowan/v1/lod2.glb"
+    }
+  ]
+}

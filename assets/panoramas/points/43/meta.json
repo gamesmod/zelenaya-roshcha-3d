@@ -1,0 +1,18 @@
+{
+  "num": 43,
+  "oid": "1302429661_653696860_23_1747309610",
+  "lat": 57.5564408783,
+  "lon": 38.3367862951,
+  "placement": {
+    "godot": "WorldConfig.project(lat, lon) -> Vector3(x, 1.6, -y)",
+    "yaw_deg": 279.93,
+    "yaw_note": "центр полотна = (origin[0]+180) mod 360; origin=[99.93, 27.3811]"
+  },
+  "links": {
+    "house": "houses/house-05",
+    "observation_point": 43,
+    "docs_views": "docs/pano_tour/points/43.jpg",
+    "facade_crop": "data/pano/house5_facade.png"
+  },
+  "license": "© Яндекс"
+}

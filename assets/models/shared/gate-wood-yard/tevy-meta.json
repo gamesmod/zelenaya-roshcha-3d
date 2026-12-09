@@ -1,0 +1,40 @@
+{
+  "name": "Wooden Farm Gate",
+  "slug": "wooden-gate",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/wooden-gate",
+  "created": "2026-10-26",
+  "updated": "2026-10-27",
+  "version": 1,
+  "triangles_by_lod": {
+    "lod0": 404,
+    "lod1": 224,
+    "lod2": 154
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 782472,
+      "sha256": "d62088156e8633a8117eac7c1cdcc2b08bd31b6692a69cc937c94eb0241394e5",
+      "sha256_expected": "d62088156e8633a8117eac7c1cdcc2b08bd31b6692a69cc937c94eb0241394e5",
+      "match": true
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 248348,
+      "sha256": "8dd136394dddb0479b04034b4cf708907dd9206098fc5816dedcf700f92d9ac5",
+      "sha256_expected": "8dd136394dddb0479b04034b4cf708907dd9206098fc5816dedcf700f92d9ac5",
+      "match": true
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 61436,
+      "sha256": "a4a090c4fd622d42b2d9c462b90dfabc92dafebc42e2b4e6915b5a2bb28b1ac4",
+      "sha256_expected": "a4a090c4fd622d42b2d9c462b90dfabc92dafebc42e2b4e6915b5a2bb28b1ac4",
+      "match": true
+    }
+  ]
+}

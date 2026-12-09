@@ -1,0 +1,28 @@
+{
+  "key": "bush-hazel",
+  "role": "лещина",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "hazel-shrub",
+    "name": "Hazel Shrub",
+    "url": "https://tevy.dev/models/hazel-shrub",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 11672,
+    "lod1": 2554,
+    "lod2": 1070
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

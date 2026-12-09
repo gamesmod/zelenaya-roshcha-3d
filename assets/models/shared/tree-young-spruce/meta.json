@@ -1,0 +1,28 @@
+{
+  "key": "tree-young-spruce",
+  "role": "молодняк ели",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "young-spruce",
+    "name": "Young Norway Spruce",
+    "url": "https://tevy.dev/models/young-spruce",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 7259,
+    "lod1": 1650,
+    "lod2": 532
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB. | Godot-runtime: meshopt+quantize сняты (gltf-transform copy+dequantize); KTX/BasisU оставлен."
+}

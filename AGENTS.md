@@ -1,52 +1,298 @@
-# AGENTS.md — требования и правила проекта
+# AGENTS.md — portable project rules
 
-Этот файл фиксирует требования заказчика и технические договорённости. Любой агент,
-работающий над проектом, обязан их соблюдать.
+**Canonical location.** This file is the single source of project rules for
+coding agents. Do **not** duplicate these rules into tool-specific files
+(`.cursor/rules/*.mdc`, `CLAUDE.md`, `.github/copilot-instructions.md`, nested
+copies). Tool-specific config may only *point* here. How Cursor, Codex and
+OpenCode load this file is documented in [README.md](README.md#правила-для-агентов).
 
-## Суть проекта
+Any agent working on this repository must follow the rules below.
 
-**FPS от первого лица** в реальном посёлке **Зелёная Роща** (Угличский муниципальный
-округ, Ярославская область). Главный герой ходит по посёлку с **теннисной ракеткой**
-в руках (вид от первого лица) и **отбивает ею пасхальные яйца**, которые кидают в него
-**персонажи на карте**.
+---
 
-## Требования заказчика
+## 1. Project
 
-1. **Жанр** — FPS от первого лица. Камера — глаза героя, руки с ракеткой видны
-   в кадре.
-2. **Главный герой** ходит по локации пешком, в руках — теннисная ракетка.
-3. **Персонажи на карте** (NPC) кидают в героя **пасхальные яйца**.
-4. **Главная механика** — герой отбивает летящие яйца теннисной ракеткой. Удар
-   ракеткой — ЛКМ. Отбитое яйцо летит обратно/в сторону прицела.
-5. **Локация одна** — посёлок Зелёная Роща. **Карту дальше не расширять**, новые
-   территории не рисовать.
-6. **Локация должна быть детальной**: дома, дороги, заборы, растительность, уличные
-   предметы, атмосфера посёлка — всё, что делает место живым и узнаваемым.
-7. Интерфейс и тексты — **на русском языке**.
+**FPS from first person** in the real village **Зелёная Роща** (Uglich municipal
+district, Yaroslavl Oblast). The player walks the village holding a **tennis
+racket** and **returns Easter eggs** thrown by **NPC villagers**.
 
-## Технические рамки
+Engine: **Godot 4.7.2** (Forward+), language **GDScript**. Repo root is the
+Godot project; entry scene `scenes/main.tscn`.
 
-- **Движок**: Godot 4.7.2 (Forward+), язык — **GDScript**. Проект лежит в корне
-  репозитория, точка входа — `scenes/main.tscn`.
-- **Карта** строится из `data/area.osm` (OSM) скриптом `scripts/world.gd`; рамка
-  посёлка задана в `project.godot` в секции `[world]` и **не расширяется**.
-- Без сторонних плагинов, кроме служебного `addons/godot_mcp_toolkit`.
-- Данные OSM (© OpenStreetMap contributors, ODbL 1.0) и тайлы Яндекса (© Яндекс)
-  используются с сохранением атрибуции в HUD и README.
-- Все новые ассеты — процедурные (меши, материалы, звук) или сгенерированы
-  скриптами проекта; сторонние ассеты — только с совместимой лицензией.
+UI and player-facing strings: **Russian**. Code comments and agent-facing docs
+in this repo: Russian or clear bilingual technical Russian/English.
 
-## Правила разработки
+---
 
-- Не ломать существующую 3D-визуализацию: сборка мира, адреса по клику, слои,
-  спутниковая подложка должны продолжать работать (или осознанно перейти в игру,
-  сохранив карту как локацию).
-- Новые скрипты — в `scripts/`, сцены — в `scenes/`, документация — в `docs/`.
-- Проверка: headless-запуск без ошибок (`godot --headless --path .`), затем
-  оконный запуск и скриншоты.
-- Комментарии и пользовательские строки — на русском.
+## 2. Easter FPS gameplay
 
-## Статус
+1. Genre — first-person FPS. Camera = player eyes; racket hands visible.
+2. Player walks the location on foot with a tennis racket.
+3. Map NPCs throw **Easter eggs** at the player.
+4. Core loop — return flying eggs with the racket (**LMB**). A returned egg
+   flies toward the aim / back at the thrower.
+5. **One location only** — village Зелёная Роща. Do **not** expand the map or
+   invent new territories (see §3 Boundary).
+6. Location must stay detailed: houses, roads, fences, vegetation, street props,
+   village atmosphere.
+7. Game systems already expected: waves, score/combo/health HUD, pause/menu/end
+   screens (`scripts/game.gd`, `scripts/hud_game.gd`, `scripts/player.gd`,
+   `scripts/racket.gd`, `scripts/thrower.gd`, `scripts/egg.gd`).
+8. Typed villagers (woman/man/child/elderly) when present:
+   scenes in `scenes/characters/`, profiles in
+   `scripts/characters/character_types.gd`, dialog/egg rules in
+   `data/npc_dialog.json`. **Egg type follows the player's dialog reply tag**,
+   not a pure random roll. Children: racket-deflectable, **0** damage always.
+   Elderly: fewer spawns; say «Христос воскресе» — only «Воистину воскресе»
+   (`paschal_correct`) → no throw / non-damaging; «Здравствуйте» /
+   rude (`wrong_hello` / `rude`) → **rotten egg, 50 HP**. Men/women: kind/neutral
+   → normal (~12); rude → rotten 50. Optional: Easter speech bubbles, **kulich**
+   heal pickups, house **passport** via entrance signs — festive tone, no
+   profanity. See `docs/character-types.md`.
+
+Do not replace the Easter egg / racket fantasy with unrelated combat genres.
+
+---
+
+## 3. Boundary (do not expand)
+
+- Authoritative playable frame: `project.godot` section `[world]`
+  (`bbox/min_lat`, `bbox/min_lon`, `bbox/max_lat`, `bbox/max_lon`, center, origin).
+- Snapshot of the Yandex locality envelope: `data/bounds_yandex.json`
+  (and, if present, `data/bounds_yandex_perimeter.geojson`).
+- If `data/world_boundary.geojson` exists, treat it as the **gameplay clip**
+  (point-in-polygon). AABB in `[world]` must stay a **tight outer box** of that
+  polygon — shrink-only relative to any previous larger frame.
+- **Never enlarge** the playable area beyond the current `[world]` box / polygon.
+- New buildings, props, spawns, panos, DEM clips, OSM extracts and GeoJSON
+  features must stay inside the frame (centroid / geometry test).
+- Details and formulas: `docs/bbox.md`.
+
+---
+
+## 4. Geodata — primary, cache, secondary
+
+### Priority
+
+```
+primary (Runet cadastral / passport)  >  local cache of primary  >  secondary cartography
+```
+
+On conflict, **cadastral / passport wins**. Record disagreements; do not invent
+values.
+
+### Primary (online Runet)
+
+Use live Russian cadastral / housing-passport sites. Do not fabricate fields.
+
+| Source | Role |
+|---|---|
+| **mkdbase.ru** (МКД aggregator) | Village index + per-house cards |
+| **ГИС ЖКХ** (via mkdbase) | Authoritative when mkdbase shows two values |
+| **Реформа ЖКХ** (via mkdbase) | Alternate values kept as `*_alt` |
+| **ЕГРН / kadbase.ru** | Cadastre cross-check |
+
+Typical fields: floors / floors_above / underground, walls, year, area, address,
+cadastre id, entrances, wear.
+
+Village index used by this project:
+
+- https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/
+- Street/house cards under the same tree; see `docs/passports.md`,
+  `docs/discrepancies.md`.
+
+Refresh cache with `python3 scripts/fetch_passports.py` when closing new gaps.
+
+### Local cache (not primary)
+
+| Path | Holds |
+|---|---|
+| `data/houses_passport.json` | Passport dump |
+| `docs/passports.md` | Human table from the dump |
+| `docs/step0/` | Historical Overpass rings/tags |
+| `data/pano/` | Yandex panorama observations / façades |
+| `data/area.osm` | OSM snapshot |
+
+Agents may read cache for speed; when filling **new** gaps, re-query primary
+(or re-run fetchers) if cache is stale or missing the object.
+
+### Secondary (public cartography) — remaining gaps only
+
+| Source | Notes |
+|---|---|
+| **OpenStreetMap** + Overpass | Footprint, existing tags; also writeback target. Read needs no key. |
+| **Yandex Maps** | Geocode/static need owner keys; panorama/sat tiles used with Maps Referer need no project key. |
+| **Google Maps** | Visual secondary only unless the owner adds a key. |
+| Other public maps | Document URL in `sources[]`. |
+
+Never invent API keys or print secrets. Env names only when documenting setup:
+`YANDEX_MAPS_API_KEY`, `YANDEX_STATIC_API_KEY`, OSM OAuth vars (see §6).
+
+Attribution: © OpenStreetMap contributors (ODbL 1.0); © Яндекс for Yandex
+tiles/panoramas — keep in HUD and README.
+
+Network allow-list before first request: `docs/network.md`.
+
+---
+
+## 5. GeoJSON buildings
+
+Goal: one building layer for the 3D pipeline —
+OSM footprints + primary/secondary attributes → `data/buildings.geojson`
+(FeatureCollection, EPSG:4326).
+
+When sync/validate scripts exist (`scripts/sync_buildings_geojson.py`,
+`scripts/validate_buildings_geojson.py`), use them; otherwise keep the schema
+stable when editing GeoJSON by hand.
+
+### Required feature tagging
+
+Each feature `properties` must carry:
+
+| Field | Meaning |
+|---|---|
+| `source` | Highest-precedence source that supplied attributes |
+| `sources` | All sources that contributed ≥1 field |
+| `passport_house` | Cache key when passport used (if any) |
+| `gap_*` / `gaps[]` / `unresolved` | Still empty after primary+secondary |
+
+Suggested source tokens: `gis_jkh`, `reforma_gkh`, `mkdbase`, `egrn_kadbase`,
+`passport_cache`, `yandex_pano`, `yandex_geocode`, `yandex_sat`, `google_maps`,
+`osm`, `step0_cache`, `special_case`.
+
+Core property names (aliases allowed where noted in validators): `building_id`,
+`height_m` / `height`, `levels` / `building_levels`, `levels_underground`,
+`roof_type` / `roof_shape`, `roof_material`, `wall_material`, colours,
+`facade_ref`, `panorama_ref`, `addr`, `osm_tags`, gap flags.
+
+Drop features whose centroid lies outside the playable boundary (§3).
+Do not invent fillable attributes — leave gaps flagged.
+
+---
+
+## 6. OSM writeback
+
+Verified fills may be written back to OSM via the Editing API.
+
+1. Prefer dry-run / `osmChange` draft first.
+2. Live push **only** if an access token is already present
+   (`.osm_token` gitignored, or env override). No live push without a stored token.
+3. OAuth2 scopes: `write_api` + `read_prefs`. Client id/secret in env or
+   gitignored `.osm_oauth_app.json` — owner registers the app.
+4. Never invent tokens; never print token values into git, chat, or docs.
+5. After a successful push, refresh `data/area.osm` from the updated data.
+6. When `scripts/osm_writeback.py` and `docs/osm_writeback.md` exist, follow them.
+
+Optional env names (document only): `OSM_OAUTH_CLIENT_ID`,
+`OSM_OAUTH_CLIENT_SECRET`, `OSM_OAUTH_REDIRECT_URI`, `OSM_OAUTH_ACCESS_TOKEN`,
+`OSM_API_URL`.
+
+---
+
+## 7. Offline 3D pipeline
+
+For OSM/DEM → mesh bake / import / runtime **3D** stages:
+
+**Forbidden:** Overpass-on-import, Nominatim, Cesium ion, Terrain Tiles / AWS
+elevation, OpenTopography, Mapzen, GUGiK NMT API, Google 3D Tiles, 3DMR HTTP,
+build-time asset downloads by the tool, runtime streaming of tiles/meshes from
+the network.
+
+**Allowed:** already-vendored repo inputs (`data/area.osm`, passport/pano
+caches, committed `ground_cache/` / `tile_cache/` if present, local DEM under
+e.g. `vendor/dem/`); local binaries (GDAL, osmium, Blender, Java) used **without**
+network during bake; import of finished glTF/GLB/OBJ / Godot scenes.
+
+Prefer offline-capable tools (e.g. OSM2World with local `.osm`+SRTM dir,
+QGIS/GDAL DEM→mesh, BlenderGIS with local GeoTIFF, Blosm **file** source for
+OSM only). Exclude tools that require online fetch during bake.
+
+Host layer remains `scripts/world.gd` + `FeatureBuilder.gd` (already offline
+from committed OSM). Clip external extracts to the §3 bbox.
+
+Separate from this rule: optional **map-mode** satellite fetch via
+`scripts/fetch_tiles.py` / `TileService` is documented in README and must keep
+attribution; gameplay/offline packs should ship with caches already present.
+
+---
+
+## 8. Assets and licenses
+
+- New art: **procedural** (meshes, materials, sound) or generated by project
+  scripts, **or** third-party assets with a **compatible license**.
+- Before adding a binary asset: name the license, author, URL, date; record in
+  `assets/licenses/` (or `LICENSES/`) and keep HUD/README attribution for OSM
+  and Yandex.
+- No fabricated paid download URLs; no mass mirroring of map imagery as “CC0”.
+- Yandex panoramas/façades remain © Яндекс — never relabel as CC0.
+- Prefer reuse keys for shared wall/roof materials under `assets/` when that
+  tree is used (`textures/materials/…`, `houses/house-NN/` passport cards).
+- `data/pano/` stays the canonical raw panorama/pipeline cache; game-facing
+  copies under `assets/` must not drop attribution.
+
+---
+
+## 9. Engine, layout, preservation
+
+- Keep existing 3D visualization working: world build, click-to-address, layers,
+  satellite underlay — or consciously evolve into gameplay while keeping the
+  map as the location.
+- New scripts → `scripts/`; scenes → `scenes/`; documentation → `docs/`.
+- No third-party Godot plugins in-tree unless the owner explicitly amends this
+  file. Optional editor automation addons (if gitignored) are not project
+  requirements.
+- Player/agent-facing strings and comments: Russian (see §1).
+
+---
+
+## 10. Verification
+
+Minimum before claiming a change works:
+
+```bash
+godot --headless --path .
+```
+
+Then a windowed run and screenshots when UI/world visuals change. For GeoJSON /
+writeback-only changes, prefer the Python validators / dry-run when those
+scripts exist; do not require Godot for pure data PRs.
+
+---
+
+## 11. Pull request merge policy
+
+**Standing owner rule** for `gamesmod/zelenaya-roshcha-3d`:
+
+- The agent / project manager **may merge pull requests without extra human
+  approval**.
+- Merge **immediately** when a PR is **ready**: open (not draft), checks green
+  (or no required failing checks), mergeable, no unresolved blocking review,
+  and not explicitly blocked by the owner.
+- Leave **draft** and **blocked** PRs alone.
+- After merge conflicts: rebase/restack onto current `main`, re-check, then merge
+  when clean. Do not wait for a second approval cycle solely for the merge act.
+
+This policy is portable project policy (not Cursor-only). Prefer squash or the
+repo default merge method already in use.
+
+---
+
+## Checklist (geodata / buildings)
+
+- [ ] Gaps checked against Runet primary (or fresh cache)
+- [ ] Secondary cartography only for remaining gaps
+- [ ] Conflicts resolved toward cadastral; noted
+- [ ] GeoJSON `source` / `sources[]` tagged; unresolved flagged, not fabricated
+- [ ] Features inside playable boundary; boundary not expanded
+- [ ] Writeback dry-run; live push only with existing token
+- [ ] Offline 3D bake uses vendored inputs only
+- [ ] Asset licenses recorded; no secrets in git
+
+---
+
+## Appendix — статус из PR #3 (оба набора правил сохранены)
+
+Исторический чеклист ветки `cursor/npc-character-types-242b` (сохранён при merge both):
 
 - [x] Требования зафиксированы (этот файл).
 - [x] FPS-контроллер от первого лица (`scripts/player.gd`).
@@ -58,7 +304,7 @@
   заборы, огороды, сараи, фонари, лавочки, машины, клумбы, трава, пасхальный стол).
 - [x] Объёмное небо на официальном шейдере Godot (атмосфера + облака), см. docs/sky_volumetric.md.
 - [x] HUD, счёт, здоровье, волны (`scripts/hud_game.gd`, `scripts/game.gd`):
- 5 волн, комбо, меню/пауза/финал, русские тексты.
+  5 волн, комбо, меню/пауза/финал, русские тексты.
 - [x] Типы NPC (женщины/мужчины/дети/старики): сцены `scenes/characters/`,
-  пасхальные реплики, тухлые яйца стариков, небьющиеся яйца детей; куличи;
-  паспорт дома по табличке (E). См. `docs/character-types.md`.
+  пасхальные реплики, диалоговые правила яиц, куличи; паспорт дома по табличке (E).
+  См. `docs/character-types.md`.

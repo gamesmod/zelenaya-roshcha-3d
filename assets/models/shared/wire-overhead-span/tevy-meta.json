@@ -1,0 +1,51 @@
+{
+  "name": "Overhead Power Line Span",
+  "slug": "overhead-power-line-span",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/overhead-power-line-span",
+  "created": "2026-11-08",
+  "updated": "2026-11-08",
+  "version": 1,
+  "dimensions": {
+    "x": 2.168,
+    "y": 1.247,
+    "z": 40.093
+  },
+  "triangles_by_lod": {
+    "lod0": 7572,
+    "lod1": 4488,
+    "lod2": 252
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 35144,
+      "sha256": "d7605550a9e80b6f80f6ab750a6a8fc4371f1778712468f0f75fd3ae7b2f77b5",
+      "sha256_expected": "d7605550a9e80b6f80f6ab750a6a8fc4371f1778712468f0f75fd3ae7b2f77b5",
+      "match": true,
+      "triangles": 7572,
+      "url": "https://tevy.dev/models/overhead-power-line-span/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 25392,
+      "sha256": "37b64a512383127c9785386dcb2566922946bbd81fe850d058243358a3b89cc3",
+      "sha256_expected": "37b64a512383127c9785386dcb2566922946bbd81fe850d058243358a3b89cc3",
+      "match": true,
+      "triangles": 4488,
+      "url": "https://tevy.dev/models/overhead-power-line-span/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 3488,
+      "sha256": "104112037769bcf3e940536d66dbeebc501646a6bb1bfb69e8210a2863690a04",
+      "sha256_expected": "104112037769bcf3e940536d66dbeebc501646a6bb1bfb69e8210a2863690a04",
+      "match": true,
+      "triangles": 252,
+      "url": "https://tevy.dev/models/overhead-power-line-span/v1/lod2.glb"
+    }
+  ]
+}

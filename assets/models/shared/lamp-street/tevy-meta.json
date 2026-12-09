@@ -1,0 +1,51 @@
+{
+  "name": "Street Lamp",
+  "slug": "street-lamp",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/street-lamp",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "version": 1,
+  "dimensions": {
+    "x": 0.5,
+    "y": 8.1,
+    "z": 2.32
+  },
+  "triangles_by_lod": {
+    "lod0": 2515,
+    "lod1": 1153,
+    "lod2": 234
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 806712,
+      "sha256": "c553860767f55febe6f077214be636d251fade5c62f69051ee0e7fe50b73ad46",
+      "sha256_expected": "c553860767f55febe6f077214be636d251fade5c62f69051ee0e7fe50b73ad46",
+      "match": true,
+      "triangles": 2515,
+      "url": "https://tevy.dev/models/street-lamp/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 259468,
+      "sha256": "0fd81d797b6baf92741763380aa14a792bb54eb6ea96303e3994439ffd5494c0",
+      "sha256_expected": "0fd81d797b6baf92741763380aa14a792bb54eb6ea96303e3994439ffd5494c0",
+      "match": true,
+      "triangles": 1153,
+      "url": "https://tevy.dev/models/street-lamp/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 79548,
+      "sha256": "5e674ebcdede9ba496faa1eb59103f33d6973d80092664554f1abef5a7108f86",
+      "sha256_expected": "5e674ebcdede9ba496faa1eb59103f33d6973d80092664554f1abef5a7108f86",
+      "match": true,
+      "triangles": 234,
+      "url": "https://tevy.dev/models/street-lamp/v1/lod2.glb"
+    }
+  ]
+}

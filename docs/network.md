@@ -14,12 +14,16 @@
 
 ## Шаг 0 и сборка
 
+- Паспорта МКД (primary Runet): `https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/` и карточки под `…/ul-bez-nazvaniya/…` — `scripts/fetch_passports.py` → кэш `data/houses_passport.json`.
 - Overpass (рабочее зеркало): `https://overpass.openstreetmap.fr/api/interpreter` — 200, срез данных 2026-11-28.
 - Overpass (основной, недоступен из песочницы): `https://overpass-api.de/api/interpreter` — 406.
 - Overpass (не использовать): `https://overpass.osm.ch/api/interpreter` — пустая/устаревшая база.
 - Скачивание тайлов: тот же `core-sat.maps.yandex.net`.
 - Референс-репозиторий и проверка лицензии: `https://github.com/RodZill4/godot-openstreetmap` — код не копируется.
 - Шаблоны экспорта Godot 4.3.3: `https://github.com/godotengine/godot/releases/...`, `https://objects.githubusercontent.com/...` — только этап сборки.
+
+- Скачивание CC0 персонажей/моделей: `https://mint.gg/free-3d-models/…` (GLB samples; CC0).
+- OpenGameArt (CC0/CC-BY assets): `https://opengameart.org/…` — только этап сборки ассетов.
 
 ## Не использовать
 

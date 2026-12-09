@@ -1,0 +1,28 @@
+{
+  "key": "fence-wood-picket",
+  "role": "штакетник/жердевой забор",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "roundpole-fence",
+    "name": "Diagonal Roundpole Fence",
+    "url": "https://tevy.dev/models/roundpole-fence",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 4806,
+    "lod1": 1860,
+    "lod2": 208
+  },
+  "notes": "Diagonal Roundpole Fence — сельский штакетник/жерди вместо picket board."
+}

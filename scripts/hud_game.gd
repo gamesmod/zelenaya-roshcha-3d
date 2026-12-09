@@ -20,6 +20,12 @@ var _interact_hint: Label
 var _passport_panel: PanelContainer
 var _passport_title: Label
 var _passport_body: RichTextLabel
+var _dialog_panel: PanelContainer
+var _dialog_title: Label
+var _dialog_npc: Label
+var _dialog_hint: Label
+var _dialog_buttons: VBoxContainer
+var _dialog_replies: Array = []
 var _damage: TextureRect
 var _loading: ColorRect
 var _loading_label: Label
@@ -61,6 +67,10 @@ func setup(game_node: Node, player_node: Node3D, world_node: Node3D) -> void:
         player.address_hover_changed.connect(_on_address_hover)
     if player.has_signal("address_opened"):
         player.address_opened.connect(_on_address_opened)
+    if game.has_signal("npc_dialog_opened"):
+        game.npc_dialog_opened.connect(_on_npc_dialog_opened)
+    if game.has_signal("npc_dialog_closed"):
+        game.npc_dialog_closed.connect(_on_npc_dialog_closed)
     _on_health_changed(player.health, player.max_health)
     _on_score_changed(0, 0)
     _show_play_hud(false)
@@ -85,6 +95,7 @@ func _build_ui() -> void:
     _build_message()
     _build_hint()
     _build_passport_panel()
+    _build_dialog_panel()
     _build_damage()
     _build_splats()
     _build_menus()
@@ -239,6 +250,90 @@ func _build_passport_panel() -> void:
     _passport_body.add_theme_font_size_override("normal_font_size", 16)
     _passport_body.add_theme_color_override("default_color", Color(0.88, 0.93, 0.86))
     box.add_child(_passport_body)
+
+func _build_dialog_panel() -> void:
+    ## Выбор реплики игрока: тег ответа задаёт тип яйца (см. data/npc_dialog.json).
+    _dialog_panel = PanelContainer.new()
+    _dialog_panel.name = "NpcDialog"
+    _dialog_panel.visible = false
+    _dialog_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    _dialog_panel.add_theme_stylebox_override("panel", _panel_style(0.94))
+    _dialog_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _dialog_panel.offset_left = -320
+    _dialog_panel.offset_top = -280
+    _dialog_panel.offset_right = 320
+    _dialog_panel.offset_bottom = -36
+    _root.add_child(_dialog_panel)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 10)
+    _dialog_panel.add_child(box)
+    _dialog_title = _make_label("Разговор", 22, Color("#ffd54a"), true)
+    box.add_child(_dialog_title)
+    _dialog_npc = _make_label("…", 18, Color("#fff6d8"))
+    _dialog_npc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    box.add_child(_dialog_npc)
+    _dialog_hint = _make_label("1–3 — выбрать ответ", 14, Color(0.7, 0.82, 0.72))
+    box.add_child(_dialog_hint)
+    _dialog_buttons = VBoxContainer.new()
+    _dialog_buttons.add_theme_constant_override("separation", 8)
+    box.add_child(_dialog_buttons)
+
+func _on_npc_dialog_opened(_thrower: Node3D, prompt: Dictionary) -> void:
+    show_npc_dialog(prompt)
+
+func _on_npc_dialog_closed() -> void:
+    hide_npc_dialog()
+
+func show_npc_dialog(prompt: Dictionary) -> void:
+    if _dialog_panel == null:
+        return
+    hide_passport()
+    var title := str(prompt.get("title", "Житель"))
+    _dialog_title.text = title
+    _dialog_npc.text = "«%s»" % str(prompt.get("npc_line", "…"))
+    _dialog_hint.text = "%s  ·  клавиши 1–3" % str(prompt.get("hint", "Выберите ответ"))
+    for child in _dialog_buttons.get_children():
+        child.queue_free()
+    _dialog_replies = []
+    var replies: Array = prompt.get("replies", [])
+    var idx := 0
+    for item in replies:
+        if typeof(item) != TYPE_DICTIONARY:
+            continue
+        var tag := str(item.get("tag", "neutral"))
+        var text := str(item.get("text", "…"))
+        _dialog_replies.append({"tag": tag, "text": text})
+        var b := Button.new()
+        b.text = "%d. %s" % [idx + 1, text]
+        b.add_theme_font_override("font", _font)
+        b.add_theme_font_size_override("font_size", 16)
+        var captured_tag := tag
+        b.pressed.connect(func() -> void: _choose_dialog_reply(captured_tag))
+        _dialog_buttons.add_child(b)
+        idx += 1
+    _dialog_panel.visible = true
+    if player != null:
+        player.set_mouse_captured(false)
+
+func hide_npc_dialog() -> void:
+    if _dialog_panel:
+        _dialog_panel.visible = false
+    _dialog_replies = []
+
+func is_dialog_open() -> bool:
+    return _dialog_panel != null and _dialog_panel.visible
+
+func choose_dialog_by_index(index: int) -> bool:
+    if index < 0 or index >= _dialog_replies.size():
+        return false
+    var reply: Dictionary = _dialog_replies[index]
+    _choose_dialog_reply(str(reply.get("tag", "neutral")))
+    return true
+
+func _choose_dialog_reply(tag: String) -> void:
+    hide_npc_dialog()
+    if game != null and game.has_method("submit_npc_dialog_reply"):
+        game.submit_npc_dialog_reply(tag)
 
 func _build_damage() -> void:
     var grad := Gradient.new()
@@ -433,6 +528,7 @@ func _show_play_hud(on: bool) -> void:
     if not on:
         _interact_hint.visible = false
         hide_passport()
+        hide_npc_dialog()
 
 func _on_address_hover(card: Dictionary, active: bool) -> void:
     if _interact_hint == null:

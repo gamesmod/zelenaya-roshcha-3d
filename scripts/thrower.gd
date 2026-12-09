@@ -1,10 +1,13 @@
 extends CharacterBody3D
 ## Житель посёлка, который кидает в игрока пасхальные яйца. Низкополигональная
 ## модель собирается процедурно по типу (женщина/мужчина/ребёнок/старики);
-## у части персонажей — заячьи ушки. На броске — короткое пасхальное поздравление.
+## у части персонажей — заячьи ушки. Перед броском — диалог: тег ответа
+## игрока задаёт тип яйца (см. data/npc_dialog.json).
 
 signal defeated(thrower: Node3D)
 signal thrown(egg: Node)
+signal dialog_requested(thrower: Node3D, prompt: Dictionary)
+signal dialog_finished(thrower: Node3D, reply_tag: String)
 
 const EGG_COLORS := [
     Color("#d8452f"), Color("#2f6fd0"), Color("#3f9e57"),
@@ -28,6 +31,10 @@ var aim_time := 0.8
 var egg_damage := 12.0
 var egg_breaks_on_player := true
 var egg_is_rotten := false
+## Тег ответа игрока из диалога; яйцо выбирается по нему, не случайно.
+var reply_tag := ""
+var allow_throw := true
+var dialog_done := false
 
 var _profile: Dictionary = {}
 var _state := "idle"
@@ -54,6 +61,7 @@ var _bunny := false
 var _sfx: Node = null
 var _body_scale := 1.0
 var _stoop := 0.0
+var _dialog_prompt: Dictionary = {}
 
 func _ready() -> void:
     add_to_group("throwers")
@@ -89,6 +97,7 @@ func _apply_profile(p: Dictionary) -> void:
     egg_damage = float(p.get("egg_damage", 12.0))
     egg_breaks_on_player = bool(p.get("egg_breaks_on_player", true))
     egg_is_rotten = bool(p.get("egg_is_rotten", false))
+    _dialog_prompt = CharacterTypes.dialog_for(character_kind)
 
 func setup(game_node: Node, player_node: Node3D, interval: float, aim: float) -> void:
     game = game_node
@@ -100,6 +109,39 @@ func setup(game_node: Node, player_node: Node3D, interval: float, aim: float) ->
     _sfx = game_node.sfx
     _anchor = global_position
     _timer = randf_range(0.8, 2.0)
+    reply_tag = ""
+    dialog_done = false
+    allow_throw = true
+
+func apply_player_reply(tag: String) -> void:
+    ## Игрок ответил в диалоге — фиксируем тип яйца по тегу реплики.
+    if defeated_flag:
+        return
+    reply_tag = tag
+    dialog_done = true
+    var egg_rule := CharacterTypes.resolve_egg(character_kind, tag)
+    egg_damage = float(egg_rule.get("damage", egg_damage))
+    egg_breaks_on_player = bool(egg_rule.get("breaks_on_player", egg_breaks_on_player))
+    egg_is_rotten = bool(egg_rule.get("rotten", false))
+    allow_throw = bool(egg_rule.get("throw", true))
+    dialog_finished.emit(self, tag)
+    if _state == "dialog":
+        if allow_throw:
+            _state = "aim"
+            _timer = aim_time
+            _alert.visible = true
+            if _arm_tween:
+                _arm_tween.kill()
+            _arm_tween = create_tween()
+            _arm_tween.tween_property(_right_arm, "rotation:x", -0.65, aim_time * 0.8).set_trans(Tween.TRANS_SINE)
+        else:
+            # Старики после «Воистину воскресе» — без броска (мирный исход).
+            _show_speech_text("Воистину воскресе, родной…")
+            _alert.visible = false
+            _state = "peaceful"
+            _timer = throw_interval * 1.4
+    if game != null and game.has_method("on_npc_dialog_reply"):
+        game.on_npc_dialog_reply(self, tag, egg_rule)
 
 func _build_collision() -> void:
     collision_layer = 8
@@ -343,6 +385,13 @@ func _build_speech() -> void:
 
 func say_easter_line() -> void:
     var line := CharacterTypes.speech_line(character_kind)
+    if character_kind == CharacterTypes.Kind.ELDERLY and not dialog_done:
+        line = str(_dialog_prompt.get("npc_line", "Христос воскресе!"))
+    _show_speech_text(line)
+
+func _show_speech_text(line: String) -> void:
+    if _speech == null:
+        return
     _speech.text = line
     _speech.visible = true
     _speech.modulate.a = 1.0
@@ -357,6 +406,28 @@ func say_easter_line() -> void:
 func _play_speech_audio(_line: String) -> void:
     ## Заглушка под будущий голосовой оверлей (AudioStreamPlayer3D).
     pass
+
+func _begin_dialog() -> void:
+    var line := str(_dialog_prompt.get("npc_line", CharacterTypes.speech_line(character_kind)))
+    var prompt := {
+        "character_id": character_id,
+        "title": str(_profile.get("title", "Житель")),
+        "npc_line": line,
+        "hint": str(_dialog_prompt.get("hint", "Выберите ответ")),
+        "replies": _dialog_prompt.get("replies", []),
+    }
+    var opened := false
+    if game != null and game.has_method("request_npc_dialog"):
+        opened = bool(game.request_npc_dialog(self, prompt))
+    if not opened:
+        # Другой диалог занят — подождём в idle.
+        _timer = randf_range(0.8, 1.6)
+        return
+    _state = "dialog"
+    _timer = 90.0
+    _alert.visible = true
+    _show_speech_text(line)
+    dialog_requested.emit(self, prompt)
 
 func _add_capsule(parent: Node3D, pos: Vector3, radius: float, height: float, mat: Material) -> MeshInstance3D:
     var mesh := CapsuleMesh.new()
@@ -431,7 +502,7 @@ func _physics_process(delta: float) -> void:
     # Покачивание корпуса.
     _model.position.y = sin(_time * 2.1) * 0.012
     _left_arm.rotation.x = sin(_time * 1.7) * 0.08
-    if _state != "aim" and _state != "throw":
+    if _state != "aim" and _state != "throw" and _state != "dialog":
         _right_arm.rotation.x = sin(_time * 1.5 + 1.0) * 0.08
     _timer -= delta
     match _state:
@@ -439,26 +510,46 @@ func _physics_process(delta: float) -> void:
             _alert.visible = false
             if _timer <= 0.0:
                 if dist < 48.0 and dist > 2.0 and _line_of_sight():
-                    _state = "aim"
-                    _timer = aim_time
-                    _alert.visible = true
-                    if _arm_tween:
-                        _arm_tween.kill()
-                    _arm_tween = create_tween()
-                    _arm_tween.tween_property(_right_arm, "rotation:x", -0.65, aim_time * 0.8).set_trans(Tween.TRANS_SINE)
+                    if not dialog_done:
+                        _begin_dialog()
+                    elif allow_throw:
+                        _state = "aim"
+                        _timer = aim_time
+                        _alert.visible = true
+                        if _arm_tween:
+                            _arm_tween.kill()
+                        _arm_tween = create_tween()
+                        _arm_tween.tween_property(_right_arm, "rotation:x", -0.65, aim_time * 0.8).set_trans(Tween.TRANS_SINE)
+                    else:
+                        _state = "peaceful"
+                        _timer = throw_interval
                 else:
                     _timer = randf_range(0.6, 1.2)
+        "dialog":
+            # Ждём ответа игрока в HUD; таймер только страховка.
+            if _timer <= 0.0 and not dialog_done:
+                # Без ответа — нейтральный исход (для стариков = без броска).
+                apply_player_reply("neutral")
         "aim":
             if _timer <= 0.0:
-                _state = "throw"
-                _throw()
+                if allow_throw:
+                    _throw()
                 _state = "cooldown"
                 _timer = throw_interval * randf_range(0.85, 1.15)
+        "peaceful":
+            # После правильного пасхального ответа старики больше не кидают.
+            _alert.visible = false
+            if _timer <= 0.0:
+                _timer = throw_interval
         "cooldown":
             _alert.visible = false
             if _timer <= 0.0:
-                _state = "idle"
-                _timer = randf_range(0.6, 1.6)
+                if dialog_done and not allow_throw:
+                    _state = "peaceful"
+                    _timer = throw_interval
+                else:
+                    _state = "idle"
+                    _timer = randf_range(0.6, 1.6)
 
 func _line_of_sight() -> bool:
     var space := get_world_3d().direct_space_state
@@ -470,7 +561,7 @@ func _line_of_sight() -> bool:
     return hit.is_empty()
 
 func _throw() -> void:
-    if _hand == null:
+    if _hand == null or not allow_throw:
         return
     var spawn := _hand.global_position
     var spread := _aim_spread
@@ -507,6 +598,13 @@ func take_egg_hit(_egg: Node) -> void:
     collision_layer = 0
     collision_mask = 0
     _alert.visible = false
+    if game != null and game.active_dialog_thrower == self and game.has_method("submit_npc_dialog_reply"):
+        # Закрыть диалог без применения ответа — нейтральный исход уже не нужен.
+        game.active_dialog_thrower = null
+        if game.has_signal("npc_dialog_closed"):
+            game.npc_dialog_closed.emit()
+        if game.state == "playing" and player != null:
+            player.set_mouse_captured(true)
     if _speech:
         _speech.visible = false
     if _sfx:

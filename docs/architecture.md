@@ -8,7 +8,7 @@ Godot 4.3 (Forward+ на desktop, gl_compatibility на web), только GDScr
 1. **WorldConfig** — единственный источник bbox. Читает `[world]/bbox/*` из
    `project.godot`, проверяет `origin/mode="web_mercator"`, считает `extent_m` и
    `project_scale = cos(center_lat)`. Печатает строку самопроверки:
-   `WorldConfig: bbox ... | 805 x 1203 м | origin web_mercator`.
+   `WorldConfig: bbox ... | ~520 x 394 м AABB + point-in-polygon | origin web_mercator`.
    При отсутствии ключей `valid=false`, `project()` возвращает `Vector2.ZERO`,
    HUD показывает «bbox не сконфигурирован».
 2. **TileService** — тайлы Яндекса, кэш `user://tiles/<sha256("sat:z:x:y")>.jpg`,

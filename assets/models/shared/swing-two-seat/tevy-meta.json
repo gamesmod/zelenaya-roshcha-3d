@@ -1,0 +1,51 @@
+{
+  "name": "Two-Seat Playground Swing",
+  "slug": "playground-two-seat-swing",
+  "license": "CC0-1.0",
+  "source_url": "https://tevy.dev/models/playground-two-seat-swing",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "version": 1,
+  "dimensions": {
+    "x": 3.86,
+    "y": 2.497,
+    "z": 2.12
+  },
+  "triangles_by_lod": {
+    "lod0": 992,
+    "lod1": 480,
+    "lod2": 372
+  },
+  "files": [
+    {
+      "lod": 0,
+      "path": "lod0.glb",
+      "bytes": 110292,
+      "sha256": "8205ec2fc567c74e30a84f75cde15e3311f7587da840477ce1c7b6811dfe1573",
+      "sha256_expected": "8205ec2fc567c74e30a84f75cde15e3311f7587da840477ce1c7b6811dfe1573",
+      "match": true,
+      "triangles": 992,
+      "url": "https://tevy.dev/models/playground-two-seat-swing/v1/lod0.glb"
+    },
+    {
+      "lod": 1,
+      "path": "lod1.glb",
+      "bytes": 103024,
+      "sha256": "b3c9ea9175fa6fa36412d7a7162409ad403e9cd918a118fb332e907ea48d6cfa",
+      "sha256_expected": "b3c9ea9175fa6fa36412d7a7162409ad403e9cd918a118fb332e907ea48d6cfa",
+      "match": true,
+      "triangles": 480,
+      "url": "https://tevy.dev/models/playground-two-seat-swing/v1/lod1.glb"
+    },
+    {
+      "lod": 2,
+      "path": "lod2.glb",
+      "bytes": 151988,
+      "sha256": "0ee1209df06a7c415394a3b105d897c0dbfd83d0d62c34b3b740e4601b04d711",
+      "sha256_expected": "0ee1209df06a7c415394a3b105d897c0dbfd83d0d62c34b3b740e4601b04d711",
+      "match": true,
+      "triangles": 372,
+      "url": "https://tevy.dev/models/playground-two-seat-swing/v1/lod2.glb"
+    }
+  ]
+}

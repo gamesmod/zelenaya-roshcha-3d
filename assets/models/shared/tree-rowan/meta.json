@@ -1,0 +1,28 @@
+{
+  "key": "tree-rowan",
+  "role": "рябина",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "rowan",
+    "name": "Rowan",
+    "url": "https://tevy.dev/models/rowan",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 18988,
+    "lod1": 5598,
+    "lod2": 2064
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

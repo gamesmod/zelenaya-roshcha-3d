@@ -1,0 +1,28 @@
+{
+  "key": "tree-norway-spruce",
+  "role": "ель обыкновенная",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "norway-spruce",
+    "name": "Norway Spruce",
+    "url": "https://tevy.dev/models/norway-spruce",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 41432,
+    "lod1": 14282,
+    "lod2": 2520
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB."
+}

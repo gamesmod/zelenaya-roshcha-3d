@@ -20,10 +20,12 @@
   Бросают только при прямой видимости; при выборе точек спавна приоритет у тех,
   откуда игрока видно.
 - **Локация**: посёлок собран из `data/area.osm` (дома, дороги, вода, лес,
-  зелёные зоны) в рамке `[world]` 805 × 1203 м — карта не расширяется.
+  зелёные зоны) в полигоне `data/world_boundary.geojson` (~520 × 394 м AABB) —
+  река ∩ панорамы; карта не расширяется.
   Детализация: 675+ деревьев, кусты, заборы, подъезды с козырьками и табличками,
-  огороды, сараи, фонари, лавочки с урнами, почтовые ящики, клумбы, машины,
-  дрова, колодец, детская площадка, пасхальный стол и 9000 пучков травы.
+  огороды, сараи, фонари/лавки/урны (high-detail MLC), почтовые ящики, клумбы,
+  дрова у огородов, площадка у дома 8А и props из `data/props.geojson`
+  (только OSM/паспорт/панорама — без выдуманных), плюс 9000 пучков травы.
 - **HUD**: здоровье, счёт, комбо, номер волны и число метателей, прицел,
   подсказки управления, вспышки урона, меню, пауза и финальные экраны.
 - **Графика**: Forward+, объёмное небо на официальном шейдере Godot
@@ -71,15 +73,16 @@ godot --path . -- --offline    # без сети (кэш тайлов уже в 
          "command": "node",
          "args": ["C:/Users/<user>/AppData/Roaming/npm/node_modules/@npgamedev/godot-mcp-server/dist/index.js"],
          "env": {
-           "GODOT_MCP_PROJECT_PATH": "W:/DEV/git/GitHub/gamesmod/zelenaya-roshcha-3d",
-           "GODOT_PATH": "R:/app/godot472/Godot_v4.7.2-stable_win64_console.exe"
+           "GODOT_MCP_PROJECT_PATH": ".",
+           "GODOT_PATH": "C:/path/to/Godot_v4.7.2-stable_win64_console.exe"
          }
        }
      }
    }
    ```
 
-   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта), путь без
+   `GODOT_MCP_PROJECT_PATH` — корень клона (`.` или абсолютный путь к репозиторию).
+   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта); путь без
    пробелов на Windows надёжнее.
 5. Запустить редактор с проектом: плагин слушает порты 6550–6560, игра — 6570–6585.
    Проверка: `scene_get_tree` и `project_get_settings` в MCP-клиенте.
@@ -110,8 +113,60 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Готовые сборки —
 в [releases](https://github.com/gamesmod/zelenaya-roshcha-3d/releases).
 
+## Offline pipeline → 3D (без сети на bake)
+
+Пакет данных: [docs/data-package.md](docs/data-package.md). Core-слой зданий —
+`data/buildings.geojson` (= `data/core.geojson`): высоты, этажи, крыша/стены,
+адрес, `osm_tags` для внешних тулов. Контур — `data/world_boundary.geojson`
+(иначе AABB `[world]`).
+
+**Первичные источники атрибутов МКД — online Runet** (не локальные JSON):
+
+- Паспорта: [mkdbase.ru / п. Зелёная Роща](https://mkdbase.ru/mkd/76-yaroslavskaya/p-zelenaya-roscha/)
+  (агрегатор ГИС ЖКХ + «Реформа ЖКХ»); карточки под
+  `…/ul-bez-nazvaniya/…`. Кэш: `data/houses_passport.json`
+  (`scripts/fetch_passports.py`).
+- Панорамы Яндекса: `api-maps.yandex.ru` / `pano.maps.yandex.net` → кэш `data/pano/`.
+
+Пересборка core и проверка (CI на каждый PR, без Godot):
+
+```bash
+python3 scripts/sync_buildings_geojson.py --no-overpass
+python3 scripts/validate_buildings_geojson.py --check-drift
+python3 scripts/osm_writeback.py --dry-run --fail-on-fillable-gaps \
+  --from-geojson data/buildings.geojson
+```
+
+Внешний bake (инструменты локально в `vendor/`, сеть на convert **запрещена**):
+
+1. **OSM2World** — `vendor/geodata/zelenaya.osm` → `baked/osm2world/*.glb` (`--lod`).
+2. **GDAL + dem2mesh** — `vendor/dem/zelenaya_utm37n.tif` → terrain PLY/GLB.
+3. **BlenderGIS** — local GeoTIFF DEM + local OSM XML → glTF (без Get Elevation).
+4. **Blosm** — только `source=file` + local `.osm`; terrain/satellite download **не** использовать.
+
+Подробные команды — Project store `docs/offline-osm-3d-tools.md`.
+
+## Правила для агентов
+
+Канонический файл правил — корневой **[AGENTS.md](AGENTS.md)** (геймплей,
+граница посёлка, геоданные, GeoJSON, OSM writeback, offline 3D, ассеты,
+слияние PR). Не дублировать его в `.cursor/rules`, `CLAUDE.md` и т.п. —
+только ссылаться.
+
+| Инструмент | Как подхватывает `AGENTS.md` |
+|---|---|
+| **Cursor** | Читает корневой `AGENTS.md` как portable project instructions (тот же файл, что и у Codex). Вложенные `AGENTS.md` в подпапках применяются к своему дереву; более специфичный файл имеет приоритет. Отдельные `.cursor/rules/*.mdc` в этом репозитории **не используются** как второй канон. |
+| **Codex** | При старте сессии собирает цепочку: глобальный `~/.codex/AGENTS.md` (или `AGENTS.override.md`), затем от корня git вниз до cwd — по одному файлу на каталог (`AGENTS.override.md` → `AGENTS.md`). Ближе к cwd — сильнее. Лимит по умолчанию ~32 KiB суммарно. |
+| **OpenCode** | Предпочитает `AGENTS.md` (при отсутствии — fallback `CLAUDE.md`). Грузит глобальный `~/.config/opencode/AGENTS.md` и проектные файлы от workspace к корню; вложенные подхватываются при обходе дерева. Доп. пути можно перечислить в `opencode.json(c)` → `instructions`, но канон проекта остаётся корневой `AGENTS.md`. |
+
+Итог: править правила агентов только в `AGENTS.md`, затем убедиться, что сессия
+инструмента перечитала файл (новый чат / перезапуск).
+
 ## Документация
 
+- [AGENTS.md](AGENTS.md) — portable project rules для Cursor / Codex / OpenCode.
+- [docs/data-package.md](docs/data-package.md) — состав офлайн-пакета, schema, primary URLs.
+- [docs/ci.md](docs/ci.md) — Actions: GeoJSON PR + release.
 - [docs/bbox.md](docs/bbox.md) — object_bbox, data_bbox, формула, extent, сверка.
 - [docs/tags.md](docs/tags.md) — теги OSM → слои, ширины, высоты, цвета, адреса.
 - [docs/architecture.md](docs/architecture.md) — автозагрузки, поток данных, чанки, LOD, тайлы.
@@ -119,28 +174,20 @@ godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x8
 - [docs/step0/notes.md](docs/step0/notes.md) — разведка Overpass/Яндекса.
 - [docs/pano.md](docs/pano.md) — панорамы Яндекса: конвейер, 13 точек заказчика, фасад дома 5.
 - [docs/yandex_maps_connector.md](docs/yandex_maps_connector.md) — MCP-коннектор Яндекс.Карт: геокодер, статические карты, спутник, панорамы.
-- [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД.
+- [docs/passports.md](docs/passports.md) — домовые паспорта 22 МКД (кэш Runet).
 - [docs/atmosphere.md](docs/atmosphere.md) — туман, освещение и постобработка в стиле STALKER и Half-Life: пресеты, экранный шейдер, тестовый стенд.
 - [docs/sky_volumetric.md](docs/sky_volumetric.md) — объёмное небо на официальном шейдере Godot: облака, параметры, замеры FPS, запасной режим.
-- [docs/verify/](docs/verify/) — карта OSM, 3D-скриншоты, спутниковый мозаик и тур по панорамам.
+- [docs/verify/](docs/verify/) — курируемые игровые и атмосферные скриншоты (тяжёлые
+  спутниковые/панорамные дампы в публичный tree не входят).
 
 ### Спутник и панорамы
 
-![Спутниковый мозаик z17 с контуром посёлка](docs/verify/satellite_z17.jpg)
-
-![Карта съёмки: 45 точек панорам в контуре](docs/verify/pano_map.jpg)
-
-Тур по панорамам: `scripts/scan_panoramas.py` нашёл **45 панорам** внутри контура
-(сетка 25 м + дороги, 10 потоков), `scripts/pano_tour.py` скачал полотна уровня 3
-(1792×623) и отрендерил по 4 направления на точку (0/90/180/270°) — 180 видов в
-[docs/verify/tour/](docs/verify/tour/), обзорные листы
-[tour_sheet_1](docs/verify/tour_sheet_1.jpg), [2](docs/verify/tour_sheet_2.jpg),
-[3](docs/verify/tour_sheet_3.jpg). Горизонт определяется автоматически по перепаду
-яркости «небо → земля».
-
-Спутниковый мозаик z17: `scripts/sat_mosaic.py` (30 тайлов Яндекс.Карт в EPSG:3395,
-жёлтый контур `way 15215439`, подпись, север, атрибуция), карта съёмки —
-`scripts/pano_map.py`.
+Исследовательские дампы (`docs/pano_cloud/`, тур `docs/verify/tour/`, спутниковые
+мозаики) **не публикуются** в git: условия Яндекс.Карт и размер клона. Скрипты
+`scripts/scan_panoramas.py`, `scripts/pano_tour.py`, `scripts/sat_mosaic.py`,
+`scripts/pano_map.py` остаются для локальной регенерации при наличии ключей
+(`YANDEX_MAPS_API_KEY` / `YANDEX_STATIC_API_KEY`, см. `.env.example`). В игре
+используется вырезанный фасад `data/pano/house5_facade.png` с атрибуцией © Яндекс.
 
 ## Лицензии и данные
 
@@ -178,9 +225,10 @@ releases/                     Windows/Linux-бинарники (локально
 - Игра «Пасхальный отпор» реализована: FPS-контроллер, теннисная ракетка, NPC-
   метатели, отбивание яиц с автонаведением, 5 волн, счёт/комбо/здоровье,
   меню, пауза и финальные экраны.
-- Мир: рамка Яндекса 805 × 1203 м (`[world]`), посёлок из `data/area.osm`;
+- Мир: полигон река∩панорамы (`world_boundary.geojson`, AABB ~520 × 394 м), посёлок из `data/area.osm`;
   детализация — деревья, кусты, заборы, подъезды, огороды, сараи, фонари,
-  лавочки, машины, клумбы, 9000 пучков травы, пасхальный стол.
+  лавочки, клумбы, MLC-props из `data/props.geojson`, 9000 пучков травы
+  (без выдуманных: пасхальный стол / колодец / машины).
 - Проверено: headless-прогон без ошибок; оконные запуски на GTX 1060 — около
   55 fps при 2560×1369 с объёмными облаками 128×72.
 - Скриншоты игры — `docs/verify/game_*.png` (старт, удар, метатель, полёт яйца,

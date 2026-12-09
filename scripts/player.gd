@@ -100,6 +100,8 @@ func _unhandled_input(event: InputEvent) -> void:
         var key := event as InputEventKey
         if key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
             var hud := get_tree().current_scene.get_node_or_null("HUD") if get_tree().current_scene else null
+            if hud != null and hud.has_method("is_dialog_open") and hud.is_dialog_open():
+                return
             if hud != null and hud.has_method("is_passport_open") and hud.is_passport_open():
                 hud.hide_passport()
             elif game.state == "playing":
@@ -112,12 +114,24 @@ func _unhandled_input(event: InputEvent) -> void:
                 DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
             else:
                 DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-        if game.state == "playing" and key.pressed and not key.echo \
-                and (key.keycode == KEY_E or key.physical_keycode == KEY_E \
-                or Input.is_action_just_pressed("interact")):
-            _try_open_address_sign()
+        if game.state == "playing" and key.pressed and not key.echo:
+            var hud2 := get_tree().current_scene.get_node_or_null("HUD") if get_tree().current_scene else null
+            if hud2 != null and hud2.has_method("is_dialog_open") and hud2.is_dialog_open():
+                var num := -1
+                if key.keycode >= KEY_1 and key.keycode <= KEY_3:
+                    num = key.keycode - KEY_1
+                elif key.physical_keycode >= KEY_1 and key.physical_keycode <= KEY_3:
+                    num = key.physical_keycode - KEY_1
+                if num >= 0 and hud2.has_method("choose_dialog_by_index"):
+                    hud2.choose_dialog_by_index(num)
+                return
+            if key.keycode == KEY_E or key.physical_keycode == KEY_E \
+                    or Input.is_action_just_pressed("interact"):
+                _try_open_address_sign()
         return
     if game.state != "playing":
+        return
+    if game.has_method("is_dialog_open") and game.is_dialog_open():
         return
     if event is InputEventMouseMotion:
         var mm := event as InputEventMouseMotion

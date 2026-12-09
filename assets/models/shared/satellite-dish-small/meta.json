@@ -1,0 +1,28 @@
+{
+  "key": "satellite-dish-small",
+  "role": "спутниковая тарелка",
+  "status": "downloaded",
+  "source": {
+    "site": "tevy.dev",
+    "slug": "rooftop-satellite-dish-small",
+    "name": "Small Rooftop Satellite Dish",
+    "url": "https://tevy.dev/models/rooftop-satellite-dish-small",
+    "authors": [
+      "tevy"
+    ]
+  },
+  "license": "CC0-1.0",
+  "downloaded": "2026-12-09",
+  "format": "glb",
+  "files": {
+    "lod0": "lod0.glb",
+    "lod1": "lod1.glb",
+    "lod2": "lod2.glb"
+  },
+  "triangles_by_lod": {
+    "lod0": 752,
+    "lod1": 420,
+    "lod2": 159
+  },
+  "notes": "LOD-appropriate glb; lod0 skipped if >8MB. | Godot-runtime: meshopt+quantize сняты (gltf-transform copy+dequantize); KTX/BasisU оставлен."
+}
