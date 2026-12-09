@@ -30,8 +30,7 @@ in this repo: Russian or clear bilingual technical Russian/English.
 3. Map NPCs throw **Easter eggs** at the player.
 4. Core loop — return flying eggs with the racket (**LMB**). A returned egg
    flies toward the aim / back at the thrower.
-5. **One location only** — village Зелёная Роща. Do **not** expand the map or
-   invent new territories (see §3 Boundary).
+5. Initial location — village Зелёная Роща. The world can be extended by an explicit, versioned update to the input boundary (§3); do not invent real-world objects.
 6. Location must stay detailed: houses, roads, fences, vegetation, street props,
    village atmosphere.
 7. Game systems already expected: waves, score/combo/health HUD, pause/menu/end
@@ -53,19 +52,13 @@ Do not replace the Easter egg / racket fantasy with unrelated combat genres.
 
 ---
 
-## 3. Boundary (do not expand)
+## 3. Граница мира — входной параметр
 
-- Authoritative playable frame: `project.godot` section `[world]`
-  (`bbox/min_lat`, `bbox/min_lon`, `bbox/max_lat`, `bbox/max_lon`, center, origin).
-- Snapshot of the Yandex locality envelope: `data/bounds_yandex.json`
-  (and, if present, `data/bounds_yandex_perimeter.geojson`).
-- If `data/world_boundary.geojson` exists, treat it as the **gameplay clip**
-  (point-in-polygon). AABB in `[world]` must stay a **tight outer box** of that
-  polygon — shrink-only relative to any previous larger frame.
-- **Never enlarge** the playable area beyond the current `[world]` box / polygon.
-- New buildings, props, spawns, panos, DEM clips, OSM extracts and GeoJSON
-  features must stay inside the frame (centroid / geometry test).
-- Details and formulas: `docs/bbox.md`.
+- Канонический вход — полигон WGS84 (GeoJSON, lon/lat) `data/world_boundary.geojson`, Feature со слоем `world_boundary`. Текущая территория — Зелёная Роща, AABB около 520 × 394 м.
+- Разрешается осознанно расширять или изменять полигон по решению владельца. Размеры и координаты не зашивать в генератор. AABB, центр, параметры тайлов, чанков и настройки движка вычислять из утверждённой границы; `project.godot` в целевой архитектуре — производное представление.
+- При расширении получать OSM и другие разрешённые данные для новой области, сверять с картами, панорамами и реестрами, обновлять единый GeoJSON-реестр и пересобирать затронутые чанки. Сохранять ключи существующих объектов и стабильную опорную точку/CRS; не пересоздавать паспорта и не терять ручные улучшения.
+- Проверять валидность полигона, покрытие источниками, корректность клиппинга геометрии, отсутствие дублей, совместимость с сохранёнными объектами и регрессии на стыках чанков. Без отдельного решения владельца текущий полигон не менять.
+- До миграции сохранять синхронизацию текущих параметров `project.godot` с полигоном. Исторические координаты и измерения — `docs/bbox.md`.
 
 ---
 
@@ -171,7 +164,7 @@ Do not invent fillable attributes — leave gaps flagged.
 
 ### 5.1. Целевая архитектура: единый GeoJSON-реестр объектов
 
-- Исходный набор объектов выгружается из OpenStreetMap в границах утверждённого полигона `data/world_boundary.geojson` (слой `world_boundary`, AABB приблизительно 520 × 394 м). Границы не расширять и координаты полигона не менять. Сверять объекты с Яндекс Картами, панорамами и доступными первичными источниками; обогащать атрибуты внутри существующей области.
+- Исходный набор объектов выгружается из OpenStreetMap в границах утверждённого полигона `data/world_boundary.geojson` (слой `world_boundary`, AABB приблизительно 520 × 394 м). Границы задаются входным GeoJSON и могут расширяться по §3. Сверять объекты с Яндекс Картами, панорамами и доступными первичными источниками; обогащать атрибуты внутри существующей области.
 - Целевой единый канонический GeoJSON — централизованный реестр цифровых паспортов всех реальных объектов (здания, дороги, вода, растительность, инфраструктура и др.). Существующие слои зданий, OSM XML, кэши и файлы движка сохраняются до проверенной миграции; в целевой модели они являются источниками или производными представлениями, а не независимыми мастер-копиями.
 - Корневой первичный ключ (PK) — составной естественный ключ из внешних идентификаторов, без отдельного внутреннего UUID. Для исходного объекта OSM: `(osm_type, osm_id, gar_objectguid)`; тип OSM (node/way/relation) обязателен, ID хранить без потери точности. GAR OBJECTGUID — при подтверждённой связи; хранить также доступный OBJECTID и официальный адрес. Для объектов без ГАР в сериализованном PK использовать явный маркер отсутствия вместо выдуманного GUID. Если есть только подтверждённый ГАР, использовать явно типизированный ключ ГАР; объекты без подтверждённых внешних идентификаторов держать на стадии сверки. Проверять уникальность ключа и отсутствие дублирования по внешним ID. Связи 1:N между источниками хранить отдельно от ключа, не размножая паспорт без основания.
 - При изменении состава PK (например, найден GUID ГАР или изменился ID OSM) выполнять согласованную миграцию ссылок, сохранять прежний ключ и историю сопоставления; не создавать новый паспорт того же объекта. Все модели, фотографии, наблюдения и игровые параметры связывать с этим PK, а не с адресом или координатами.
@@ -218,8 +211,7 @@ Prefer offline-capable tools (e.g. OSM2World with local `.osm`+SRTM dir,
 QGIS/GDAL DEM→mesh, BlenderGIS with local GeoTIFF, Blosm **file** source for
 OSM only). Exclude tools that require online fetch during bake.
 
-Host layer remains `scripts/world.gd` + `FeatureBuilder.gd` (already offline
-from committed OSM). Clip external extracts to the §3 bbox.
+Current Godot adapter remains `scripts/world.gd` + `FeatureBuilder.gd` until migration is validated. Clip external extracts to the §3 boundary.
 
 Separate from this rule: optional **map-mode** satellite fetch via
 `scripts/fetch_tiles.py` / `TileService` is documented in README and must keep
@@ -227,10 +219,20 @@ attribution; gameplay/offline packs should ship with caches already present.
 
 ---
 
+### 7.1. Независимый от движка конвейер мира и Blender
+
+- Архитектура: входной полигон → сбор OSM/ГАР/DEM и сверка → канонический GeoJSON-реестр → Blender (геометрия, рельеф, материалы, LOD, инстансы) → нейтральный пакет мира → адаптер игрового движка. Blender — основной универсальный редактор и инструмент автоматизации 3D, но не источник географической истины.
+- Blender Python/Geometry Nodes — воспроизводимая генерация по GeoJSON; BlenderGIS (GeoTIFF DEM, векторные данные), Blosm (локальный OSM XML как производный формат), Blender GeoTools (кандидат для прямого GeoJSON) исследовать и сравнить. При необходимости GDAL/OGR преобразует GeoJSON в поддерживаемый промежуточный формат. Плагины не могут становиться источником независимых мастер-данных.
+- Сохранять редактируемые .blend, GLB/glTF 2.0, текстуры, коллизии/LOD и манифест объектов (составной PK, CRS, origin, единицы, трансформации, ссылки на ресурсы, версия границы и входных данных). Игровой движок импортирует пакет; его сцены, шейдеры и геймплей — отдельный адаптер. Поддержку других движков проверять отдельно, не обещать автоматическую совместимость всех материалов и физики.
+- Сбор геоданных может быть сетевым; bake выполняется офлайн из подготовленных входов. Выбирать последние стабильные совместимые версии Blender и плагинов; фиксировать реально проверенные версии для воспроизводимости. Blender нужен для подготовки/перегенерации мира, но не для обычного запуска или экспорта игры из готовых артефактов.
+- Приёмка: одинаковый вход даёт эквивалентный пакет; расширение полигона добавляет географически корректные объекты, сохраняет существующие ключи и размещение, позволяет локальную и полную пересборку; проверить импорт в Godot, коллизии, материалы, LOD, производительность. См. [docs/world-pipeline.md](docs/world-pipeline.md). Это целевые требования, а не заявление о готовой реализации.
+
+---
+
 ## 8. Ассеты: реализм, переиспользование, независимость от движка
 
 - Не ограничивать поиск ресурсов типом лицензии, стоимостью, магазином или источником: рассматривать бесплатные, платные, открытые, собственные и лицензируемые проприетарные модели, материалы, анимации и инструменты. Приоритет — качество, реализм, совместимость и повторное использование. Оценивать права отдельно от технической пригодности; для фактического использования, хранения в Git и распространения соблюдать условия конкретного ресурса. Не вводить дополнительных ограничений на проект или будущую модель распространения без решения владельца. Текущий режим доступа к репозиторию и публикация сборок определяются владельцем, а не типом выбранной лицензии.
-- Приоритеты: географически достоверные дома, фасады, дороги, растения, транспорт, одежда, люди и уличная инфраструктура. Проверять OSM, паспорта, спутниковые снимки и панорамы; записывать идентификатор объекта, координаты, дату источника и расхождения. Не выдумывать постоянные объекты и не расширять границы. Игровые предметы маркировать отдельно.
+- Приоритеты: географически достоверные дома, фасады, дороги, растения, транспорт, одежда, люди и уличная инфраструктура. Проверять OSM, паспорта, спутниковые снимки и панорамы; записывать идентификатор объекта, координаты, дату источника и расхождения. Не выдумывать постоянные объекты; расширять границы только по §3. Игровые предметы маркировать отдельно.
 - Канонические исходники НЕ зависят от движка: GLB/glTF 2.0, Blender/FBX для редактирования и обмена, PNG/TIFF/EXR для текстур, BVH/FBX/glTF для скелетных анимаций, WAV/OGG для звука. PBR: base color, normal, roughness, metallic, AO; фиксировать единицы, ориентацию, цветовое пространство и соглашения нормалей. Сохранять исходники и метаданные, не заменять их импортированными ресурсами Godot.
 - Скелеты: единый человекоподобный профиль, карта костей, bind pose, масштаб и root motion; ретаргетинг для мужских, женских, детских и пожилых NPC. Искать готовые mocap-клипы и инструменты IK. Обязательные клипы: idle, ходьба, бег, поворот, замах, бросок яйца, реакция на попадание; проверить контакты ног и корзины с рукой. Варианты одежды и тела должны переиспользовать анимации, где это допустимо.
 - Godot .tscn/.tres, AnimationTree, импортеры, шейдеры и скрипты — производные адаптеры. Не привязывать библиотеку к ним; OpenXRay и Unreal Engine могут быть исследованы отдельно без миграции текущего проекта. Не добавлять обязательный плагин без проверки Windows, Android и Web.
@@ -325,7 +327,7 @@ repo default merge method already in use.
 - [ ] Secondary cartography only for remaining gaps
 - [ ] Conflicts resolved toward cadastral; noted
 - [ ] GeoJSON `source` / `sources[]` tagged; unresolved flagged, not fabricated
-- [ ] Features inside playable boundary; boundary not expanded
+- [ ] Features conform to current versioned boundary; approved expansions validated
 - [ ] Writeback dry-run; live push only with existing token
 - [ ] Offline 3D bake uses vendored inputs only
 - [ ] Asset licenses recorded; no secrets in git
