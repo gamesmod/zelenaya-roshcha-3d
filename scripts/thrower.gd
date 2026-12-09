@@ -48,6 +48,8 @@ var _sfx: Node = null
 
 func _ready() -> void:
     add_to_group("throwers")
+    set_meta("interact_kind", "talk")
+    set_meta("interact_label", "житель")
     _anchor = global_position
     _coat = COAT_COLORS[randi() % COAT_COLORS.size()]
     _pants = PANTS_COLORS[randi() % PANTS_COLORS.size()]
@@ -62,6 +64,16 @@ func _ready() -> void:
     var tween := create_tween()
     tween.tween_property(self, "scale", Vector3(1.08, 0.92, 1.08), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
     tween.tween_property(self, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_SINE)
+
+func talk_line() -> String:
+    var lines := [
+        "Не подходи. Яйца у меня не для омлета.",
+        "Отбивай ракеткой, если руки помнят.",
+        "Это наш двор. Пасха ещё не кончилась.",
+    ]
+    var i := int(get_meta("talk_i", 0))
+    set_meta("talk_i", (i + 1) % lines.size())
+    return lines[i]
 
 func setup(game_node: Node, player_node: Node3D, interval: float, aim: float) -> void:
     game = game_node

@@ -16,6 +16,10 @@ var _wave_label: Label
 var _enemies_label: Label
 var _message: Label
 var _hint: Label
+var _interact_prompt: Label
+var _interact_panel: PanelContainer
+var _interact_title: Label
+var _interact_body: Label
 var _damage: TextureRect
 var _loading: ColorRect
 var _loading_label: Label
@@ -76,6 +80,7 @@ func _build_ui() -> void:
     _build_wave()
     _build_message()
     _build_hint()
+    _build_interact()
     _build_damage()
     _build_splats()
     _build_menus()
@@ -180,12 +185,63 @@ func _build_message() -> void:
     _root.add_child(_message)
 
 func _build_hint() -> void:
-    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар ракеткой   •   Shift — бег   •   Пробел — прыжок   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
+    _hint = _make_label("WASD — ходьба   •   Мышь — обзор   •   ЛКМ — удар   •   E — действие   •   Shift — бег   •   Пробел — прыжок   •   Esc — пауза", 14, Color(0.9, 0.95, 0.88, 0.8))
     _hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
     _hint.position = Vector2(-700, -40)
     _hint.custom_minimum_size = Vector2(1400, 24)
     _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _root.add_child(_hint)
+
+func _build_interact() -> void:
+    _interact_prompt = _make_label("", 18, Color("#f6f2e4"), true)
+    _interact_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+    _interact_prompt.position = Vector2(-420, -78)
+    _interact_prompt.custom_minimum_size = Vector2(840, 28)
+    _interact_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _interact_prompt.visible = false
+    _root.add_child(_interact_prompt)
+    _interact_panel = PanelContainer.new()
+    _interact_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+    _interact_panel.position = Vector2(-280, -220)
+    _interact_panel.custom_minimum_size = Vector2(560, 0)
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color(0.05, 0.09, 0.06, 0.92)
+    style.set_corner_radius_all(12)
+    style.set_border_width_all(2)
+    style.border_color = Color("#6fbf82")
+    style.content_margin_left = 18
+    style.content_margin_right = 18
+    style.content_margin_top = 14
+    style.content_margin_bottom = 14
+    _interact_panel.add_theme_stylebox_override("panel", style)
+    _interact_panel.visible = false
+    _root.add_child(_interact_panel)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 8)
+    _interact_panel.add_child(box)
+    _interact_title = _make_label("", 26, Color("#ffd54a"), true)
+    _interact_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    box.add_child(_interact_title)
+    _interact_body = _make_label("", 16, Color("#e8f0df"))
+    _interact_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    box.add_child(_interact_body)
+
+func set_interact_prompt(text: String) -> void:
+    if _interact_prompt == null:
+        return
+    _interact_prompt.text = text
+    _interact_prompt.visible = text != "" and game != null and game.state == "playing"
+
+func show_interact_card(title: String, body: String) -> void:
+    if _interact_panel == null:
+        return
+    _interact_title.text = title
+    _interact_body.text = body
+    _interact_panel.visible = true
+
+func hide_interact_card() -> void:
+    if _interact_panel:
+        _interact_panel.visible = false
 
 func _build_damage() -> void:
     var grad := Gradient.new()
@@ -266,7 +322,7 @@ func _build_menus() -> void:
     var spacer := Control.new()
     spacer.custom_minimum_size = Vector2(0, 8)
     v.add_child(spacer)
-    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nShift — бег     Пробел — прыжок     Esc — пауза", 17, Color(0.85, 0.92, 0.82, 0.95))
+    var controls := _make_label("WASD — ходьба     Мышь — обзор     ЛКМ — удар ракеткой\nE — действие     Shift — бег     Пробел — прыжок     Esc — пауза", 17, Color(0.85, 0.92, 0.82, 0.95))
     controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     v.add_child(controls)
     var b := _make_button("ИГРАТЬ", 360)
@@ -376,6 +432,9 @@ func _show_play_hud(on: bool) -> void:
     _score_label.get_parent().get_parent().visible = on
     _wave_label.get_parent().get_parent().visible = on
     _hint.visible = on
+    if not on:
+        hide_interact_card()
+        set_interact_prompt("")
     _overlay.visible = on
 
 func _on_play_pressed() -> void:
