@@ -25,7 +25,7 @@
 
 | Key | Role | Source | License | Files | Notes |
 |---|---|---|---|---|---|
-| `swing-two-seat` | качели | [tevy — Two-Seat Playground Swing](https://tevy.dev/models/playground-two-seat-swing) | CC0-1.0 | lod0–2 | `village_detail._build_playground` |
+| `swing-two-seat` | качели | [tevy — Two-Seat Playground Swing](https://tevy.dev/models/playground-two-seat-swing) | CC0-1.0 | lod0–2 | `data/props.geojson` (дом 8А) |
 | `playground-slide` | горка | [tevy — Playground Slide Tower](https://tevy.dev/models/playground-slide-tower) | CC0-1.0 | lod0–2 | |
 | `mangal-iron-brazier` | мангал / очаг | [tevy — Standing Iron Brazier](https://tevy.dev/models/standing-iron-brazier) | CC0-1.0 | lod0–2 | closest CC0 yard grill stand-in |
 | `burn-barrel-yard` | бочка-мангал | [tevy — Burn Barrel](https://tevy.dev/models/burn-barrel) | CC0-1.0 | lod0–2 | STALKER-ish yard fire |
@@ -68,6 +68,12 @@
 | `mailbox-rural` | почтовый ящик | [tevy — Rural Mailbox](https://tevy.dev/models/mailbox) | CC0-1.0 | lod0–2 |
 
 Каждый key: `models/shared/<key>/meta.json` + `README.md`. Канон файлов — внутри key (tevy: `lodN.glb`; Poly Haven: `lod0/` glTF+1k textures).
+
+**Godot runtime:** tevy `lod*.glb` из коробки с `EXT_meshopt_compression` +
+`KHR_mesh_quantization` не грузятся через `GLTFDocument` без плагинов.
+Для wired keys (фонарь, ящик, дрова, шкаф, тарелка, качели, горка, берёза,
+молодая ель) meshopt/quantize сняты скриптом `scripts/dequantize_tevy_glb.sh`
+(`gltf-transform copy` + `dequantize`). KTX/BasisU текстуры оставлены.
 
 ## Not downloaded (shortlist leftovers)
 

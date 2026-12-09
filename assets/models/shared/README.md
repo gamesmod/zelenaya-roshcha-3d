@@ -49,4 +49,6 @@
 | `mailbox-rural` | почтовый ящик | **CC0 glb lod0–2** (tevy) | CC0-1.0 |
 
 Атрибуция и URL: `licenses/external-props.md`.  
-Процедурные аналоги в `scripts/village_detail.gd` остаются до wiring в сцену.
+Wiring: `scripts/shared_prop.gd` (lod0→lod1→lod2) + реестр `data/props.geojson`  
+(только OSM/паспорт/панорама). Уличные фонари/лавки/урны/ящики вдоль OSM-дорог  
+тоже идут через SharedProp; процедурные заглушки — только fallback.
