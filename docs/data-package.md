@@ -20,7 +20,7 @@
 | `vendor/dem/README.md` | Куда класть DEM | да |
 | `vendor/geodata/zelenaya.osm` | Обрезка OSM по bbox (опц., osmium) | нет |
 
-Рамка проекта (`project.godot` `[world]`) **не расширяется**:
+Историческая рамка проекта (значения ниже — прежняя выгрузка, не текущий игровой полигон). В целевой архитектуре граница берётся из `data/world_boundary.geojson` и может расширяться по решению владельца; параметры `[world]` должны быть производными. См. [world-pipeline.md](world-pipeline.md):
 
 ```
 min_lon=38.328535  min_lat=57.546781
