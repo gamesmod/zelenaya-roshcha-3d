@@ -1,0 +1,35 @@
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          godot-version: "4.3"
+          export-templates: "4.3"
+
+      - name: Build Windows
+        run: |
+          mkdir -p releases
+          godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRoshcha3D.exe
+
+      - name: Build Linux
+        run: |
+          mkdir -p releases
+          godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x86_64
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-binaries
+          path: releases/*
