@@ -30,7 +30,7 @@ Live OSM `--push` в CI не выполняется; без credentials скри
 
 ## Правила
 
-- Release: Godot **4.7.2**, `use-dotnet: false`, `cache: true`, concurrency +
+- Release: последняя стабильная совместимая версия Godot, зафиксированная для воспроизводимости в `.github/workflows/release.yml`; обновлять после проверки совместимости. MCP не требуется. `use-dotnet: false`, `cache: true`, concurrency +
   `cancel-in-progress`; без лишнего Godot на PR.
 - Codespaces / `.devcontainer` не заводим.
 - Первичные паспорта — online Runet (`mkdbase.ru`); `data/houses_passport.json` — кэш.
