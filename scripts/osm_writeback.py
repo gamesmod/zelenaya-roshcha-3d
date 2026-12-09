@@ -164,6 +164,25 @@ ADDR_TO_OSM = {
 
 # --- secrets / token helpers (never print secret values) -------------------
 
+def load_dotenv(path: Path | None = None) -> None:
+    """Load gitignored .env into os.environ (does not override existing)."""
+    env_path = path or (ROOT / ".env")
+    if not env_path.is_file():
+        return
+    try:
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, val = line.partition("=")
+            key = key.strip()
+            val = val.strip().strip("'").strip('"')
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except OSError:
+        pass
+
+
 def _read_json_file(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
@@ -175,7 +194,8 @@ def _read_json_file(path: Path) -> dict[str, Any]:
 
 
 def load_oauth_app() -> dict[str, str]:
-    """client_id / client_secret / redirect_uri from env or .osm_oauth_app.json."""
+    """client_id / client_secret / redirect_uri from env, .env, or .osm_oauth_app.json."""
+    load_dotenv()
     file_cfg = _read_json_file(APP_PATH)
     client_id = (
         os.environ.get("OSM_OAUTH_CLIENT_ID")
@@ -677,6 +697,7 @@ def run_dry_plan(args: argparse.Namespace) -> tuple[Path | None, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     p = argparse.ArgumentParser(
         description=(
             "OSM OAuth2 writeback. Dry-run by default; push only with "
