@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://gamesmod.github.io/zelenaya-roshcha-3d/sitemap.xml
