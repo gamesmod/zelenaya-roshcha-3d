@@ -45,7 +45,7 @@
 
 ## Запуск
 
-Нужен **Godot 4.7.2** (Forward+). Проект объявляет `config/features=4.7`.
+Нужен **Godot 4.7.2** (Forward+) и соответствующие официальные export templates для сборки релиза. Проект объявляет `config/features=4.7`. MCP, Node.js и AI-агенты не требуются для запуска и экспорта игры.
 
 ```bash
 godot --path .                 # обычный запуск
@@ -54,48 +54,6 @@ godot --path . -- --offline    # без сети (кэш тайлов уже в 
 
 Управление: WASD — ходьба, мышь — обзор, ЛКМ — удар ракеткой, Shift — бег,
 Пробел — прыжок, Esc — пауза.
-
-### MCP Toolkit (для агента/автоматизации, необязательно)
-
-Папка `addons/godot_mcp_toolkit/` в репозиторий **не входит** (`.gitignore`): это
-сторонний аддон [NPGameDev/godot-mcp-toolkit](https://github.com/NPGameDev/godot-mcp-toolkit).
-`project.godot` уже содержит его автозагрузку `MCPRuntimeServer` и включает плагин,
-поэтому в свежем клоне без аддона Godot пишет ошибку загрузки автозагрузки — игра
-запускается, но агент не сможет управлять рантаймом. Установка:
-
-1. Скачать релиз **v1.1.2** (`godot-mcp-toolkit.zip`) со страницы
-   [Releases](https://github.com/NPGameDev/godot-mcp-toolkit/releases) и распаковать
-   так, чтобы получился `addons/godot_mcp_toolkit/plugin.cfg` (в архиве папка
-   `addons/` уже на верхнем уровне).
-2. Открыть проект в Godot 4.7.2: плагин включён в `project.godot`; если нет —
-   **Project → Project Settings → Plugins → Godot MCP Toolkit → Enable**.
-3. Поставить stdio-мост: `npm install -g @npgamedev/godot-mcp-server@1.1.2`.
-4. Подключить сервер в MCP-клиенте (Manus-коннектор или `.mcp.json`):
-
-   ```json
-   {
-     "mcpServers": {
-       "godot-mcp-toolkit": {
-         "command": "node",
-         "args": ["C:/Users/<user>/AppData/Roaming/npm/node_modules/@npgamedev/godot-mcp-server/dist/index.js"],
-         "env": {
-           "GODOT_MCP_PROJECT_PATH": ".",
-           "GODOT_PATH": "C:/path/to/Godot_v4.7.2-stable_win64_console.exe"
-         }
-       }
-     }
-   }
-   ```
-
-   `GODOT_MCP_PROJECT_PATH` — корень клона (`.` или абсолютный путь к репозиторию).
-   `GODOT_PATH` — консольная сборка Godot (для `--headless`/экспорта); путь без
-   пробелов на Windows надёжнее.
-5. Запустить редактор с проектом: плагин слушает порты 6550–6560, игра — 6570–6585.
-   Проверка: `scene_get_tree` и `project_get_settings` в MCP-клиенте.
-
-Без аддона проект работает как обычное приложение: удалите строку `MCPRuntimeServer`
-из `[autoload]` и `res://addons/godot_mcp_toolkit/plugin.cfg` из `[editor_plugins]`
-в `project.godot`.
 
 ### Кэш тайлов и подложка
 
@@ -109,6 +67,18 @@ python3 scripts/fetch_tiles.py --check    # extent_m против docs/bbox.md, 
 захардкожено. `tile_cache/` и `ground_cache/` — генерируемые, в git не входят.
 
 ### Экспорт
+
+Локальная сборка и GitHub Actions используют одну версию Godot, один `project.godot`, одни `export_presets.cfg` и одинаковые команды импорта/экспорта без модификации проекта перед сборкой. В Windows PowerShell из корня проекта (Godot в PATH):
+
+```powershell
+New-Item -ItemType Directory -Force releases | Out-Null
+godot --headless --path . --import
+if ($LASTEXITCODE -ne 0) { throw 'Godot import failed' }
+godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRoshcha3D.exe
+if ($LASTEXITCODE -ne 0) { throw 'Godot export failed' }
+```
+
+Экспорт на Linux / CI (после успешного импорта):
 
 ```bash
 godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRoshcha3D.exe
