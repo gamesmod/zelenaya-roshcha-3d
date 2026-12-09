@@ -144,8 +144,25 @@ python3 scripts/osm_writeback.py --dry-run --fail-on-fillable-gaps \
 
 Подробные команды — Project store `docs/offline-osm-3d-tools.md`.
 
+## Правила для агентов
+
+Канонический файл правил — корневой **[AGENTS.md](AGENTS.md)** (геймплей,
+граница посёлка, геоданные, GeoJSON, OSM writeback, offline 3D, ассеты,
+слияние PR). Не дублировать его в `.cursor/rules`, `CLAUDE.md` и т.п. —
+только ссылаться.
+
+| Инструмент | Как подхватывает `AGENTS.md` |
+|---|---|
+| **Cursor** | Читает корневой `AGENTS.md` как portable project instructions (тот же файл, что и у Codex). Вложенные `AGENTS.md` в подпапках применяются к своему дереву; более специфичный файл имеет приоритет. Отдельные `.cursor/rules/*.mdc` в этом репозитории **не используются** как второй канон. |
+| **Codex** | При старте сессии собирает цепочку: глобальный `~/.codex/AGENTS.md` (или `AGENTS.override.md`), затем от корня git вниз до cwd — по одному файлу на каталог (`AGENTS.override.md` → `AGENTS.md`). Ближе к cwd — сильнее. Лимит по умолчанию ~32 KiB суммарно. |
+| **OpenCode** | Предпочитает `AGENTS.md` (при отсутствии — fallback `CLAUDE.md`). Грузит глобальный `~/.config/opencode/AGENTS.md` и проектные файлы от workspace к корню; вложенные подхватываются при обходе дерева. Доп. пути можно перечислить в `opencode.json(c)` → `instructions`, но канон проекта остаётся корневой `AGENTS.md`. |
+
+Итог: править правила агентов только в `AGENTS.md`, затем убедиться, что сессия
+инструмента перечитала файл (новый чат / перезапуск).
+
 ## Документация
 
+- [AGENTS.md](AGENTS.md) — portable project rules для Cursor / Codex / OpenCode.
 - [docs/data-package.md](docs/data-package.md) — состав офлайн-пакета, schema, primary URLs.
 - [docs/ci.md](docs/ci.md) — Actions: GeoJSON PR + release.
 - [docs/bbox.md](docs/bbox.md) — object_bbox, data_bbox, формула, extent, сверка.
