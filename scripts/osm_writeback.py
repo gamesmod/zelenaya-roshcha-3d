@@ -22,7 +22,9 @@ OAuth endpoints (production)
   Authorize: https://www.openstreetmap.org/oauth2/authorize
   Token:     https://www.openstreetmap.org/oauth2/token
   Scopes:    write_api read_prefs
-  Redirect:  urn:ietf:wg:oauth:2.0:oob  (CLI paste-code)
+  Redirect:  http://127.0.0.1:8765/oauth/callback
+             (OSM register form rejects urn:…oob with «должен содержать схему»;
+              only http://127.0.0.1/… is allowed without HTTPS)
 
 Client id/secret: env OSM_OAUTH_CLIENT_ID / OSM_OAUTH_CLIENT_SECRET
   или gitignored `.osm_oauth_app.json` — регистрирует владелец аккаунта OSM.
@@ -59,8 +61,12 @@ APP_PATH = ROOT / ".osm_oauth_app.json"
 DEFAULT_API = "https://api.openstreetmap.org/api/0.6"
 OAUTH_AUTHORIZE = "https://www.openstreetmap.org/oauth2/authorize"
 OAUTH_TOKEN = "https://www.openstreetmap.org/oauth2/token"
-# Exact OAuth redirect — full URI including the "urn:" scheme. Never truncate.
-DEFAULT_REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
+# OSM website form validates http(s) schemes only — urn:ietf:wg:oauth:2.0:oob
+# is rejected («должен содержать схему»). Use loopback HTTP (wiki-allowed).
+DEFAULT_REDIRECT = "http://127.0.0.1:8765/oauth/callback"
+OAUTH_LOOPBACK_HOST = "127.0.0.1"
+OAUTH_LOOPBACK_PORT = 8765
+OAUTH_LOOPBACK_PATH = "/oauth/callback"
 SCOPES = "write_api read_prefs"
 OAUTH_APP_NAME = "zelenaya-roshcha-3d"  # GitHub repo name; not the village display name
 GENERATOR = "zelenaya-roshcha-osm-writeback/0.2"
@@ -186,11 +192,19 @@ def load_oauth_app() -> dict[str, str]:
         or file_cfg.get("redirect_uri")
         or DEFAULT_REDIRECT
     ).strip()
-    # Must be the full URI including "urn:" — reject truncated forms.
-    if redirect_uri != DEFAULT_REDIRECT:
+    # Prefer exact project redirect. Allow other http://127.0.0.1/… if registered.
+    if redirect_uri.startswith("urn:"):
         print(
-            f"WARNING: redirect_uri must be exactly {DEFAULT_REDIRECT!r} "
-            f"(including urn: scheme). Got a non-matching value; using canonical.",
+            "WARNING: OSM register form rejects urn: redirects "
+            f"(«должен содержать схему»). Use {DEFAULT_REDIRECT!r}.",
+            file=sys.stderr,
+        )
+        redirect_uri = DEFAULT_REDIRECT
+    elif not redirect_uri.startswith("http://127.0.0.1/") and redirect_uri != DEFAULT_REDIRECT:
+        print(
+            f"WARNING: redirect_uri should be {DEFAULT_REDIRECT!r} "
+            "(or another http://127.0.0.1/… URL registered on the app). "
+            "Using project default.",
             file=sys.stderr,
         )
         redirect_uri = DEFAULT_REDIRECT
@@ -298,8 +312,9 @@ def print_browser_steps(authorize_url: str, app: dict[str, str]) -> None:
     print("2. Confirm scopes: write_api, read_prefs.")
     print("3. Click Authorize.")
     print(
-        "4. Copy the authorization code shown on the page "
-        f"(redirect_uri={app['redirect_uri']})."
+        "4. Browser goes to "
+        f"{app['redirect_uri']}?code=… "
+        "(page may not load — OK). Copy the code= value from the address bar."
     )
     print("5. Exchange (token is written to .osm_token, never printed):")
     print("   python3 scripts/osm_writeback.py --exchange-code 'PASTE_CODE'")
@@ -316,9 +331,14 @@ def print_register_steps() -> None:
     print("1. Log in: https://www.openstreetmap.org/login")
     print("2. Open: https://www.openstreetmap.org/oauth2/applications/new")
     print(f"3. Name: {OAUTH_APP_NAME}  (GitHub repo name)")
-    print(f"4. Redirect URI (exact, incl. urn: scheme): {DEFAULT_REDIRECT}")
+    print(f"4. Redirect URI — paste EXACTLY (one line):")
+    print(f"     {DEFAULT_REDIRECT}")
+    print("   Do NOT use urn:ietf:wg:oauth:2.0:oob — OSM form rejects it")
+    print("   («должен содержать схему»). Do NOT use localhost hostname.")
     print("5. Confidential application: optional (CLI can use PKCE without secret).")
-    print(f"6. Enable scopes: {SCOPES.replace(' ', ' AND ')}.")
+    print("6. Scopes: check ONLY these two — uncheck everything else:")
+    print("     • write_api   (modify the map)")
+    print("     • read_prefs  (read user preferences)")
     print("7. Register → put client id (and secret if shown) into gitignored .env:")
     print("     OSM_OAUTH_CLIENT_ID=…")
     print("     OSM_OAUTH_CLIENT_SECRET=…   # if confidential")

@@ -22,10 +22,21 @@ browser:
 1. Log in at https://www.openstreetmap.org/login
 2. Open https://www.openstreetmap.org/oauth2/applications/new
 3. **Name:** `zelenaya-roshcha-3d` (GitHub repo name; not the village display name)
-4. **Redirect URI (exact, including `urn:` scheme — never truncate):**  
-   `urn:ietf:wg:oauth:2.0:oob`
+4. **Redirect URI — paste exactly (one line):**
+
+   ```
+   http://127.0.0.1:8765/oauth/callback
+   ```
+
+   **Do not** use `urn:ietf:wg:oauth:2.0:oob` — the OSM register form rejects it
+   with «должен содержать схему» (URL field only accepts `http`/`https` schemes).
+   **Do not** use `http://localhost/…` — only `http://127.0.0.1/…` is allowed
+   without HTTPS (OSM wiki / website rules).
+
 5. **Confidential application:** optional (PKCE works without a secret)
-6. **Scopes:** enable **`write_api`** and **`read_prefs`**
+6. **Scopes — check ONLY these two** (uncheck all others):
+   - **`write_api`** — modify the map
+   - **`read_prefs`** — read user preferences
 7. Register and copy **client id** (and **client secret** if shown)
 
 As soon as `OSM_OAUTH_CLIENT_ID` is in `.env` / env, run
@@ -37,8 +48,8 @@ Store locally (gitignored), either:
 ```bash
 export OSM_OAUTH_CLIENT_ID='…'
 export OSM_OAUTH_CLIENT_SECRET='…'   # only if confidential
-# Exact value required (do not drop the urn: scheme):
-export OSM_OAUTH_REDIRECT_URI='urn:ietf:wg:oauth:2.0:oob'
+# Exact value required:
+export OSM_OAUTH_REDIRECT_URI='http://127.0.0.1:8765/oauth/callback'
 ```
 
 or `.osm_oauth_app.json` in the repo root:
@@ -47,7 +58,7 @@ or `.osm_oauth_app.json` in the repo root:
 {
   "client_id": "…",
   "client_secret": "…",
-  "redirect_uri": "urn:ietf:wg:oauth:2.0:oob"
+  "redirect_uri": "http://127.0.0.1:8765/oauth/callback"
 }
 ```
 
@@ -62,9 +73,10 @@ python3 scripts/osm_writeback.py --print-auth-url
 Then:
 
 1. Open the printed authorize URL while logged into the editing OSM account.
-2. Confirm scopes `write_api` and `read_prefs`.
+2. Confirm scopes `write_api` and `read_prefs` only.
 3. Click **Authorize**.
-4. Copy the authorization **code** from the page (`oob` flow).
+4. Browser redirects to `http://127.0.0.1:8765/oauth/callback?code=…`
+   (page may fail to load — that is OK). Copy the `code` query parameter.
 5. Exchange (writes `.osm_token`, does **not** print the token):
 
 ```bash
@@ -111,7 +123,7 @@ Changeset flow: `PUT /changeset/create` → refresh way versions →
 ## Keys this project does **not** invent
 
 | Need | Status |
-|---|---|
+|------|--------|
 | OSM OAuth client id/secret + `.osm_token` | Owner-provided; required for live writeback |
 | `YANDEX_MAPS_API_KEY` | Geocoder / reverse (secondary). See `docs/yandex_maps_connector.md` |
 | `YANDEX_STATIC_API_KEY` | Static map images (secondary) |
