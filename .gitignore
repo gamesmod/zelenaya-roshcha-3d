@@ -1,6 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+.manus-logs/
+.manus/
+
+addons/
 
 # Local Godot/MCP tooling
 addons/godot_mcp_toolkit/
