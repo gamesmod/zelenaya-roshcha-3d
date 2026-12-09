@@ -281,7 +281,11 @@ def auth_status() -> dict[str, Any]:
     has_file = TOKEN_PATH.is_file() and bool(
         TOKEN_PATH.read_text(encoding="utf-8").strip()
     ) if TOKEN_PATH.is_file() else False
-    has_env = bool(os.environ.get("OSM_OAUTH_ACCESS_TOKEN", "").strip())
+    # Accept both env names used across main stub and OAuth writeback.
+    has_env = bool(
+        os.environ.get("OSM_OAUTH_TOKEN", "").strip()
+        or os.environ.get("OSM_OAUTH_ACCESS_TOKEN", "").strip()
+    )
     mode = "oauth2_bearer" if (has_file or has_env) else None
     return {
         "mode": mode,
@@ -638,6 +642,53 @@ def push_osmchange(osmchange_path: Path, comment: str, status: dict[str, Any]) -
 
 # --- CLI -------------------------------------------------------------------
 
+def _check_fillable_gaps(gj: Path, plans: list[dict[str, Any]]) -> int:
+    """CI gate from main: gap_* must not contradict filled properties."""
+    bad: list[str] = []
+    if not gj.is_file():
+        print(f"GeoJSON not found for fillable-gap check: {gj}", file=sys.stderr)
+        return 1
+    data = json.loads(gj.read_text(encoding="utf-8"))
+    for feat in data.get("features") or []:
+        props = feat.get("properties") or {}
+        wid = props.get("building_id")
+        for gap_name, prop_name in (
+            ("height", "height_m"),
+            ("levels", "levels"),
+            ("roof_material", "roof_material"),
+            ("wall_material", "wall_material"),
+        ):
+            if props.get(f"gap_{gap_name}") and props.get(prop_name) not in (
+                None,
+                "",
+            ):
+                bad.append(
+                    f"way {wid}: gap_{gap_name}=true but {prop_name}="
+                    f"{props.get(prop_name)!r}"
+                )
+        if props.get("gap_addr") and (props.get("addr") or {}).get("housenumber"):
+            bad.append(f"way {wid}: gap_addr=true but addr present")
+    filled = [
+        f
+        for f in data.get("features") or []
+        if any(
+            (f.get("properties") or {}).get(k) not in (None, "")
+            for k in ("height_m", "levels", "roof_type", "wall_material")
+        )
+    ]
+    if filled and not plans:
+        bad.append(
+            "fillable attributes present in GeoJSON but writeback plan is empty"
+        )
+    if bad:
+        print("FAIL fillable gaps / writeback plan:", file=sys.stderr)
+        for row in bad:
+            print(f" - {row}", file=sys.stderr)
+        return 1
+    print("fillable-gap check: OK")
+    return 0
+
+
 def run_dry_plan(args: argparse.Namespace) -> tuple[Path | None, int]:
     """Print plan; return (osmchange_path_or_None, error_code)."""
     status = auth_status()
@@ -648,11 +699,23 @@ def run_dry_plan(args: argparse.Namespace) -> tuple[Path | None, int]:
     if osmchange is None and DEFAULT_OSMCHANGE.is_file():
         osmchange = DEFAULT_OSMCHANGE
 
-    if args.from_geojson is not None or (
-        osmchange is None and DEFAULT_GEOJSON.is_file()
-    ):
-        gj = args.from_geojson or DEFAULT_GEOJSON
-        if gj.is_file():
+    plans: list[dict[str, Any]] = []
+    gj = args.from_geojson
+    if gj is None and DEFAULT_GEOJSON.is_file():
+        gj = DEFAULT_GEOJSON
+    # Both: OAuth dry-run GeoJSON plan + main CI draft/gap triggers.
+    want_geojson = args.from_geojson is not None or (
+        args.from_geojson is None
+        and (
+            osmchange is None
+            or getattr(args, "fail_on_fillable_gaps", False)
+            or getattr(args, "write_changeset_draft", None) is not None
+        )
+        and gj is not None
+        and gj.is_file()
+    )
+    if want_geojson:
+        if gj is not None and gj.is_file():
             plans = plan_from_geojson(gj)
             print(f"\nGeoJSON plan: {len(plans)} way(s) from {gj}")
             for row in plans[:20]:
@@ -663,8 +726,23 @@ def run_dry_plan(args: argparse.Namespace) -> tuple[Path | None, int]:
                 )
             if len(plans) > 20:
                 print(f"  … +{len(plans) - 20} more")
-        else:
-            print(f"GeoJSON not found: {gj}", file=sys.stderr)
+        elif args.from_geojson is not None:
+            print(f"GeoJSON not found: {args.from_geojson}", file=sys.stderr)
+
+    if getattr(args, "write_changeset_draft", None) is not None:
+        draft = {
+            "generator": GENERATOR,
+            "mode": "dry-run-draft",
+            "auth": status,
+            "comment": args.comment,
+            "ways": plans,
+        }
+        args.write_changeset_draft.parent.mkdir(parents=True, exist_ok=True)
+        args.write_changeset_draft.write_text(
+            json.dumps(draft, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"wrote changeset draft: {args.write_changeset_draft}")
 
     if osmchange is not None:
         if not osmchange.is_file():
@@ -677,9 +755,18 @@ def run_dry_plan(args: argparse.Namespace) -> tuple[Path | None, int]:
         print(changeset_create_xml(args.comment).decode("utf-8"))
     else:
         print(
-            "\nNo osmChange; generate with scripts/osm_update_heights.py first.",
+            "\nNo osmChange path; generate one with "
+            "scripts/osm_update_heights.py first "
+            "или используйте --from-geojson / --write-changeset-draft.",
             file=sys.stderr,
         )
+
+    if getattr(args, "fail_on_fillable_gaps", False):
+        check_gj = args.from_geojson or gj or DEFAULT_GEOJSON
+        code = _check_fillable_gaps(check_gj, plans)
+        if code:
+            return osmchange, code
+
     return osmchange, 0
 
 
@@ -688,7 +775,9 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description=(
             "OSM OAuth2 writeback. Dry-run by default; push only with "
-            "existing .osm_token. Never prints tokens."
+            "existing .osm_token. Never prints tokens. "
+            "Also supports main CI: --fail-on-fillable-gaps / "
+            "--write-changeset-draft."
         )
     )
     p.add_argument("--osmchange", type=Path, default=None)
@@ -699,6 +788,12 @@ def main(argv: list[str] | None = None) -> int:
             "Zelenaya Roshcha: building levels/height/materials from "
             "Runet cadastral passports + secondary maps/panoramas"
         ),
+    )
+    p.add_argument(
+        "--dry-run",
+        action="store_true",
+        default=True,
+        help="только план (по умолчанию; совместимость с CI/main)",
     )
     p.add_argument(
         "--print-auth-url",
@@ -719,6 +814,21 @@ def main(argv: list[str] | None = None) -> int:
         "--no-pkce",
         action="store_true",
         help="omit PKCE on authorize URL (confidential client + secret)",
+    )
+    p.add_argument(
+        "--fail-on-fillable-gaps",
+        action="store_true",
+        help=(
+            "CI: exit 1 если в GeoJSON ещё есть критичные gap_*, "
+            "которые уже закрыты в properties (план writeback неполный) "
+            "или если writable plan пуст при наличии заполненных полей"
+        ),
+    )
+    p.add_argument(
+        "--write-changeset-draft",
+        type=Path,
+        default=None,
+        help="записать черновик osmChange-плана (JSON) без upload",
     )
     args = p.parse_args(argv)
 
