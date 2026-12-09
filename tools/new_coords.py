@@ -13,8 +13,8 @@ def mercator(lat, lon):
 
 
 def main():
-    min_lat, min_lon = 57.546781, 38.328535
-    max_lat, max_lon = 57.557589, 38.342019
+    min_lat, min_lon = 57.553974, 38.333319
+    max_lat, max_lon = 57.557513, 38.342019
     clat = (min_lat + max_lat) / 2
     clon = (min_lon + max_lon) / 2
     scale = math.cos(math.radians(clat))

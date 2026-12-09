@@ -222,8 +222,10 @@ func _inside_water(p: Vector2) -> bool:
 func _in_bounds(p: Vector2) -> bool:
     if absf(p.x) >= 318.0 or absf(p.y) >= 218.0:
         return false
-    # Детали не выходят за рамку мира (границы Яндекса).
+    # Детали не выходят за полигон мира (река ∩ панорамы).
     var q := p + _origin
+    if WorldConfig.has_boundary:
+        return WorldConfig.contains_local(q)
     return absf(q.x) <= WorldConfig.extent_m.x * 0.5 - 2.0 and absf(q.y) <= WorldConfig.extent_m.y * 0.5 - 2.0
 
 func _can_place_tree(p: Vector2) -> bool:
