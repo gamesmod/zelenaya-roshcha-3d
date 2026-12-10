@@ -24,7 +24,7 @@ const SCENE_PATHS := {
 }
 
 ## Краткие пасхальные поздравления — без ругани, под характер типа.
-const SPEECH := {
+static var SPEECH := {
     Kind.WOMAN: PackedStringArray([
         "Светлой Пасхи!",
         "Христос воскресе!",
@@ -243,7 +243,7 @@ static func dialog_data() -> Dictionary:
     return _dialog_cache
 
 static func dialog_for(kind: int) -> Dictionary:
-    var id := KIND_IDS[kind] if kind >= 0 and kind < KIND_IDS.size() else "man"
+    var id: String = KIND_IDS[kind] if kind >= 0 and kind < KIND_IDS.size() else "man"
     var root := dialog_data()
     var dialogs: Dictionary = root.get("dialogs", {})
     var d: Variant = dialogs.get(id, {})
@@ -260,7 +260,7 @@ static func tag_tone(tag: String) -> String:
 
 static func resolve_egg(kind: int, reply_tag: String) -> Dictionary:
     ## Тип яйца от тега ответа игрока + типа NPC. Дети всегда без урона.
-    var id := KIND_IDS[kind] if kind >= 0 and kind < KIND_IDS.size() else "man"
+    var id: String = KIND_IDS[kind] if kind >= 0 and kind < KIND_IDS.size() else "man"
     var rules: Dictionary = dialog_data().get("egg_rules", {})
     var by_kind: Dictionary = rules.get(id, {})
     if id == "child":
