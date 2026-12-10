@@ -1,0 +1,83 @@
+{
+  "rules": [
+    {
+      "id": "wall-brick-beige",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "brick", "colour_hint": "beige" },
+      "profile": "brick_silicate_beige",
+      "priority": 30
+    },
+    {
+      "id": "wall-brick-red",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "brick", "colour_hint": "red" },
+      "profile": "brick_red",
+      "priority": 30
+    },
+    {
+      "id": "wall-brick-default",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "brick" },
+      "profile": "brick_silicate_beige",
+      "priority": 20
+    },
+    {
+      "id": "wall-panel",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "panel" },
+      "profile": "concrete_panel",
+      "priority": 20
+    },
+    {
+      "id": "wall-concrete",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "concrete" },
+      "profile": "concrete_panel",
+      "priority": 20
+    },
+    {
+      "id": "wall-wood",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "wood" },
+      "profile": "wood_planks",
+      "priority": 20
+    },
+    {
+      "id": "roof-metal-tile-green",
+      "surface": "roof",
+      "condition": { "roof_material_norm": "metal_tile", "colour_hint": "green" },
+      "profile": "metal_tile_green",
+      "priority": 30
+    },
+    {
+      "id": "roof-metal-tile",
+      "surface": "roof",
+      "condition": { "roof_material_norm": "metal_tile" },
+      "profile": "metal_tile_green",
+      "priority": 20
+    },
+    {
+      "id": "roof-metal",
+      "surface": "roof",
+      "condition": { "roof_material_norm": "metal" },
+      "profile": "metal_sheet_grey",
+      "priority": 20
+    },
+    {
+      "id": "wall-unknown-fallback",
+      "surface": "wall",
+      "condition": { "wall_material_norm": "unknown" },
+      "profile": "plaster_fallback",
+      "priority": 5,
+      "fallback": true
+    },
+    {
+      "id": "roof-unknown-fallback",
+      "surface": "roof",
+      "condition": { "roof_material_norm": "unknown" },
+      "profile": "metal_sheet_grey",
+      "priority": 5,
+      "fallback": true
+    }
+  ]
+}

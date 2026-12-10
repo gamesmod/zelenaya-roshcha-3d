@@ -1,0 +1,43 @@
+{
+  "wall": {
+    "кирпич": "brick",
+    "кирпичный": "brick",
+    "brick": "brick",
+    "brick_red": "brick",
+    "кирпич красный": "brick",
+    "силикатный кирпич": "brick",
+    "панель": "panel",
+    "панель ж/б": "panel",
+    "панельный": "panel",
+    "concrete_panel": "panel",
+    "panel": "panel",
+    "бетон": "concrete",
+    "concrete": "concrete",
+    "дерево": "wood",
+    "брус": "wood",
+    "сруб": "wood",
+    "wood": "wood",
+    "plank": "wood",
+    "штукатурка": "plaster",
+    "plaster": "plaster",
+    "": "unknown",
+    "нет": "unknown"
+  },
+  "roof": {
+    "металл": "metal",
+    "metal": "metal",
+    "металлический лист": "metal",
+    "листовой металл": "metal",
+    "профнастил": "metal",
+    "металлочерепица": "metal_tile",
+    "металлическая черепица": "metal_tile",
+    "железная черепица": "metal_tile",
+    "metal_tile": "metal_tile",
+    "шифер": "slate",
+    "slate": "slate",
+    "рубероид": "roofing_felt",
+    "мягкая кровля": "roofing_felt",
+    "": "unknown",
+    "нет": "unknown"
+  }
+}
