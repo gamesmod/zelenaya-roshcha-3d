@@ -1,9 +1,16 @@
 # Зелёная Роща: Пасхальный отпор
 
+[![Release CI](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/release.yml/badge.svg)](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/release.yml)
+[![GeoJSON CI](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/geojson-buildings.yml/badge.svg)](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/geojson-buildings.yml)
+![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)
+![Платформы](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-Windows%20%7C%20Linux%20%7C%20Web-5272C0?logoColor=white)
+![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BA%D0%BE%D0%B4%20MIT%20%C2%B7%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20ODbL-green)
+![Язык](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-blue)
+
 **Атмосферный трёхмерный экшен от первого лица** с реалистичным окружением, эстетикой постсоветской глубинки, напряжённой атмосферой, исследованием мира, физическим взаимодействием с объектами и элементами чёрного юмора в реальном посёлке **Зелёная Роща** (Угличский
 муниципальный округ, Ярославская область). Герой ходит по посёлку с теннисной
 ракеткой в руках и отбивает ею пасхальные яйца, которые кидают в него местные
-жители. Цель — достоверное воссоздание реального посёлка в форме игры. Приоритет: реалистичное окружение, повторное использование готовых моделей, PBR-материалов и скелетных анимаций. Целевые платформы — Windows, Android и Web; их работоспособность проверяется отдельно.
+жители. Цель — достоверное воссоздание реального посёлка в форме игры. Приоритет: реалистичное окружение, повторное использование готовых моделей, PBR-материалов и скелетных анимаций. Целевые платформы — Windows, Linux и Web (Android — в перспективе); их работоспособность проверяется отдельно.
 
 ![Игра: старт на главной улице](docs/verify/game_start.png)
 
@@ -79,8 +86,8 @@ godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRo
 godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x86_64
 ```
 
-`export_presets.cfg`: Windows x86_64 (console off) и Linux x86_64, встроенный PCK,
-включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Android и Web — целевые платформы, но их рабочие экспорты ещё не подтверждены. Проверка сборки на устройстве обязательна.
+`export_presets.cfg`: Windows x86_64 и Linux x86_64 (console off), Linux ARM64 (тестовый), Web (Compatibility, однопоточный), встроенный PCK,
+включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Web-сборка проходит в CI (артефакт `ZelenayaRoshcha3D-web`), но браузерный тест обязателен; Android — целевая платформа, рабочий экспорт ещё не подтверждён. Проверка сборки на устройстве обязательна.
 
 ## Offline pipeline → 3D (без сети на bake)
 
@@ -115,7 +122,7 @@ python3 scripts/osm_writeback.py --dry-run --fail-on-fillable-gaps \
 3. **BlenderGIS** — local GeoTIFF DEM + local OSM XML → glTF (без Get Elevation).
 4. **Blosm** — только `source=file` + local `.osm`; terrain/satellite download **не** использовать.
 
-Подробные команды — Project store `docs/offline-osm-3d-tools.md`.
+Подробные команды — [docs/world-pipeline.md](docs/world-pipeline.md).
 
 ## Правила для агентов
 
@@ -177,7 +184,7 @@ docs/                         network, bbox, tags, architecture, verify/, step0/
                               DEV_NOTES.md
 fonts/                        DejaVuSans + Bold + лицензия
 web/                          loading.html, icon.svg
-releases/                     Windows/Linux-бинарники (локально; GitHub Releases)
+releases/                     Windows/Linux-бинарники, Web-сборка (локально; GitHub Releases)
 ```
 
 ## Статус

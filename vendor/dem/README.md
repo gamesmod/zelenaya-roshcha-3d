@@ -9,5 +9,5 @@ DEM — только этот README.
 - `zelenaya_utm37n.tif` — UTM 37N, метры
 - `glo30_raw.tif` / `*.hgt` — сырой вход до `gdalwarp`
 
-См. корневой README (секция offline pipeline) и store
-`docs/offline-osm-3d-tools.md`. Сеть на этапе bake запрещена.
+См. корневой README (секция offline pipeline) и
+[docs/world-pipeline.md](../../docs/world-pipeline.md). Сеть на этапе bake запрещена.
