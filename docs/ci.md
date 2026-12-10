@@ -8,7 +8,7 @@
 | Файл | Когда | Назначение |
 |------|--------|------------|
 | `.github/workflows/geojson-buildings.yml` | `pull_request`, `workflow_dispatch` | Python-only: schema/boundary/package, drift sync, OSM writeback dry-run |
-| `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` | Экспорт Windows+Linux и GitHub Release |
+| `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` / изменение `.github/web-build-request.txt` в `main` | Экспорт Windows, Linux и Web; при изменении файла-триггера — только Web без публикации |
 
 Авто-draft PR Action **не** используется (агенты / Cursor открывают PR сами).
 
@@ -34,3 +34,7 @@ Live OSM `--push` в CI не выполняется; без credentials скри
   `cancel-in-progress`; без лишнего Godot на PR.
 - Codespaces / `.devcontainer` не заводим.
 - Первичные паспорта — online Runet (`mkdbase.ru`); `data/houses_passport.json` — кэш.
+
+## Проверочная Web-сборка
+
+Изменить `.github/web-build-request.txt` в `main`, чтобы запустить только Web-экспорт. Артефакт `ZelenayaRoshcha3D-web` содержит ZIP с HTML, JS, WASM и PCK. Распаковать ZIP и из его каталога выполнить `python -m http.server 8000`, затем открыть `http://localhost:8000/` в браузере. Не запускать HTML через file://. Web использует Compatibility и однопоточный шаблон; настольный рендерер не меняется. Успешный экспорт не заменяет браузерный тест. Публикация сайта не настроена.
