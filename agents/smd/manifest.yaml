@@ -1,0 +1,23 @@
+name: smd
+display_name: СМД
+version: 0.2.0
+project: zelenaya-roshcha-3d
+domain: "маппинг материалов из GeoJSON-паспортов домов на PBR-текстуры, декали погоды, валидация лицензий"
+capabilities: [read, edit, search, execute]
+inputs:
+  - data/houses_passport.json
+  - data/buildings.geojson
+  - assets/textures/materials/
+outputs:
+  - agents/smd/reports/resolved-materials.json
+  - agents/smd/reports/unmapped-materials.json
+  - agents/smd/reports/materials-coverage.json
+  - agents/smd/reports/materials-tiling.json
+  - agents/smd/reports/usage-events.jsonl
+constraints:
+  - "не трогать геймплей и UI"
+  - "только CC0 и CC-BY"
+  - "бинарники — через Git LFS"
+  - "задачи с секретами — только на локальные модели"
+entrypoint: prompt.md
+orchestration: config/orchestration.json

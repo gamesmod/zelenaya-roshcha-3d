@@ -1,0 +1,45 @@
+{
+  "strategy": "cheapest_capable_first",
+  "external_router": null,
+  "levels": {
+    "trivial": { "description": "однострочный ответ, поиск, форматирование", "max_tokens": 500 },
+    "simple": { "description": "правка конфига, добавление профиля, валидация", "max_tokens": 2000 },
+    "medium": { "description": "сопоставление материалов, отладка скрипта", "max_tokens": 8000 },
+    "complex": { "description": "архитектурное решение, новый пайплайн, ревью PR", "max_tokens": 32000 }
+  },
+  "providers": [
+    {
+      "id": "local",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "models": { "trivial": "qwen3:4b", "simple": "qwen3:8b" },
+      "cost_per_1k_input": 0,
+      "cost_per_1k_output": 0
+    },
+    {
+      "id": "cheap_api",
+      "type": "openai-compatible",
+      "base_url": "https://api.deepseek.com",
+      "env_key": "DEEPSEEK_API_KEY",
+      "models": { "simple": "deepseek-chat", "medium": "deepseek-reasoner" },
+      "cost_per_1k_input": 0.0002,
+      "cost_per_1k_output": 0.0008
+    },
+    {
+      "id": "premium",
+      "type": "openai-compatible",
+      "base_url": "https://api.openai.com/v1",
+      "env_key": "OPENAI_API_KEY",
+      "models": { "complex": "gpt-5.5" },
+      "cost_per_1k_input": 0.005,
+      "cost_per_1k_output": 0.015
+    }
+  ],
+  "fallback_order": ["local", "cheap_api", "premium"],
+  "rules": [
+    { "if": "task contains secrets", "route": "local", "reason": "secrets stay local" },
+    { "if": "task type in [validate, report, format]", "route": "local", "reason": "mechanical" },
+    { "if": "task type in [resolve, map, patch]", "route": "cheap_api", "reason": "structured work" },
+    { "if": "task type in [plan, review, architect]", "route": "premium", "reason": "needs reasoning" }
+  ]
+}
