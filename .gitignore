@@ -83,3 +83,6 @@ docs/status.md
 docs/verify/debug_sky.png
 docs/verify/sky_steps_*.png
 docs/pano_cloud/index_part.json
+
+# Отчёты агента smd (генерируются скриптами)
+agents/smd/reports/

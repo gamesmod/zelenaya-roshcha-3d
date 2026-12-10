@@ -1,0 +1,94 @@
+{
+  "profiles": {
+    "brick_silicate_beige": {
+      "type": "wall",
+      "status": "active",
+      "assets": {
+        "albedo": "assets/textures/materials/walls/brick-silicate-beige/albedo.png"
+      },
+      "tiling": 2.0,
+      "roughness_range": [0.7, 0.95],
+      "metalness_range": [0.0, 0.09],
+      "weathering": true
+    },
+    "brick_red": {
+      "type": "wall",
+      "status": "planned",
+      "assets": {
+        "albedo": "assets/textures/materials/walls/brick-red/albedo.png",
+        "normal": "assets/textures/materials/walls/brick-red/normal.png",
+        "roughness": "assets/textures/materials/walls/brick-red/roughness.png"
+      },
+      "tiling": 2.0,
+      "roughness_range": [0.7, 0.95],
+      "metalness_range": [0.0, 0.09],
+      "weathering": true
+    },
+    "concrete_panel": {
+      "type": "wall",
+      "status": "planned",
+      "assets": {
+        "albedo": "assets/textures/materials/walls/concrete-panel/albedo.png",
+        "normal": "assets/textures/materials/walls/concrete-panel/normal.png",
+        "roughness": "assets/textures/materials/walls/concrete-panel/roughness.png",
+        "ao": "assets/textures/materials/walls/concrete-panel/ao.png"
+      },
+      "tiling": 3.0,
+      "roughness_range": [0.6, 0.9],
+      "metalness_range": [0.0, 0.09],
+      "weathering": true
+    },
+    "wood_planks": {
+      "type": "wall",
+      "status": "planned",
+      "assets": {
+        "albedo": "assets/textures/materials/walls/wood-planks/albedo.png",
+        "normal": "assets/textures/materials/walls/wood-planks/normal.png",
+        "roughness": "assets/textures/materials/walls/wood-planks/roughness.png"
+      },
+      "tiling": 2.0,
+      "roughness_range": [0.6, 0.85],
+      "metalness_range": [0.0, 0.05],
+      "weathering": true
+    },
+    "plaster_fallback": {
+      "type": "wall",
+      "status": "planned",
+      "assets": {
+        "albedo": "assets/textures/materials/walls/plaster/albedo.png",
+        "normal": "assets/textures/materials/walls/plaster/normal.png",
+        "roughness": "assets/textures/materials/walls/plaster/roughness.png"
+      },
+      "tiling": 4.0,
+      "roughness_range": [0.8, 0.95],
+      "metalness_range": [0.0, 0.05],
+      "weathering": false,
+      "fallback": true
+    },
+    "metal_tile_green": {
+      "type": "roof",
+      "status": "active",
+      "assets": {
+        "albedo": "assets/textures/materials/roofs/metal-tile-green/albedo.png"
+      },
+      "tiling": 3.0,
+      "roughness_range": [0.35, 0.6],
+      "metalness_range": [0.6, 0.9],
+      "weathering": true
+    },
+    "metal_sheet_grey": {
+      "type": "roof",
+      "status": "planned",
+      "assets": {
+        "albedo": "assets/textures/materials/roofs/metal-sheet-grey/albedo.png",
+        "normal": "assets/textures/materials/roofs/metal-sheet-grey/normal.png",
+        "roughness": "assets/textures/materials/roofs/metal-sheet-grey/roughness.png",
+        "metalness": "assets/textures/materials/roofs/metal-sheet-grey/metalness.png"
+      },
+      "tiling": 4.0,
+      "roughness_range": [0.4, 0.65],
+      "metalness_range": [0.6, 0.9],
+      "weathering": true
+    }
+  }
+}
