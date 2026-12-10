@@ -27,6 +27,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from osm_writeback import load_dotenv  # noqa: E402
+
 PANO_JSON = ROOT / "data" / "pano" / "panoramas.json"
 BOUNDARY = ROOT / "data" / "world_boundary.geojson"
 OSM = ROOT / "data" / "area.osm"
@@ -297,8 +300,13 @@ def main() -> int:
         help="докачать отсутствующие equirect (тайлы / API)",
     )
     args = ap.parse_args()
+    load_dotenv()
 
-    api_key = os.environ.get("YANDEX_PANORAMA_KEY") or None
+    api_key = (
+        os.environ.get("YANDEX_PANORAMA_KEY")
+        or os.environ.get("YANDEX_JS_API_KEY")
+        or None
+    )
     # никогда не печатать ключ; только факт наличия
     print(f"YANDEX_PANORAMA_KEY: {'present' if api_key else 'absent'}")
 

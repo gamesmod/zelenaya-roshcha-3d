@@ -205,7 +205,7 @@ def parse_geocoder(data: dict) -> dict:
 
 
 def geocode(address: str, lang: str = "ru_RU", results: int = 3) -> dict:
-    key = require_key("YANDEX_MAPS_API_KEY", "JavaScript API и Геокодер")
+    key = require_key("YANDEX_MAPS_API_KEY", "API Геокодера")
     results = max(1, min(int(results), 10))
     params = {
         "apikey": key,
@@ -220,7 +220,7 @@ def geocode(address: str, lang: str = "ru_RU", results: int = 3) -> dict:
 
 def reverse_geocode(lat: float, lon: float, lang: str = "ru_RU",
                     kind: str = "", results: int = 1) -> dict:
-    key = require_key("YANDEX_MAPS_API_KEY", "JavaScript API и Геокодер")
+    key = require_key("YANDEX_MAPS_API_KEY", "API Геокодера")
     results = max(1, min(int(results), 10))
     params = {
         "apikey": key,
