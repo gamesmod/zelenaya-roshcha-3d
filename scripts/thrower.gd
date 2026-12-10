@@ -587,7 +587,7 @@ func _throw() -> void:
     var egg := preload("res://scripts/egg.gd").new()
     get_tree().current_scene.add_child(egg)
     egg.global_position = spawn
-    var col := ROTTEN_EGG_COLORS[randi() % ROTTEN_EGG_COLORS.size()] if egg_is_rotten \
+    var col: Color = ROTTEN_EGG_COLORS[randi() % ROTTEN_EGG_COLORS.size()] if egg_is_rotten \
         else EGG_COLORS[randi() % EGG_COLORS.size()]
     egg.setup(v, col, self, game)
     egg.configure_combat(egg_damage, egg_breaks_on_player, egg_is_rotten)
