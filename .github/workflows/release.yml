@@ -84,7 +84,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p releases
-          godot --headless --path . --import
+          godot --headless --path . --import && IMPORT_RC=0 || IMPORT_RC=$?
+          # Godot 4.7 headless на Linux иногда падает с SIGSEGV (139) при выходе после успешного импорта
+          if [ "$IMPORT_RC" -ne 0 ] && [ "$IMPORT_RC" -ne 139 ]; then exit "$IMPORT_RC"; fi
+          test -d .godot/imported
 
       - name: Export ${{ matrix.preset }}
         shell: bash
