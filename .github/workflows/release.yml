@@ -1,6 +1,6 @@
 # Сборка и публикация релиза «Зелёная Роща 3D».
 # Запуск: тег v* (с публикацией релиза), тег build-* (только сборка,
-# артефакты без релиза), ручной запуск или изменение .github/web-build-request.txt (только Web).
+# артефакты без релиза) или ручной запуск.
 name: Release
 
 on:
@@ -8,10 +8,6 @@ on:
     tags:
       - "v*"
       - "build-*"
-    branches:
-      - main
-    paths:
-      - ".github/web-build-request.txt"
   workflow_dispatch:
     inputs:
       create_release:
@@ -47,11 +43,6 @@ jobs:
             preset: Windows Desktop
             out: releases/ZelenayaRoshcha3D.exe
             artifact: ZelenayaRoshcha3D-windows
-          - os: ubuntu-latest
-            label: Linux
-            preset: Linux
-            out: releases/ZelenayaRoshcha3D.x86_64
-            artifact: ZelenayaRoshcha3D-linux
 
     steps:
       - name: Checkout
@@ -86,41 +77,9 @@ jobs:
           path: ${{ matrix.out }}
           if-no-files-found: error
 
-  web:
-    name: Export Web
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          lfs: true
-      - uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          use-dotnet: false
-          include-templates: true
-      - name: Импорт и экспорт Web
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p releases/web
-          godot --headless --path . --import
-          godot --headless --path . --export-release "Web" releases/web/index.html
-          test -s releases/web/index.html
-          test -s releases/web/index.wasm
-          test -s releases/web/index.pck
-          test -s releases/web/index.js
-          (cd releases/web && zip -q -r ../ZelenayaRoshcha3D-web.zip .)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ZelenayaRoshcha3D-web
-          path: releases/ZelenayaRoshcha3D-web.zip
-          if-no-files-found: error
-
   release:
     name: Publish GitHub Release
-    needs: [export, web]
+    needs: [export]
     runs-on: ubuntu-latest
     if: >
       startsWith(github.ref, 'refs/tags/v') ||
@@ -138,21 +97,6 @@ jobs:
         with:
           name: ZelenayaRoshcha3D-windows
           path: dist
-
-      - name: Download Linux build
-        uses: actions/download-artifact@v4
-        with:
-          name: ZelenayaRoshcha3D-linux
-          path: dist
-
-      - name: Download Web build
-        uses: actions/download-artifact@v4
-        with:
-          name: ZelenayaRoshcha3D-web
-          path: dist
-
-      - name: Make Linux binary executable
-        run: chmod +x dist/ZelenayaRoshcha3D.x86_64
 
       - name: Build release notes
         id: notes
@@ -181,13 +125,12 @@ jobs:
             echo "- **HUD**: подсказка по контексту и карточка сведений о доме"
             echo "- **Метатели и яйца**: взаимодействие с жителями и подбор разбитых яиц"
             echo "- **Детализация посёлка**: интерактивные створки подъездов"
-            echo "- **Сборка**: Windows, Linux и Web, Godot ${GODOT_VERSION}, PCK встроен в бинарник"
+            echo "- **Сборка**: Windows, Godot ${GODOT_VERSION}, PCK встроен в бинарник"
             echo "- **CI**: GitHub Action экспорта и публикации релиза"
             echo
             echo "## Сборки"
             echo
             echo "- Windows x86_64 — \`ZelenayaRoshcha3D.exe\`"
-            echo "- Linux x86_64 — \`ZelenayaRoshcha3D.x86_64\`"
             echo
             echo "## Коммиты (${RANGE_LABEL})"
             echo
@@ -209,7 +152,5 @@ jobs:
           body_path: RELEASE_BODY.md
           files: |
             dist/ZelenayaRoshcha3D.exe
-            dist/ZelenayaRoshcha3D.x86_64
-            dist/ZelenayaRoshcha3D-web.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
