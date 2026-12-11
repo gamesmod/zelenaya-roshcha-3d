@@ -35,7 +35,6 @@ import re
 import shutil
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +52,7 @@ LAT0, LON0 = 57.556, 38.3355
 CONF_RANK = {"low": 0, "medium": 1, "high": 2}
 COLOR_RE = re.compile(r"^(#[0-9A-Fa-f]{6}|[a-z][a-z0-9_]*)$")
 GENERATOR = "zelenaya-roshcha-osm-update/1.0"
+TOUR_DATE = "2026-11-28"
 
 
 def xy(lat, lon):
@@ -188,7 +188,7 @@ def seed_observations():
     """
     return {
         "source": "Панорамный тур 2026-11-28 (© Яндекс), фасады docs/pano_tour/facades",
-        "updated": datetime.now().strftime("%Y-%m-%d"),
+        "updated": TOUR_DATE,
         "observations": [
             {
                 "way": "738456821", "addr": "5", "point": 43, "view": "043_000.jpg",
@@ -512,7 +512,7 @@ def write_osmchange(changes, path):
 def markdown_report(changes, warnings, tour, args):
     lines = []
     lines.append("# Обновление высот и тегов OSM по панорамному туру\n")
-    lines.append(f"Сборка: {datetime.now():%d.%m.%Y %H:%M}. "
+    lines.append(f"Сборка: {args.date}. "
                  "Панорамы: © Яндекс. Данные OSM: © OpenStreetMap contributors, "
                  "ODbL 1.0. Паспорта: ГИС ЖКХ.\n")
     lines.append("## Параметры запуска\n")
@@ -588,6 +588,8 @@ def main():
                     help="заменить data/area.osm (с резервной копией)")
     ap.add_argument("--init-observations", action="store_true",
                     help="создать data/pano/building_observations.json и выйти")
+    ap.add_argument("--date",
+                    help="дата для отчёта ГГГГ-ММ-ДД (по умолчанию — updated из наблюдений)")
     args = ap.parse_args()
 
     if args.init_observations:
@@ -610,6 +612,7 @@ def main():
     objects = load_tour_objects()
     data = json.loads(args.observations.read_text(encoding="utf-8"))
     observations = data.get("observations", data if isinstance(data, list) else [])
+    args.date = args.date or data.get("updated") or TOUR_DATE
 
     changes, warnings = collect_changes(
         root, ways, nodes, passports, tour, objects, observations,
