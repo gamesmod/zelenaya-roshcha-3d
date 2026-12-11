@@ -3,14 +3,14 @@
 [![Release CI](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/release.yml/badge.svg)](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/release.yml)
 [![GeoJSON CI](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/geojson-buildings.yml/badge.svg)](https://github.com/gamesmod/zelenaya-roshcha-3d/actions/workflows/geojson-buildings.yml)
 ![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)
-![Платформы](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-Windows%20%7C%20Linux%20%7C%20Web-5272C0?logoColor=white)
+![Платформы](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20Web-5272C0?logoColor=white)
 ![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BA%D0%BE%D0%B4%20MIT%20%C2%B7%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20ODbL-green)
 ![Язык](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-blue)
 
 **Атмосферный трёхмерный экшен от первого лица** с реалистичным окружением, эстетикой постсоветской глубинки, напряжённой атмосферой, исследованием мира, физическим взаимодействием с объектами и элементами чёрного юмора в реальном посёлке **Зелёная Роща** (Угличский
 муниципальный округ, Ярославская область). Герой ходит по посёлку с теннисной
 ракеткой в руках и отбивает ею пасхальные яйца, которые кидают в него местные
-жители. Цель — достоверное воссоздание реального посёлка в форме игры. Приоритет: реалистичное окружение, повторное использование готовых моделей, PBR-материалов и скелетных анимаций. Целевые платформы — Windows, Linux и Web (Android — в перспективе); их работоспособность проверяется отдельно.
+жители. Цель — достоверное воссоздание реального посёлка в форме игры. Приоритет: реалистичное окружение, повторное использование готовых моделей, PBR-материалов и скелетных анимаций. Целевые платформы — Windows, Linux, Android и Web; их работоспособность проверяется отдельно.
 
 ![Игра: старт на главной улице](docs/verify/game_start.png)
 
@@ -185,7 +185,7 @@ docs/                         network, bbox, tags, architecture, verify/, step0/
                               DEV_NOTES.md
 fonts/                        DejaVuSans + Bold + лицензия
 web/                          loading.html, icon.svg
-releases/                     Windows/Linux-бинарники, Web-сборка (локально; GitHub Releases)
+releases/                     Windows/Linux-бинарники, Android-APK, Web-сборка (локально; GitHub Releases)
 ```
 
 ## Статус
@@ -198,7 +198,9 @@ releases/                     Windows/Linux-бинарники, Web-сборка
   лавочки, клумбы, MLC-props из `data/props.geojson`, 9000 пучков травы
   (без выдуманных: пасхальный стол / колодец / машины).
 - Проверено: headless-прогон без ошибок; оконные запуски на GTX 1060 — около
-  55 fps при 2560×1369 с объёмными облаками 128×72.
+  55 fps при 2560×1369 с объёмными облаками 128×72. Android-сборка (APK)
+  собирается в CI, артефакт `ZelenayaRoshcha3D-android`; проверка на
+  устройстве — отдельно.
 - Скриншоты игры — `docs/verify/game_*.png` (старт, удар, метатель, полёт яйца,
   поражение, волна, пауза, поражение игрока, меню).
 - Репозиторий: https://github.com/gamesmod/zelenaya-roshcha-3d
