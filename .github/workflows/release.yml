@@ -69,16 +69,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK (Android)
-        if: matrix.preset == 'Android'
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK components (Android)
         if: matrix.preset == 'Android'
         shell: bash
         run: |
-          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Import project
         shell: bash
