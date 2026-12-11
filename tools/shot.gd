@@ -3,8 +3,14 @@ extends Node3D
 ## Запуск: godot --path . tools/shot.tscn
 
 var world: Node3D
+var _shot_dir := "res://tmp/verify"
 
 func _ready() -> void:
+    for a in OS.get_cmdline_user_args():
+        if a.begins_with("--shot-dir="):
+            _shot_dir = a.get_slice("=", 1)
+        elif a == "--docs-shots":
+            _shot_dir = "res://docs/verify"
     _setup_environment()
     world = load("res://scripts/world.gd").new()
     world.name = "World"
@@ -96,8 +102,9 @@ func _take(shot_name: String, pos: Vector3, look: Vector3) -> void:
     cam.current = true
     for i in range(8):
         await get_tree().process_frame
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_shot_dir))
     var img := get_viewport().get_texture().get_image()
-    var path := "res://docs/verify/%s.png" % shot_name
+    var path := "%s/%s.png" % [_shot_dir, shot_name]
     img.save_png(path)
     print("SHOT: сохранён " + path)
     cam.queue_free()

@@ -17,6 +17,7 @@ var _autoplay := false
 var _bench_steps := Vector2(128, 72)
 var _bench_coverage := -1.0
 var _bench_lod := -1.0
+var _shot_dir := "res://tmp/verify"
 
 func _ready() -> void:
     DisplayServer.window_set_title("Зелёная Роща: Пасхальный отпор")
@@ -35,10 +36,14 @@ func _ready() -> void:
         elif a.begins_with("--sky-radiance="):
             RoshchaSky.default_radiance = Sky.RADIANCE_SIZE_128 \
                 if int(a.get_slice("=", 1)) >= 128 else Sky.RADIANCE_SIZE_64
+        elif a.begins_with("--shot-dir="):
+            _shot_dir = a.get_slice("=", 1)
     _autostart = "--autostart" in args or "--shots" in args
     _shots = "--shots" in args
     _sky_shot = "--sky-shot" in args
     _autoplay = "--autoplay" in args
+    if "--docs-shots" in args:
+        _shot_dir = "res://docs/verify"
     _setup_environment()
     sfx = preload("res://scripts/sfx.gd").new()
     sfx.name = "Sfx"
@@ -305,8 +310,9 @@ func _debug_shots() -> void:
     get_tree().quit(0)
 
 func _save_shot(shot_name: String) -> void:
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_shot_dir))
     var img := get_viewport().get_texture().get_image()
-    var path := "res://docs/verify/%s.png" % shot_name
+    var path := "%s/%s.png" % [_shot_dir, shot_name]
     var err := img.save_png(path)
     if err != OK:
         # Файл мог быть занят другим процессом — пробуем ещё раз.
