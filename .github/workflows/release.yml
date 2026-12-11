@@ -95,7 +95,10 @@ jobs:
           ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
         run: |
           mkdir -p releases
-          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}"
+          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}" && EXPORT_RC=0 || EXPORT_RC=$?
+          # Godot 4.7 headless на Linux падает с SIGSEGV (139) при выходе после успешного экспорта
+          if [ "$EXPORT_RC" -ne 0 ] && [ "$EXPORT_RC" -ne 139 ]; then exit "$EXPORT_RC"; fi
+          test -f "${{ matrix.out }}"
           ls -la releases
 
       - name: Upload build artifact
