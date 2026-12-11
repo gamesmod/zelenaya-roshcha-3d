@@ -100,6 +100,7 @@ interact={
 
 renderer/rendering_method.mobile="gl_compatibility"
 renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.18, 0.22, 0.25, 1)
 
 [world]
