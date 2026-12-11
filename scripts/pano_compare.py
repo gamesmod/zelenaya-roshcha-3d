@@ -11,6 +11,7 @@ docs/pano_tour/index.json. Для каждой точки считает бли�
   python scripts/pano_compare.py --no-facades
 """
 import argparse
+import io
 import json
 import math
 import re
@@ -22,6 +23,24 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pano_render import render  # noqa: E402
+
+
+def write_text_if_changed(path, text):
+    old = path.read_text(encoding="utf-8") if path.exists() else None
+    if old != text:
+        path.write_text(text, encoding="utf-8")
+        return True
+    return False
+
+
+def save_jpg_if_changed(path, img, **kwargs):
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", **kwargs)
+    data = buf.getvalue()
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+        return True
+    return False
 
 ROOT = Path(__file__).resolve().parent.parent
 PANO_JSON = ROOT / "data" / "pano" / "panoramas.json"
@@ -593,7 +612,7 @@ def make_facade_sheet(points, buildings, index):
         im = render(src, hdg_view, pitch, fov, ir["origin_heading"],
                     ir["horizon"], 1024, 768)
         out = fdir / f"house_{norm_house(key)}.jpg"
-        im.save(out, quality=90)
+        save_jpg_if_changed(out, im, quality=90)
         chosen.append({"key": key, "house": b, "point": rec, "dist": d,
                        "heading": hdg_view, "path": out})
         print("фасад:", key, rec["num"], round(hdg_view, 1), out.name, flush=True)
@@ -617,7 +636,7 @@ def make_facade_sheet(points, buildings, index):
         d.text((x + 4, y + 4), f"дом {c['key']} · точка {c['point']['num']:02d} · "
                f"{c['heading']:.0f}° · {c['dist']:.0f} м", font=fb,
                fill=(236, 244, 238))
-    sheet.save(TOUR / "facades" / "sheet.jpg", quality=86)
+    save_jpg_if_changed(TOUR / "facades" / "sheet.jpg", sheet, quality=86)
     print("лист фасадов:", TOUR / "facades" / "sheet.jpg", flush=True)
 
     # Сравнение «панорама / текущая текстура».
@@ -639,7 +658,7 @@ def make_facade_sheet(points, buildings, index):
         comp.paste(tex.resize((cw, ch), Image.LANCZOS), (cw + 12, y + 30))
         dc.text((cw + 18, y + ch + 8), current_texture(b)[:90], font=fs,
                 fill=(170, 190, 178))
-    comp.save(TOUR / "compare_textures.jpg", quality=86)
+    save_jpg_if_changed(TOUR / "compare_textures.jpg", comp, quality=86)
     print("сравнение текстур:", TOUR / "compare_textures.jpg", flush=True)
     return chosen
 
@@ -719,13 +738,12 @@ def main():
         },
         "points": points,
     }
-    OUT_JSON.write_text(json.dumps(objects, ensure_ascii=False, indent=1),
-                        encoding="utf-8")
+    write_text_if_changed(OUT_JSON, json.dumps(objects, ensure_ascii=False, indent=1))
     print("objects:", OUT_JSON, flush=True)
 
     md = make_report(points, buildings, barriers, roads, amenities, trees, water,
                      village)
-    OUT_MD.write_text(md, encoding="utf-8")
+    write_text_if_changed(OUT_MD, md)
     print("отчёт:", OUT_MD, flush=True)
 
     if not args.no_facades:
