@@ -84,10 +84,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Godot export failed' }
 ```bash
 godot --headless --path . --export-release "Windows Desktop" releases/ZelenayaRoshcha3D.exe
 godot --headless --path . --export-release "Linux" releases/ZelenayaRoshcha3D.x86_64
+godot --headless --path . --export-release "Android" releases/ZelenayaRoshcha3D.apk
 ```
 
-`export_presets.cfg`: Windows x86_64 и Linux x86_64 (console off), Linux ARM64 (тестовый), Web (Compatibility, однопоточный), встроенный PCK,
-включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Web-сборка проходит в CI (артефакт `ZelenayaRoshcha3D-web`), но браузерный тест обязателен; Android — целевая платформа, рабочий экспорт ещё не подтверждён. Проверка сборки на устройстве обязательна.
+`export_presets.cfg`: Windows x86_64 и Linux x86_64 (console off), Linux ARM64 (тестовый), Web (Compatibility, однопоточный), Android (arm64 + arm32, APK без подписи), встроенный PCK,
+включены `data/*.osm`, `ground_cache/*.png`, `tile_cache/*.jpg`. Android-сборка проходит в CI (артефакт `ZelenayaRoshcha3D-android`); экспорт на Android требует Android SDK (`ANDROID_HOME`) и Java 17. Проверка сборки на устройстве обязательна.
 
 ## Offline pipeline → 3D (без сети на bake)
 

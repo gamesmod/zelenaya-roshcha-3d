@@ -43,6 +43,11 @@ jobs:
             preset: Windows Desktop
             out: releases/ZelenayaRoshcha3D.exe
             artifact: ZelenayaRoshcha3D-windows
+          - os: ubuntu-latest
+            label: Android
+            preset: Android
+            out: releases/ZelenayaRoshcha3D.apk
+            artifact: ZelenayaRoshcha3D-android
 
     steps:
       - name: Checkout
@@ -57,17 +62,43 @@ jobs:
           use-dotnet: false
           include-templates: true
 
+      - name: Setup Java 17 (Android)
+        if: matrix.preset == 'Android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK components (Android)
+        if: matrix.preset == 'Android'
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER=$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+
       - name: Import project
         shell: bash
         run: |
           mkdir -p releases
-          godot --headless --path . --import
+          godot --headless --path . --import && IMPORT_RC=0 || IMPORT_RC=$?
+          # Godot 4.7 headless на Linux иногда падает с SIGSEGV (139) при выходе после успешного импорта
+          if [ "$IMPORT_RC" -ne 0 ] && [ "$IMPORT_RC" -ne 139 ]; then exit "$IMPORT_RC"; fi
+          test -d .godot/imported
 
       - name: Export ${{ matrix.preset }}
         shell: bash
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
         run: |
           mkdir -p releases
-          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}"
+          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.out }}" && EXPORT_RC=0 || EXPORT_RC=$?
+          # Godot 4.7 headless на Linux падает с SIGSEGV (139) при выходе после успешного экспорта
+          if [ "$EXPORT_RC" -ne 0 ] && [ "$EXPORT_RC" -ne 139 ]; then exit "$EXPORT_RC"; fi
+          test -f "${{ matrix.out }}"
           ls -la releases
 
       - name: Upload build artifact
@@ -98,6 +129,12 @@ jobs:
           name: ZelenayaRoshcha3D-windows
           path: dist
 
+      - name: Download Android build
+        uses: actions/download-artifact@v4
+        with:
+          name: ZelenayaRoshcha3D-android
+          path: dist
+
       - name: Build release notes
         id: notes
         env:
@@ -125,12 +162,13 @@ jobs:
             echo "- **HUD**: подсказка по контексту и карточка сведений о доме"
             echo "- **Метатели и яйца**: взаимодействие с жителями и подбор разбитых яиц"
             echo "- **Детализация посёлка**: интерактивные створки подъездов"
-            echo "- **Сборка**: Windows, Godot ${GODOT_VERSION}, PCK встроен в бинарник"
+            echo "- **Сборка**: Windows и Android, Godot ${GODOT_VERSION}, PCK встроен в бинарник"
             echo "- **CI**: GitHub Action экспорта и публикации релиза"
             echo
             echo "## Сборки"
             echo
             echo "- Windows x86_64 — \`ZelenayaRoshcha3D.exe\`"
+            echo "- Android arm64/arm32 — \`ZelenayaRoshcha3D.apk\` (без подписи, для проверки на устройстве)"
             echo
             echo "## Коммиты (${RANGE_LABEL})"
             echo
@@ -152,5 +190,6 @@ jobs:
           body_path: RELEASE_BODY.md
           files: |
             dist/ZelenayaRoshcha3D.exe
+            dist/ZelenayaRoshcha3D.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

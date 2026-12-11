@@ -8,7 +8,7 @@
 | Файл | Когда | Назначение |
 |------|--------|------------|
 | `.github/workflows/geojson-buildings.yml` | `pull_request`, `workflow_dispatch` | Python-only: schema/boundary/package, drift sync, OSM writeback dry-run |
-| `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` | Экспорт Windows |
+| `.github/workflows/release.yml` | тег `v*` / `workflow_dispatch` | Экспорт Windows и Android (APK без подписи) |
 
 Авто-draft PR Action **не** используется (агенты / Cursor открывают PR сами).
 
