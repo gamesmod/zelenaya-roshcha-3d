@@ -3,14 +3,21 @@ extends Node3D
 ## Небольшая тестовая сцена для проверки пресетов атмосферы.
 ## Запуск:
 ##   Godot_v4.7.2-stable_win64_console.exe --path . tools/atmosphere_test.tscn
-## Скриншоты сохраняются в docs/verify/atmosphere_*.png.
+## Скриншоты сохраняются в tmp/verify/atmosphere_*.png (по умолчанию) или в
+## docs/verify/ при запуске с --docs-shots.
 
 var _atm: Node
 var _lamp: OmniLight3D
 var _spot: SpotLight3D
+var _shot_dir := "res://tmp/verify"
 
 
 func _ready() -> void:
+    for a in OS.get_cmdline_user_args():
+        if a.begins_with("--shot-dir="):
+            _shot_dir = a.get_slice("=", 1)
+        elif a == "--docs-shots":
+            _shot_dir = "res://docs/verify"
     DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
     DisplayServer.window_set_size(Vector2i(1280, 720))
     _build_scene()
@@ -152,7 +159,8 @@ func _set_night_lights(on: bool) -> void:
 
 func _shot(name: String) -> void:
     await RenderingServer.frame_post_draw
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_shot_dir))
     var img := get_viewport().get_texture().get_image()
-    var path := "res://docs/verify/%s.png" % name
+    var path := "%s/%s.png" % [_shot_dir, name]
     img.save_png(path)
     print("SHOT: " + path)
